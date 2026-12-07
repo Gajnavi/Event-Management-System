@@ -47,6 +47,11 @@
     <Compile Include="DataStructures\HashTable.cs" />
     <Compile Include="DataStructures\LinkedList.cs" />
     <Compile Include="DataStructures\Node.cs" />
+    <Compile Include="Models\ClientModel.cs" />
+    <Compile Include="Models\EventModel.cs" />
+    <Compile Include="Models\StaffModel.cs" />
+    <Compile Include="Models\VendorModel.cs" />
+    <Compile Include="Models\VenueModel.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
