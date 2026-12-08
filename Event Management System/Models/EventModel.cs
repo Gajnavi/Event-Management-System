@@ -13,14 +13,17 @@ namespace EventManagementSystem
         private int clientId; //FK: PK of client table
         private int staffId; //FK: PK of staff table
         private int venueId; //FK: PK of venue table
-        private int? vendorId; //FK:PK of vendor table, nullable since an event does not necessarily have a vendor
+        
+        private string otherEventType; //Specifies the event type when EventType is Other
         private string eventName;
         private string eventType;
         private string eventDescription;
         private DateTime eventDate;
         private int guestCount;
         private string status;
-
+        private string cancellationReason;
+        private DateTime? cancelledAt;
+        private int? cancelledByStaffId;
 
 
         //Constructors, making use of constructor chaining here
@@ -28,11 +31,8 @@ namespace EventManagementSystem
         //When reading a record from the table, the primary key will already be provided
         //However when creating a new record on the frontend, there will be no primary key provided yet by the table
         //Therefore we set it to a default value of 0
-        //We also initialise vendorId to null, status to "Enquiry"
-        public EventModel(int clientId, int staffId, int venueId,
-                  string eventName, string eventType,
-                  string eventDescription, DateTime eventDate,
-                  int guestCount)
+        //Initialise cancellation fields to null and status to "Enquiry"
+        public EventModel(int clientId, int staffId, int venueId,string eventName, string eventType,string otherEventType, string eventDescription,DateTime eventDate, int guestCount)
         {
             //Initialise eventId to 0, representing an event that has not yet been written to the db
             eventId = 0;
@@ -41,22 +41,23 @@ namespace EventManagementSystem
             SetClientId(clientId);
             SetStaffId(staffId);
             SetVenueId(venueId);
-            SetVendorId(null); //Assign a default value of null to vendorId
             SetEventName(eventName);
             SetEventType(eventType);
+            SetOtherEventType(otherEventType);
             SetEventDescription(eventDescription);
             SetEventDate(eventDate);
             SetGuestCount(guestCount);
             SetStatus("Enquiry"); //Assign a default value of "Enquiry" to status
+            cancellationReason = null;
+            cancelledAt = null;
+            cancelledByStaffId = null;
         }
 
         //Second constructor for exisiting event records
         //Here we override the default values with their actual values from the db
-        public EventModel(int eventId, int clientId, int staffId,
-                  int venueId, int? vendorId, string eventName,
-                  string eventType, string eventDescription,
-                  DateTime eventDate, int guestCount, string status)
-            : this(clientId, staffId, venueId, eventName, eventType, eventDescription, eventDate, guestCount)
+        public EventModel(int eventId, int clientId, int staffId, int venueId, string eventName, string eventType, string otherEventType, string eventDescription,  DateTime eventDate, int guestCount, string status,
+        string cancellationReason, DateTime? cancelledAt, int? cancelledByStaffId)
+         : this(clientId, staffId, venueId, eventName, eventType, otherEventType, eventDescription, eventDate, guestCount)
         {
             //check if eventId is greater than 0
             if (eventId <= 0)
@@ -68,8 +69,11 @@ namespace EventManagementSystem
             this.eventId = eventId;
 
             //Override the default values with their actual values from the db
-            SetVendorId(vendorId);
             SetStatus(status);
+            SetCancellationReason(cancellationReason);
+            SetCancelledAt(cancelledAt);
+            SetCancelledByStaffId(cancelledByStaffId);
+
 
         }
 
@@ -94,10 +98,12 @@ namespace EventManagementSystem
             return venueId;
         }
 
-        public int? GetVendorId()
+        public string GetOtherEventType()
         {
-            return vendorId;
+            return otherEventType;
         }
+
+
 
         public string GetEventName()
         {
@@ -128,6 +134,22 @@ namespace EventManagementSystem
         {
             return status;
         }
+
+        public string GetCancellationReason()
+        {
+            return cancellationReason;
+        }
+
+        public DateTime? GetCancelledAt()
+        {
+            return cancelledAt;
+        }
+
+        public int? GetCancelledByStaffId()
+        {
+            return cancelledByStaffId;
+        }
+
 
         //Setters with validation where possible
         //Additional validation pending (upon confirmation of business rules)
@@ -164,19 +186,7 @@ namespace EventManagementSystem
             this.venueId = venueId;
         }
 
-        //VendorId is nullable
-        //But if an id is supplied it can't be zero or less than zero
-        public void SetVendorId(int? vendorId)
-        {
-            //Check if vendor id has a value that is zero or less
-            if (vendorId.HasValue && vendorId.Value <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(vendorId), "ID must be greater than 0");
-            }
-
-            //Else assign the value to vendorId (can be either null or positive)
-            this.vendorId = vendorId;
-        }
+        
 
         public void SetEventName(string eventName)
         {
@@ -205,6 +215,7 @@ namespace EventManagementSystem
         }
 
         public void SetEventType(string eventType)
+
         {
             //check if eventType is null
             if (eventType == null)
@@ -228,6 +239,27 @@ namespace EventManagementSystem
             }
 
             this.eventType = eventType;
+        }
+
+        //Other event type is an optional field
+        public void SetOtherEventType(string otherEventType)
+        {
+            if (string.IsNullOrWhiteSpace(otherEventType))
+            {
+                this.otherEventType = null;
+                return;
+            }
+
+            otherEventType = otherEventType.Trim();
+
+            if (otherEventType.Length > 100)
+            {
+                throw new ArgumentException(
+                    "Other event type cannot exceed 100 characters", 
+                    nameof(otherEventType));
+            }
+
+            this.otherEventType = otherEventType;
         }
 
         //EventDescription is optional, therefore it can be null
@@ -292,6 +324,44 @@ namespace EventManagementSystem
             }
 
             this.status = status;
+        }
+        //Cancellation reason is nullable
+        public void SetCancellationReason(string cancellationReason)
+        {
+            if (string.IsNullOrWhiteSpace(cancellationReason))
+            {
+                this.cancellationReason = null;
+                return;
+            }
+
+            cancellationReason = cancellationReason.Trim();
+
+            if (cancellationReason.Length > 500)
+            {
+                throw new ArgumentException(
+                    "Cancellation reason cannot exceed 500 characters",
+                    nameof(cancellationReason));
+            }
+
+            this.cancellationReason = cancellationReason;
+        }
+        //Cancellation timestamp is nullable
+        public void SetCancelledAt(DateTime? cancelledAt)
+        {
+            this.cancelledAt = cancelledAt;
+        }
+        //Cancellation staff ID is nullable
+        public void SetCancelledByStaffId(int? cancelledByStaffId)
+        {
+            if (cancelledByStaffId.HasValue &&
+                cancelledByStaffId.Value <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(cancelledByStaffId),
+                    "Staff ID must be greater than 0");
+            }
+
+            this.cancelledByStaffId = cancelledByStaffId;
         }
     }
 }

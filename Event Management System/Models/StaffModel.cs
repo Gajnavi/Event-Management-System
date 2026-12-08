@@ -17,6 +17,7 @@ namespace EventManagementSystem
         private bool isActive;
         private int failedLoginAttempts;
         private DateTime? lockoutUntil;  //Nullable value type hence the question mark
+        private bool mustChangePassword; //Indicates whether the staff member must change their password upon next login
 
 
         //Constructors, making use of constructor chaining here
@@ -39,12 +40,13 @@ namespace EventManagementSystem
             SetIsActive(true);  //IsActive assigned a default value of true
             SetFailedLoginAttempts(0); //FailedLoginAttempts assigned a default value of 0
             SetLockoutUntil(null); //LockoutUnitl assigned a deafult value of null
+            SetMustChangePassword(true); //MustChangePassword assigned a default value of true
         }
 
         //Second constructor, for existing Staff records
         //Here we override the default value variables with their actual values from the db
         public StaffModel(int staffId, string staffName, string role, string email, string username, string passwordHash,
-            bool isActive, int failedLoginAttempts, DateTime? lockoutUntil)
+            bool isActive, int failedLoginAttempts, DateTime? lockoutUntil, bool mustChangePassword)
             : this(staffName, role, email, username, passwordHash)
         {
             //check if staffId is greater than 0
@@ -59,6 +61,7 @@ namespace EventManagementSystem
             //Override the default values with their actual values from the db
             SetIsActive(isActive);
             SetFailedLoginAttempts(failedLoginAttempts);
+            SetMustChangePassword(mustChangePassword);
             SetLockoutUntil(lockoutUntil);
         }
 
@@ -107,6 +110,11 @@ namespace EventManagementSystem
         public DateTime? GetLockoutUntil()
         {
             return lockoutUntil;
+        }
+
+        public bool GetMustChangePassword()
+        {
+            return mustChangePassword;
         }
 
         //Setters with basic validation where possible
@@ -264,5 +272,12 @@ namespace EventManagementSystem
         {
             this.lockoutUntil = lockoutUntil;
         }
+
+        public void SetMustChangePassword(bool mustChangePassword)
+        {
+            this.mustChangePassword = mustChangePassword;
+        }
+
+
     }
 }

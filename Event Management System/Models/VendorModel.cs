@@ -11,6 +11,8 @@ namespace EventManagementSystem
         private readonly int vendorId;
         private string companyName;
         private string serviceType;
+
+        private string serviceDescription; //Specifies the service when ServiceType is Other
         private string contactName;
         private string phone;
         private string email;
@@ -23,7 +25,7 @@ namespace EventManagementSystem
         //However when creating a new record on the frontend, there will be no primary key provided yet by the table
         //Therefore we set it to a default value of 0, initialising IsActive to True as well
         //Constructors also make use of the setters to input values
-        public VendorModel(string companyName, string serviceType, string contactName, string phone, string email)
+        public VendorModel(string companyName, string serviceType, string serviceDescription, string contactName, string phone, string email)
         {
             //Initialise vendor id to 0, represents a new vendor that hasn't been written to the db yet
             vendorId = 0;
@@ -32,6 +34,7 @@ namespace EventManagementSystem
             //SetIsActive takes True as parameter as a newly created vendor is assumed to be active
             SetCompanyName(companyName);
             SetServiceType(serviceType);
+            SetServiceDescription(serviceDescription);
             SetContactName(contactName);
             SetPhone(phone);
             SetEmail(email);
@@ -40,8 +43,8 @@ namespace EventManagementSystem
 
         //Second constructor for existing values in the db
         //IsActive is overidden here with the its value from the db, therefore we call SetIsActive once more
-        public VendorModel(int vendorId, string companyName, string serviceType, string contactName, string phone, string email, bool isActive)
-            : this (companyName, serviceType, contactName, phone, email)
+        public VendorModel(int vendorId, string companyName, string serviceType, string serviceDescription, string contactName, string phone, string email, bool isActive)
+            : this (companyName, serviceType, serviceDescription, contactName, phone, email)
         {
             //Check if vendorId is greater than 0
             if (vendorId <= 0)
@@ -72,6 +75,12 @@ namespace EventManagementSystem
         {
             return serviceType;
         }
+
+        public string GetServiceDescription()
+        {
+            return serviceDescription;
+        }
+
 
         public string GetContactName()
         {
@@ -146,6 +155,26 @@ namespace EventManagementSystem
             }
 
             this.serviceType = serviceType;
+        }
+
+        public void SetServiceDescription(string serviceDescription)
+        {
+            if (string.IsNullOrWhiteSpace(serviceDescription))
+            {
+                this.serviceDescription = null;
+                return;
+            }
+
+            serviceDescription = serviceDescription.Trim();
+
+            if (serviceDescription.Length > 100)
+            {
+                throw new ArgumentException(
+                    "Service description cannot exceed 100 characters",
+                    nameof(serviceDescription));
+            }
+
+            this.serviceDescription = serviceDescription;
         }
 
         //Contact name can be null, it is an optional field
