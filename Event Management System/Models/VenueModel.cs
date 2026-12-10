@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -16,6 +17,9 @@ namespace EventManagementSystem
         private string location;
         private int capacity;
 
+        private bool isActive;
+
+
 
         //Constructors, making use of constructor chaining here
         //This is to avoid duplicating initialisation and validation logic
@@ -32,10 +36,11 @@ namespace EventManagementSystem
             SetName(name);
             SetLocation(location);
             SetCapacity(capacity);
+            SetIsActive(true);
         }
 
         //Second constructor for existing venues in the db (already has a venue ID)
-        public VenueModel(int venueId, string name, string location, int capacity)
+        public VenueModel(int venueId, string name, string location, int capacity, bool isActive)
             : this(name, location, capacity) //Calling the first constructor to the second one
         {
             //Check if venueId is greater than 0
@@ -46,6 +51,8 @@ namespace EventManagementSystem
 
             //Else assign the venue ID
             this.venueId = venueId;
+            //Assign the activation status from the database
+            SetIsActive(isActive);
         }
 
 
@@ -69,6 +76,11 @@ namespace EventManagementSystem
         public int GetCapacity()
         {
             return capacity;
+        }
+
+        public bool GetIsActive()
+        {
+            return isActive;
         }
 
 
@@ -139,6 +151,12 @@ namespace EventManagementSystem
 
             this.capacity = capacity;
         }
+
+        public void SetIsActive(bool isActive)
+        {
+            this.isActive = isActive;
+        }
+
 
 
     }
