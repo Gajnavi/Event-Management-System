@@ -10,8 +10,10 @@ SET QUOTED_IDENTIFIER ON;
 
 IF DB_ID('EventManagementSystemDB') IS NULL
     CREATE DATABASE EventManagementSystemDB COLLATE SQL_Latin1_General_CP1_CI_AS;
+GO
 
 USE EventManagementSystemDB;
+GO
 
 -- Drop tables in reverse dependency order for clean rebuilds
 IF OBJECT_ID('dbo.EventVendors', 'U') IS NOT NULL DROP TABLE dbo.EventVendors;
@@ -196,7 +198,7 @@ BEGIN
 END;
 ');
 
--- Prevent venue capacity reductions below existing Confirmed/Completed bookings
+-- Prevent venue capacity reductions below existing Confirmed bookings
 EXEC(N'
 CREATE TRIGGER dbo.TR_Venues_PreventInvalidCapacityReduction
 ON dbo.Venues
@@ -211,11 +213,11 @@ BEGIN
             SELECT 1
             FROM inserted i
             INNER JOIN dbo.Events e ON e.VenueID = i.VenueID
-            WHERE e.Status IN (''Confirmed'', ''Completed'')
+            WHERE e.Status = ''Confirmed''
               AND e.GuestCount > i.Capacity
         )
         BEGIN
-            THROW 50002, ''Cannot reduce venue capacity below the guest count of existing Confirmed or Completed events.'', 1;
+            THROW 50002, ''Cannot reduce venue capacity below the guest count of existing Confirmed events.'', 1;
         END
     END
 END;
