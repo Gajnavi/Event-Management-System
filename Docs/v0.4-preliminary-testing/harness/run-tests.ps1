@@ -30,3 +30,6 @@ $src += (Join-Path $PSScriptRoot "TestHarness.cs")
 if ($LASTEXITCODE -ne 0) { "HARNESS COMPILE FAILED"; exit 1 }
 
 & "$out\EmsV04Tests.exe" $Phases (Join-Path $proj "App.config")
+
+# Pass the harness result on to the caller: 0 = all tests passed, 1 = a test failed
+exit $LASTEXITCODE
