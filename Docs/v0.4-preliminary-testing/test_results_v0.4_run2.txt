@@ -1,0 +1,202 @@
+﻿
+  Event Management System -> C:\Users\User\Desktop\EMS-Development\Event Management System\bin\Debug\EventManagementSystem.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.78
+A01 | Client | GetAllClients returns all rows in hash table | 4 | 4 | PASS
+A02 | Client | Hash table contains ClientID 3 | True | True | PASS
+A03 | Client | GetClientById(1) returns existing client | Anjali Doorgakant | Anjali Doorgakant | PASS
+A04 | Client | NULL Email maps to C# null | null | null | PASS
+A05 | Client | NULL Address maps to C# null | null | null | PASS
+A06 | Client | GetClientById(nonexistent) returns null | True | True | PASS
+A07 | Client | GetClientById(0) rejected | ArgumentOutOfRangeException(clientId) | ArgumentOutOfRangeException(clientId) | PASS
+A08 | Client | GetClientById(-1) rejected | ArgumentOutOfRangeException(clientId) | ArgumentOutOfRangeException(clientId) | PASS
+A09 | Client | InsertClient(null) rejected | ArgumentNullException(client) | ArgumentNullException(client) | PASS
+A10 | Client | InsertClient(persisted) rejected | ArgumentException(client) | ArgumentException(client) | PASS
+A11 | Client | UpdateClient(null) rejected | ArgumentNullException(client) | ArgumentNullException(client) | PASS
+A12 | Client | UpdateClient(unsaved) rejected | ArgumentException(client) | ArgumentException(client) | PASS
+A13 | Client | DeleteClient(0) rejected | ArgumentOutOfRangeException(clientId) | ArgumentOutOfRangeException(clientId) | PASS
+A14 | Client | DeleteClient(1) blocked: has Confirmed event | False | False | PASS
+A15 | Client | DeleteClient(4) blocked: has only Cancelled event | False | False | PASS
+A16 | Client | DeleteClient(nonexistent) returns false | False | False | PASS
+A17 | Client | InsertClient returns positive generated ID | True | True | PASS
+A18 | Client | Inserted client retrievable (name trimmed) | V04 Test Client | V04 Test Client | PASS
+A19 | Client | Empty Email stored as NULL | null | null | PASS
+A20 | Client | Null Address stored as NULL | null | null | PASS
+A21 | Client | UpdateClient returns true | True | True | PASS
+A22 | Client | Updated name persisted | V04 Test Client Updated | V04 Test Client Updated | PASS
+A23 | Client | Updated Email persisted | v04.test@example.invalid | v04.test@example.invalid | PASS
+A24 | Client | Updated ClientType persisted | Corporate | Corporate | PASS
+A25 | Client | UpdateClient(nonexistent) returns false | False | False | PASS
+A26 | Client | DeleteClient(temp client without events) returns true | True | True | PASS
+A27 | Client | Deleted client no longer exists | True | True | PASS
+A28 | Client | All operations used one local (non-distributed) transaction | True | True | PASS
+A29 | Client | Invalid ClientType rejected by CK_Clients_ClientType | SqlException 547 (CK_Clients_ClientType) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Clients_ClientType". The conflict occurred in da... | PASS
+A30 | Client | After rollback: client count unchanged | 4 | 4 | PASS
+A31 | Client | After rollback: temp ID absent | True | True | PASS
+B01 | Vendor | GetAllVendors returns all rows in hash table | 4 | 4 | PASS
+B02 | Vendor | GetVendorById(1) returns existing vendor | Saveurs Catering | Saveurs Catering | PASS
+B03 | Vendor | NULL ServiceDescription maps to null (non-Other) | null | null | PASS
+B04 | Vendor | NULL ContactName maps to null | null | null | PASS
+B05 | Vendor | NULL Email maps to null | null | null | PASS
+B06 | Vendor | Other vendor maps ServiceDescription | Fireworks displays | Fireworks displays | PASS
+B07 | Vendor | IsActive mapped | True | True | PASS
+B08 | Vendor | GetVendorById(nonexistent) returns null | True | True | PASS
+B09 | Vendor | GetVendorById(0) rejected | ArgumentOutOfRangeException(vendorId) | ArgumentOutOfRangeException(vendorId) | PASS
+B10 | Vendor | InsertVendor(null) rejected | ArgumentNullException(vendor) | ArgumentNullException(vendor) | PASS
+B11 | Vendor | InsertVendor(persisted) rejected | ArgumentException(vendor) | ArgumentException(vendor) | PASS
+B12 | Vendor | UpdateVendor(null) rejected | ArgumentNullException(vendor) | ArgumentNullException(vendor) | PASS
+B13 | Vendor | UpdateVendor(unsaved) rejected | ArgumentException(vendor) | ArgumentException(vendor) | PASS
+B14 | Vendor | InsertVendor (Other + description) returns generated ID | True | True | PASS
+B15 | Vendor | Inserted Other vendor description stored | Test balloon service | Test balloon service | PASS
+B16 | Vendor | Inserted vendor null Phone stored as NULL | null | null | PASS
+B17 | Vendor | Inserted vendor defaults to active | True | True | PASS
+B18 | Vendor | Second vendor with NULL email inserted (multiple NULLs allowed) | True | True | PASS
+B19 | Vendor | UpdateVendor (deactivate, change type) returns true | True | True | PASS
+B20 | Vendor | Updated ServiceType persisted | Catering | Catering | PASS
+B21 | Vendor | Updated ServiceDescription cleared to NULL | null | null | PASS
+B22 | Vendor | Updated Email persisted | v04.vendor@example.invalid | v04.vendor@example.invalid | PASS
+B23 | Vendor | Inactive vendor retrievable by ID | False | False | PASS
+B24 | Vendor | GetAllVendors includes inactive vendor | True | True | PASS
+B25 | Vendor | UpdateVendor(nonexistent) returns false | False | False | PASS
+B26 | Vendor | All operations used one local transaction | True | True | PASS
+B27 | Vendor | Other without description rejected by CK_Vendors_ServiceDescription | SqlException 547 (CK_Vendors_ServiceDescription) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Vendors_ServiceDescription". The conflict occurr... | PASS
+B28 | Vendor | Description on non-Other rejected by CK_Vendors_ServiceDescription | SqlException 547 (CK_Vendors_ServiceDescription) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Vendors_ServiceDescription". The conflict occurr... | PASS
+B29 | Vendor | Duplicate vendor email rejected by UX_Vendors_Email | SqlException 2601 (UX_Vendors_Email) | SqlException 2601: Cannot insert duplicate key row in object 'dbo.Vendors' with unique index 'UX_Vendors_Email'.  | PASS
+B30 | Vendor | Invalid ServiceType rejected by CK_Vendors_ServiceType | SqlException 547 (CK_Vendors_ServiceType) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Vendors_ServiceType". The conflict occurred in d... | PASS
+B31 | Vendor | After rollback: vendor count unchanged | 4 | 4 | PASS
+B32 | Vendor | After rollback: temp vendor absent | True | True | PASS
+C01 | Staff | GetAllStaff returns all rows in hash table | 3 | 3 | PASS
+C02 | Staff | GetStaffById(1) username | admin | admin | PASS
+C03 | Staff | PasswordHash mapped (non-empty, not shown) | True | True | PASS
+C04 | Staff | NULL LockoutUntil maps to null | False | False | PASS
+C05 | Staff | FailedLoginAttempts mapped | 0 | 0 | PASS
+C06 | Staff | MustChangePassword mapped | True | True | PASS
+C07 | Staff | IsActive mapped | True | True | PASS
+C08 | Staff | GetStaffById(nonexistent) returns null | True | True | PASS
+C09 | Staff | GetStaffById(0) rejected | ArgumentOutOfRangeException(staffId) | ArgumentOutOfRangeException(staffId) | PASS
+C10 | Staff | InsertStaff(null) rejected | ArgumentNullException(staff) | ArgumentNullException(staff) | PASS
+C11 | Staff | InsertStaff(persisted) rejected | ArgumentException(staff) | ArgumentException(staff) | PASS
+C12 | Staff | UpdateStaff(null) rejected | ArgumentNullException(staff) | ArgumentNullException(staff) | PASS
+C13 | Staff | UpdateStaff(unsaved) rejected | ArgumentException(staff) | ArgumentException(staff) | PASS
+C14 | Staff | InsertStaff returns generated ID | True | True | PASS
+C15 | Staff | Inserted staff retrievable | v04teststaff | v04teststaff | PASS
+C16 | Staff | PasswordHash stored exactly (compared, not shown) | True | True | PASS
+C17 | Staff | New staff MustChangePassword = true | True | True | PASS
+C18 | Staff | New staff FailedLoginAttempts = 0 | 0 | 0 | PASS
+C19 | Staff | New staff LockoutUntil = NULL | False | False | PASS
+C20 | Staff | UpdateStaff returns true | True | True | PASS
+C21 | Staff | Updated Role persisted | Manager | Manager | PASS
+C22 | Staff | Deactivation persisted (IsActive=false) | False | False | PASS
+C23 | Staff | FailedLoginAttempts persisted | 3 | 3 | PASS
+C24 | Staff | LockoutUntil DATETIME2 round-trip | 2027-01-02 03:04:05 | 2027-01-02 03:04:05 | PASS
+C25 | Staff | MustChangePassword persisted | False | False | PASS
+C26 | Staff | PasswordHash preserved after update | True | True | PASS
+C27 | Staff | LockoutUntil cleared back to NULL | False | False | PASS
+C28 | Staff | UpdateStaff(nonexistent) returns false | False | False | PASS
+C29 | Staff | All operations used one local transaction | True | True | PASS
+C30 | Staff | Duplicate username rejected by UQ_Staff_Username | SqlException 2627 (UQ_Staff_Username) | SqlException 2627: Violation of UNIQUE KEY constraint 'UQ_Staff_Username'. Cannot insert duplicate key in object 'dbo.Staff'.  | PASS
+C31 | Staff | Duplicate email rejected by UQ_Staff_Email | SqlException 2627 (UQ_Staff_Email) | SqlException 2627: Violation of UNIQUE KEY constraint 'UQ_Staff_Email'. Cannot insert duplicate key in object 'dbo.Staff'.  | PASS
+C32 | Staff | Invalid Role rejected by CK_Staff_Role | SqlException 547 (CK_Staff_Role) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Staff_Role". The conflict occurred in database "... | PASS
+C33 | Staff | After rollback: staff count unchanged | 3 | 3 | PASS
+C34 | Staff | After rollback: temp staff absent | True | True | PASS
+D01 | Event | GetAllEvents returns all rows in hash table | 5 | 5 | PASS
+D02 | Event | GetEventById(1) returns existing event | Doorgakant Wedding | Doorgakant Wedding | PASS
+D03 | Event | Foreign keys mapped (Client/Staff/Venue) | 1/3/1 | 1/3/1 | PASS
+D04 | Event | NULL OtherEventType maps to null | null | null | PASS
+D05 | Event | SQL DATE maps to DateTime (time 00:00) | 2027-02-14 00:00:00 | 2027-02-14 00:00:00 | PASS
+D06 | Event | Non-cancelled event: cancellation fields null | True | True | PASS
+D07 | Event | Other event type maps OtherEventType | Product launch | Product launch | PASS
+D08 | Event | Cancelled event status mapped | Cancelled | Cancelled | PASS
+D09 | Event | Cancelled event: CancellationReason/CancelledAt(DATETIME2)/CancelledByStaffID mapped | True | True | PASS
+D10 | Event | Cancelled event GuestCount 0 mapped | 0 | 0 | PASS
+D11 | Event | GetEventById(nonexistent) returns null | True | True | PASS
+D12 | Event | GetEventById(0) rejected | ArgumentOutOfRangeException(eventId) | ArgumentOutOfRangeException(eventId) | PASS
+D13 | Event | InsertEvent(null) rejected | ArgumentNullException(eventRecord) | ArgumentNullException(eventRecord) | PASS
+D14 | Event | InsertEvent(persisted) rejected | ArgumentException(eventRecord) | ArgumentException(eventRecord) | PASS
+D15 | Event | UpdateEvent(null) rejected | ArgumentNullException(eventRecord) | ArgumentNullException(eventRecord) | PASS
+D16 | Event | UpdateEvent(unsaved) rejected | ArgumentException(eventRecord) | ArgumentException(eventRecord) | PASS
+D17 | Event | InsertEvent returns generated ID | True | True | PASS
+D18 | Event | Inserted event retrievable with default status Enquiry | Enquiry | Enquiry | PASS
+D19 | Event | Inserted EventDate stored as DATE | 2027-06-01 00:00:00 | 2027-06-01 00:00:00 | PASS
+D20 | Event | NULL EventDescription stored as NULL | null | null | PASS
+D21 | Event | UpdateEvent Enquiry->Confirmed within capacity returns true | True | True | PASS
+D22 | Event | Updated status/guests/description persisted | Confirmed/55/V04 test description | Confirmed/55/V04 test description | PASS
+D23 | Event | UpdateEvent with full cancellation info returns true | True | True | PASS
+D24 | Event | CancelledAt DATETIME2 round-trip | 2026-12-16 10:30:00 | 2026-12-16 10:30:00 | PASS
+D25 | Event | CancelledByStaffID round-trip | 2 | 2 | PASS
+D26 | Event | Enquiry allowed on venue/date already Confirmed | True | True | PASS
+D27 | Event | UpdateEvent(nonexistent) returns false | False | False | PASS
+D28 | Event | All operations used one local transaction | True | True | PASS
+D29 | Event | Guests over venue capacity rejected by TR_Events_ValidateVenueCapacity | SqlException 50001 (venue capacity) | SqlException 50001: GuestCount cannot exceed the assigned venue capacity for Confirmed or Completed events. | PASS
+D30 | Event | Second Confirmed booking for venue/date rejected by UX_Events_VenueDate_Booked | SqlException 2601 (UX_Events_VenueDate_Booked) | SqlException 2601: Cannot insert duplicate key row in object 'dbo.Events' with unique index 'UX_Events_VenueDate_Booked'.  | PASS
+D31 | Event | Invalid ClientID rejected by FK_Events_Clients | SqlException 547 (FK_Events_Clients) | SqlException 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Events_Clients". The conflict occurred in ... | PASS
+D32 | Event | Invalid VenueID rejected by FK_Events_Venues | SqlException 547 (FK_Events_Venues) | SqlException 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Events_Venues". The conflict occurred in d... | PASS
+D33 | Event | Cancelled without reason rejected by CK_Events_Cancellation | SqlException 547 (CK_Events_Cancellation) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Events_Cancellation". The conflict occurred in d... | PASS
+D34 | Event | Other without OtherEventType rejected by CK_Events_OtherEventType | SqlException 547 (CK_Events_OtherEventType) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Events_OtherEventType". The conflict occurred in... | PASS
+D35 | Event | Confirmed with 0 guests rejected by CK_Events_GuestCount | SqlException 547 (CK_Events_GuestCount) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Events_GuestCount". The conflict occurred in dat... | PASS
+D36 | Event | Invalid Status rejected by CK_Events_Status | SqlException 547 (CK_Events_Status) | SqlException 547: The INSERT statement conflicted with the CHECK constraint "CK_Events_Status". The conflict occurred in databas... | PASS
+D37 | Event | After rollback: event count unchanged | 5 | 5 | PASS
+D38 | Event | After rollback: temp event absent | True | True | PASS
+D39 | Event | Historical Completed event 3 unchanged | Completed/2026-11-15 | Completed/2026-11-15 | PASS
+E01 | EventVendor | GetAllEventVendors returns all associations | 6 | 6 | PASS
+E02 | EventVendor | Event 1 has multiple vendors (4) | 4 | 4 | PASS
+E03 | EventVendor | Vendor 1 linked to multiple events (2) | 2 | 2 | PASS
+E04 | EventVendor | Event with no vendors returns empty list | 0 | 0 | PASS
+E05 | EventVendor | EventVendorExists(1,1) true | True | True | PASS
+E06 | EventVendor | EventVendorExists(2,1) false | False | False | PASS
+E07 | EventVendor | GetEventVendorsByEventId(0) rejected | ArgumentOutOfRangeException(eventId) | ArgumentOutOfRangeException(eventId) | PASS
+E08 | EventVendor | GetEventVendorsByVendorId(0) rejected | ArgumentOutOfRangeException(vendorId) | ArgumentOutOfRangeException(vendorId) | PASS
+E09 | EventVendor | EventVendorExists(0,1) rejected | ArgumentOutOfRangeException(eventId) | ArgumentOutOfRangeException(eventId) | PASS
+E10 | EventVendor | EventVendorExists(1,0) rejected | ArgumentOutOfRangeException(vendorId) | ArgumentOutOfRangeException(vendorId) | PASS
+E11 | EventVendor | InsertEventVendor(null) rejected | ArgumentNullException(eventVendor) | ArgumentNullException(eventVendor) | PASS
+E12 | EventVendor | DeleteEventVendor(-1,1) rejected | ArgumentOutOfRangeException(eventId) | ArgumentOutOfRangeException(eventId) | PASS
+E13 | EventVendor | DeleteEventVendor(1,0) rejected | ArgumentOutOfRangeException(vendorId) | ArgumentOutOfRangeException(vendorId) | PASS
+E14 | EventVendor | Duplicate association (1,1) not inserted, returns false | False | False | PASS
+E15 | EventVendor | Insert eligible association (2,1) returns true | True | True | PASS
+E16 | EventVendor | Inserted association exists | True | True | PASS
+E17 | EventVendor | Event 2 now has 2 vendors | 2 | 2 | PASS
+E18 | EventVendor | Remove temporary association (2,1) returns true | True | True | PASS
+E19 | EventVendor | Removed association no longer exists | False | False | PASS
+E20 | EventVendor | Completed event 3 association kept (delete returns false) | False | False | PASS
+E21 | EventVendor | Historical association (3,1) still exists | True | True | PASS
+E22 | EventVendor | Delete nonexistent association returns false | False | False | PASS
+E23 | EventVendor | All operations used one local transaction | True | True | PASS
+E24 | EventVendor | Invalid VendorID rejected by FK_EventVendors_Vendors | SqlException 547 (FK_EventVendors_Vendors) | SqlException 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_EventVendors_Vendors". The conflict occurr... | PASS
+E25 | EventVendor | Invalid EventID rejected by FK_EventVendors_Events | SqlException 547 (FK_EventVendors_Events) | SqlException 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_EventVendors_Events". The conflict occurre... | PASS
+E26 | EventVendor | After rollback: association count unchanged | 6 | 6 | PASS
+E27 | EventVendor | After rollback: (2,1) absent | False | False | PASS
+E28 | EventVendor | Setup: deactivate vendor 2 (rolled back) | True | True | PASS
+E29 | EventVendor | Inactive vendor 2 not assigned to Enquiry event 2, returns false | False | False | PASS
+E30 | EventVendor | Rejected inactive-vendor association (2,2) does not exist | False | False | PASS
+E31 | EventVendor | Existing association (1,2) kept after vendor deactivation | True | True | PASS
+E32 | EventVendor | All operations used one local transaction | True | True | PASS
+E33 | EventVendor | Active vendor 2 not added to Completed event 3, returns false | False | False | PASS
+E34 | EventVendor | Active vendor 2 not added to Cancelled event 4, returns false | False | False | PASS
+E35 | EventVendor | Completed event 3 associations unchanged (1 vendor) | 1 | 1 | PASS
+E36 | EventVendor | Cancelled event 4 associations unchanged (0 vendors) | 0 | 0 | PASS
+E37 | EventVendor | New active vendor added to Confirmed event 1, returns true | True | True | PASS
+E38 | EventVendor | All operations used one local transaction | True | True | PASS
+E39 | EventVendor | After rollback: vendor 2 active again | True | True | PASS
+E40 | EventVendor | After rollback: association count still 6 | 6 | 6 | PASS
+F01 | Combined | Staff retrievable | 3 | 3 | PASS
+F02 | Combined | Clients retrievable | 4 | 4 | PASS
+F03 | Combined | Venues retrievable | 3 | 3 | PASS
+F04 | Combined | Vendors retrievable | 4 | 4 | PASS
+F05 | Combined | Events retrievable | 5 | 5 | PASS
+F06 | Combined | EventVendors retrievable | 6 | 6 | PASS
+F07 | Venue | Regression: GetVenueById(1) | Lagoon Pavilion | Lagoon Pavilion | PASS
+F08 | Venue | Regression: GetVenueById(nonexistent) null | True | True | PASS
+F09 | Venue | Regression: DeleteVenue(1) blocked (has events) | False | False | PASS
+F10 | Venue | Regression: InsertVenue generated ID | True | True | PASS
+F11 | Venue | Regression: UpdateVenue | True | True | PASS
+F12 | Venue | Regression: DeleteVenue(temp) | True | True | PASS
+F13 | Venue | Regression: local transaction | True | True | PASS
+F14 | Venue | Capacity below Confirmed guests rejected by TR_Venues_PreventInvalidCapacityReduction | SqlException 50002 (reduce venue capacity) | SqlException 50002: Cannot reduce venue capacity below the guest count of existing Confirmed events. | PASS
+F15 | Venue | After rollback: venue count unchanged | 3 | 3 | PASS
+F16 | Venue | Venue 1 capacity unchanged | 200 | 200 | PASS
+
+Passed: 192  Failed: 0

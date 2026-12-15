@@ -1,0 +1,33 @@
+﻿
+T            N MaxID          CS
+-            - -----          --
+Staff        3     3 -1434650202
+Clients      4     4  -157992779
+Venues       3     3 -2100672417
+Vendors      4     4  1154712743
+Events       5     5  -306244189
+EventVendors 6                22
+
+
+
+
+K                 N Disabled
+-                 - --------
+Triggers          5        0
+CheckConstraints 20        0
+ForeignKeys       6        0
+Indexes          16        0
+
+
+
+
+T       IdentCurrent
+-       ------------
+Staff             13
+Clients            8
+Venues             8
+Vendors           20
+Events            31
+
+
+
