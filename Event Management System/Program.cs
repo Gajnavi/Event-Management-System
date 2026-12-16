@@ -1,4 +1,4 @@
-﻿
+﻿using EventManagementSystem.Repositories;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -53,7 +53,7 @@ namespace EventManagementSystem
             }
         }
 
-        
+
         private static bool CompareNumbers(int data, int key)
         {
             return data == key;
@@ -86,7 +86,8 @@ namespace EventManagementSystem
 
         static void Main(string[] args)
         {
-            
+
+                      
 
 
 
