@@ -7,10 +7,6 @@ using EventManagementSystem.Database;
 
 namespace EventManagementSystem.AsyncRepositories
 {
-    // Asynchronous version of Repositories.EventVendorRepository
-    // EventVendors is a junction table with a composite key (EventID, VendorID),
-    // so associations are returned in the custom LinkedList rather than a hash table
-    // ConfigureAwait(false) is used because this layer never needs to return to the UI thread
     internal class AsyncEventVendorRepository
     {
         // Convert a database record into an EventVendorModel
@@ -75,9 +71,6 @@ namespace EventManagementSystem.AsyncRepositories
                 .ConfigureAwait(false);
         }
 
-        // Run a select query and add each association to a linked list
-        // The ID parameter is only added when a name is given
-        // This helper reads from the database, so unlike the mapping helper it is asynchronous
         private async Task<LinkedList<EventVendorModel>> GetEventVendorsAsync(
             string query, string parameterName, int id,
             CancellationToken cancellationToken)
@@ -86,8 +79,6 @@ namespace EventManagementSystem.AsyncRepositories
             LinkedList<EventVendorModel> eventVendors =
                 new LinkedList<EventVendorModel>();
 
-            // The using blocks close the reader and return the connection to the pool,
-            // even if an exception or cancellation happens part-way through
             using (SqlConnection connection =
                 DatabaseConnection.CreateConnection())
             {

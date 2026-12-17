@@ -8,8 +8,6 @@ using EventManagementSystem.Database;
 namespace EventManagementSystem.AsyncRepositories
 {
     // Asynchronous version of Repositories.ClientRepository
-    // Same SQL, validation and results; the calling thread is not blocked while SQL Server works
-    // ConfigureAwait(false) is used because this layer never needs to return to the UI thread
     internal class AsyncClientRepository
     {
         // Convert a database record into a ClientModel
@@ -84,8 +82,7 @@ namespace EventManagementSystem.AsyncRepositories
         public async Task<ClientModel> GetClientByIdAsync(int clientId,
             CancellationToken cancellationToken = default(CancellationToken))
         {
-            // In an async method this exception is stored in the returned task
-            // and is seen by the caller when the task is awaited
+            // In an async method this exception is stored in the returned task and is seen by the caller when the task is awaited
             if (clientId <= 0)
             {
                 throw new ArgumentOutOfRangeException(
