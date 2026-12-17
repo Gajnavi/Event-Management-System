@@ -7,13 +7,8 @@ using EventManagementSystem.Database;
 
 namespace EventManagementSystem.AsyncRepositories
 {
-    // Async version of Repositories.VenueRepository
-    // Same SQL, validation and results; the calling thread is not blocked while SQL Server works
-    // ConfigureAwait(false) is used because this layer never needs to return to the UI thread
     internal class AsyncVenueRepository
     {
-        // Convert a database record into a VenueModel
-        // ReadAsync has already loaded the whole row, so reading the columns needs no await
         private VenueModel MapVenue(SqlDataReader reader)
         {
             return new VenueModel(
@@ -37,8 +32,6 @@ namespace EventManagementSystem.AsyncRepositories
                 Location, Capacity, IsActive
                 FROM dbo.Venues";
 
-            // The using blocks close the reader and return the connection to the pool,
-            // even if an exception occurs or the operation is cancelled
             using (SqlConnection connection =
                 DatabaseConnection.CreateConnection())
             {
@@ -68,8 +61,7 @@ namespace EventManagementSystem.AsyncRepositories
         public async Task<VenueModel> GetVenueByIdAsync(int venueId,
             CancellationToken cancellationToken = default(CancellationToken))
         {
-            // Validate the venue ID
-            // The exception is observed when the task is awaited
+           
             if (venueId <= 0)
             {
                 throw new ArgumentOutOfRangeException(

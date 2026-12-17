@@ -69,6 +69,25 @@
     <Compile Include="Repositories\StaffRepository.cs" />
     <Compile Include="Repositories\VendorRepository.cs" />
     <Compile Include="Repositories\VenueRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncBookingRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncStaffSecurityRepository.cs" />
+    <Compile Include="Security\AuthorisationService.cs" />
+    <Compile Include="Security\PasswordHasher.cs" />
+    <Compile Include="Security\UserSession.cs" />
+    <Compile Include="Services\AuthenticationService.cs" />
+    <Compile Include="Services\ClientService.cs" />
+    <Compile Include="Services\EventService.cs" />
+    <Compile Include="Services\StaffService.cs" />
+    <Compile Include="Services\StaffSummary.cs" />
+    <Compile Include="Services\VendorService.cs" />
+    <Compile Include="Services\VenueService.cs" />
+    <Compile Include="Rules\CommonRules.cs" />
+    <Compile Include="Rules\EventRules.cs" />
+    <Compile Include="Rules\StaffRules.cs" />
+    <Compile Include="Services\Clock.cs" />
+    <Compile Include="Services\ServiceErrorCodes.cs" />
+    <Compile Include="Services\ServiceResult.cs" />
+    <Compile Include="Services\SqlErrorTranslator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

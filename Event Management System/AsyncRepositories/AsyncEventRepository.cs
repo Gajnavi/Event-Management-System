@@ -10,7 +10,7 @@ namespace EventManagementSystem.AsyncRepositories
     // Asynchronous version of Repositories.EventRepository
     // Events are never permanently deleted (blocked by a database trigger)
     // Cancellation of an event is done through UpdateEventAsync by setting the status to Cancelled
-    // ConfigureAwait(false) is used because this layer never needs to return to the UI thread
+    // ConfigureAwait(false) is usedd
     internal class AsyncEventRepository
     {
         // Columns are listed in the same order as the EventModel constructor
@@ -21,8 +21,7 @@ namespace EventManagementSystem.AsyncRepositories
                 FROM dbo.Events";
 
         // Convert a database record into an EventModel
-        // OtherEventType, EventDescription and the cancellation fields can be NULL
-        // ReadAsync has already loaded the whole row, so reading the columns needs no await
+        
         private EventModel MapEvent(SqlDataReader reader)
         {
             string otherEventType = null;
@@ -82,8 +81,7 @@ namespace EventManagementSystem.AsyncRepositories
             HashTable<int, EventModel> events =
                 new HashTable<int, EventModel>(16);
 
-            // The using blocks close the reader and return the connection to the pool,
-            // even if an exception or cancellation happens part-way through
+            // The using blocks close the reader and return the connection to the pool even if an exception or cancellation happens part-way through
             using (SqlConnection connection =
                 DatabaseConnection.CreateConnection())
             {
@@ -114,8 +112,7 @@ namespace EventManagementSystem.AsyncRepositories
         public async Task<EventModel> GetEventByIdAsync(int eventId,
             CancellationToken cancellationToken = default(CancellationToken))
         {
-            // In an async method this exception is stored in the returned task
-            // and is seen by the caller when the task is awaited
+            // In an async method this exception is stored in the returned tasKK and is seen by the caller when the task is awaited
             if (eventId <= 0)
             {
                 throw new ArgumentOutOfRangeException(

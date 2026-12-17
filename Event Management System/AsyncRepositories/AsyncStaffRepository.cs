@@ -7,10 +7,7 @@ using EventManagementSystem.Database;
 
 namespace EventManagementSystem.AsyncRepositories
 {
-    // Asynchronous version of Repositories.StaffRepository
-    // Staff are never permanently deleted (blocked by a database trigger)
-    // Deactivation is done through UpdateStaffAsync by setting IsActive to false
-    // ConfigureAwait(false) is used because this layer never needs to return to the UI thread
+   
     internal class AsyncStaffRepository
     {
         // Convert a database record into a StaffModel
@@ -52,8 +49,6 @@ namespace EventManagementSystem.AsyncRepositories
                 LockoutUntil, MustChangePassword
                 FROM dbo.Staff";
 
-            // The using blocks close the reader and return the connection to the pool,
-            // even if an exception or cancellation happens part-way through
             using (SqlConnection connection =
                 DatabaseConnection.CreateConnection())
             {
@@ -84,8 +79,6 @@ namespace EventManagementSystem.AsyncRepositories
         public async Task<StaffModel> GetStaffByIdAsync(int staffId,
             CancellationToken cancellationToken = default(CancellationToken))
         {
-            // In an async method this exception is stored in the returned task
-            // and is seen by the caller when the task is awaited
             if (staffId <= 0)
             {
                 throw new ArgumentOutOfRangeException(
