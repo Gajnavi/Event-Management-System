@@ -44,6 +44,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AsyncRepositories\AsyncClientRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncEventRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncEventVendorRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncStaffRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncVendorRepository.cs" />
+    <Compile Include="AsyncRepositories\AsyncVenueRepository.cs" />
     <Compile Include="Database\DatabaseConnection.cs" />
     <Compile Include="DataStructures\HashEntry.cs" />
     <Compile Include="DataStructures\HashTable.cs" />
