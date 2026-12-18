@@ -48,11 +48,17 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.config" />
     <Compile Include="ClientModelTests.cs" />
+    <Compile Include="ClientRepositoryTests.cs" />
+    <Compile Include="DbtestHelpers.cs" />
     <Compile Include="EventModelTests.cs" />
+    <Compile Include="EventRepositoryTests.cs" />
     <Compile Include="EventVendorModelTests.cs" />
+    <Compile Include="EventVendorRepositoryTests.cs" />
     <Compile Include="HashEntryTest.cs" />
     <Compile Include="HashTableTests.cs" />
     <Compile Include="IntegrationTests.cs" />
@@ -62,9 +68,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RegressionTests.cs" />
     <Compile Include="StaffModelTests.cs" />
+    <Compile Include="StaffRepositoryTests.cs" />
     <Compile Include="TestHelpers.cs" />
     <Compile Include="VendorModelTests.cs" />
+    <Compile Include="VendorRepositoryTests.cs" />
     <Compile Include="VenueModelTests.cs" />
+    <Compile Include="VenueRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
