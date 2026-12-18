@@ -2,9 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-// General Information about an assembly is controlled through the following
-// set of attributes. Change these attribute values to modify the information
-// associated with an assembly.
+// General Infor about an assembly is controlled through the  set of attributes
 [assembly: AssemblyTitle("Event Managemen System")]
 [assembly: AssemblyDescription("CST2550 Software Engineering and Management Group Coursework")]
 [assembly: AssemblyConfiguration("")]
@@ -14,21 +12,13 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-// Setting ComVisible to false makes the types in this assembly not visible
-// to COM components.  If you need to access a type in this assembly from
-// COM, set the ComVisible attribute to true on that type.
+// Setting ComVisible to false makes the types in this assembly not visible to COM components
 [assembly: ComVisible(false)]
 
-// The following GUID is for the ID of the typelib if this project is exposed to COM
+//id  of the typelib if this project is exposed to COM
 [assembly: Guid("01e64678-92e8-4a95-9934-0e88c5eb75ac")]
 
-// Version information for an assembly consists of the following four values:
-//
-//      Major Version
-//      Minor Version
-//      Build Number
-//      Revision
-//
+// Version information for assembly
 [assembly: AssemblyVersion("0.3.1.0")]
 [assembly: AssemblyFileVersion("0.3.1.0")]
 [assembly: InternalsVisibleTo("EventManagementSystem.Tests")]

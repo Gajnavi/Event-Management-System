@@ -7,10 +7,6 @@ using EventManagementSystem.Database;
 
 namespace EventManagementSystem.AsyncRepositories
 {
-    // Asynchronous version of Repositories.VendorRepository
-    // Vendors are never permanently deleted (blocked by a database trigger)
-    // Deactivation is done through UpdateVendorAsync by setting IsActive to false
-    // ConfigureAwait(false) is used because this layer never needs to return to the UI thread
     internal class AsyncVendorRepository
     {
         // Convert a database record into a VendorModel
@@ -67,8 +63,6 @@ namespace EventManagementSystem.AsyncRepositories
                 ServiceDescription, ContactName, Phone, Email, IsActive
                 FROM dbo.Vendors";
 
-            // The using blocks close the reader and return the connection to the pool,
-            // even if an exception or cancellation happens part-way through
             using (SqlConnection connection =
                 DatabaseConnection.CreateConnection())
             {
@@ -99,8 +93,6 @@ namespace EventManagementSystem.AsyncRepositories
         public async Task<VendorModel> GetVendorByIdAsync(int vendorId,
             CancellationToken cancellationToken = default(CancellationToken))
         {
-            // In an async method this exception is stored in the returned task
-            // and is seen by the caller when the task is awaited
             if (vendorId <= 0)
             {
                 throw new ArgumentOutOfRangeException(
