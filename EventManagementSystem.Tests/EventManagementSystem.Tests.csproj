@@ -52,6 +52,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <Compile Include="AsyncClientRepositoryTests.cs" />
+    <Compile Include="AsyncConcurrencyTests.cs" />
+    <Compile Include="AsyncEventRepositoryTests.cs" />
+    <Compile Include="AsyncEventVendorRepositoryTests.cs" />
+    <Compile Include="AsyncStaffRepositoryTests.cs" />
+    <Compile Include="AsyncTestHelpers.cs" />
+    <Compile Include="AsyncVendorRepositoryTests.cs" />
+    <Compile Include="AsyncVenueRepositoryTests.cs" />
     <Compile Include="ClientModelTests.cs" />
     <Compile Include="ClientRepositoryTests.cs" />
     <Compile Include="DbtestHelpers.cs" />
