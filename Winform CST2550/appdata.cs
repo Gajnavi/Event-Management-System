@@ -9,14 +9,10 @@ using EventManagementSystem.Services;
 
 namespace Winform_CST2550
 {
-    // The records the screens show, loaded from the backend services (SQL Server).
-    // Nothing here is sample data: ReloadAsync fills the lists from ClientService, VenueService,
-    // VendorService, StaffService and EventService, and every save reloads them.
-    // The lists are only a display cache for the screens; the backend (with the team's
-    // HashTable and LinkedList) stays the source of truth and owns every business rule.
+
     internal static class AppData
     {
-        // Fixed choices used by the drop-down boxes (same values as the database, see FormRules)
+        // Fixed choices used by the drop-down boxes 
         public static readonly string[] EventStatuses = FormRules.Statuses;
         public static readonly string[] EventTypes = FormRules.EventTypes;
         public static readonly string[] ClientTypes = FormRules.ClientTypes;
@@ -29,7 +25,7 @@ namespace Winform_CST2550
         public static readonly List<VendorItem> Vendors = new List<VendorItem>();
         public static readonly List<StaffItem> Staff = new List<StaffItem>();
 
-        // Set when the last load failed (shown instead of data)
+        // Set when the last load failed 
         public static string LoadError { get; private set; }
         public static bool IsLoaded { get; private set; }
 
@@ -42,17 +38,11 @@ namespace Winform_CST2550
             if (DataChanged != null) { DataChanged(); }
         }
 
-        // Loading from the backend
-        // Loads every list from the backend. Returns null when it worked, otherwise the message to show.
-        // On failure the lists are emptied: the screens never show old or made-up records.
+        // Loading from the backend and loads every list from backend
         public static async Task<string> ReloadAsync()
         {
-            // The session this load belongs to; if the user signs out (or someone else signs in)
-            // before it finishes, its results are thrown away instead of replacing the lists
             UserSession owner = Session.Current;
 
-            // Everything is loaded into temporary lists first; the shared lists are replaced only
-            // after the session check below, so a stale load can never overwrite another user's data
             LoadedLists loaded = new LoadedLists();
             string error;
             try
@@ -61,8 +51,7 @@ namespace Winform_CST2550
             }
             catch (Exception ex)
             {
-                // e.g. the EMSConnection string is missing from App.config, or SQL Server can't be reached.
-                // The user gets a plain message; the details go to Visual Studio's Output window.
+
                 System.Diagnostics.Trace.WriteLine(ex.ToString());
                 error = Backend.UnreachableMessage(ex);
             }
@@ -79,7 +68,7 @@ namespace Winform_CST2550
             }
             else
             {
-                // Complete and still the current session: publish all five lists in one go
+                // Complete and still the current session
                 Clients.Clear(); Clients.AddRange(loaded.Clients);
                 Venues.Clear(); Venues.AddRange(loaded.Venues);
                 Vendors.Clear(); Vendors.AddRange(loaded.Vendors);
@@ -92,7 +81,6 @@ namespace Winform_CST2550
             return error;
         }
 
-        // The five lists of one load, kept apart from the shared lists until the load is complete
         private class LoadedLists
         {
             public readonly List<ClientItem> Clients = new List<ClientItem>();
@@ -102,7 +90,6 @@ namespace Winform_CST2550
             public readonly List<EventItem> Events = new List<EventItem>();
         }
 
-        // Every call uses the session the load started with (never a newer one)
         private static async Task<string> LoadAllAsync(UserSession owner, LoadedLists into)
         {
             ServiceResult<HashTable<int, ClientModel>> clients = await Backend.Clients.GetAllClientsAsync(owner);
@@ -140,7 +127,6 @@ namespace Winform_CST2550
                 newEvents.Add(ToItem(model, linkCollector.VendorIds.ToArray()));
             }
 
-            // Everything loaded: fill the temporary lists (ReloadAsync publishes them after its session check)
             ClientModel[] clientArray = clients.GetValue().GetAllValues();
             for (int i = 0; i < clientArray.Length; i++) { into.Clients.Add(ToItem(clientArray[i])); }
             into.Clients.Sort(CompareClients);
@@ -173,7 +159,6 @@ namespace Winform_CST2550
             public void AddVendorLink(EventVendorModel link) { VendorIds.Add(link.GetVendorId()); }
         }
 
-        // Backend model -> display item
         private static ClientItem ToItem(ClientModel m)
         {
             ClientItem c = new ClientItem();
@@ -289,9 +274,7 @@ namespace Winform_CST2550
         public static string VenueName(int id) { VenueItem v = FindVenue(id); return v == null ? "?" : v.Name; }
         public static string StaffName(int id) { StaffItem s = FindStaff(id); return s == null ? "?" : s.StaffName; }
 
-        // Business rules the screens use
-        // Display hint only (the event form's live venue check): another CONFIRMED or COMPLETED event
-        // already holds this venue on this date. The backend decides for real when confirming.
+
         public static EventItem FindVenueClash(int venueId, DateTime date, int ignoreEventId)
         {
             foreach (EventItem e in Events)
@@ -398,10 +381,6 @@ namespace Winform_CST2550
             return copy;
         }
 
-        // Venue availability (until v0.8)
-        // TODO: v0.8 - replace with RecommendationService.GetVenueAvailabilityAsync (real records are used meanwhile).
-        // Active venues only. A cell that is several things at once shows the first of:
-        // Reserved, TooSmall, Enquiry, Available.
         public static List<VenueDayCell> GetVenueAvailability(DateTime date, int guests)
         {
             List<VenueDayCell> cells = new List<VenueDayCell>();
@@ -425,10 +404,6 @@ namespace Winform_CST2550
             return cells;
         }
 
-        // Staff workload (until v0.8)
-        // TODO: v0.8 - replace with RecommendationService.GetStaffWorkloadsAsync / RecommendStaffAsync.
-        // Active staff only; Completed and Cancelled events don't count.
-        // Stand-in recommendation: lowest total, then fewer Confirmed, then the first in the list.
         public static List<StaffWorkload> GetStaffWorkloads()
         {
             List<StaffWorkload> list = new List<StaffWorkload>();
@@ -453,8 +428,7 @@ namespace Winform_CST2550
             return list;
         }
 
-        // Random temporary password that meets the password rules, e.g. "Tmp#4k9qz2"
-        // The backend checks it against the password rules and stores only a PBKDF2 hash
+
         public static string MakeTempPassword()
         {
             const string lower = "abcdefghjkmnpqrstuvwxyz";
@@ -473,7 +447,6 @@ namespace Winform_CST2550
             return result.ToString();
         }
 
-        // One character chosen evenly (bytes above the last full multiple are thrown away, so no bias)
         private static char PickRandom(RNGCryptoServiceProvider random, string characters)
         {
             byte[] buffer = new byte[1];
