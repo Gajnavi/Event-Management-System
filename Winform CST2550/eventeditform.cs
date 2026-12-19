@@ -33,8 +33,12 @@ namespace Winform_CST2550
         private readonly int presetVenueId;      // a venue picked in the calendar's availability list
         private readonly int presetGuests;       // the guest count typed in the calendar
 
-        // Active staff workloads (Enquiry + Confirmed events), shown inside the staff drop-down
-        private List<StaffWorkload> workloads;
+        // Active staff workloads (Enquiry + Confirmed events), shown inside the staff drop-down.
+        // Loaded from the backend's RecommendationService when the form opens (v0.8 Intelligent Staff Allocation)
+        private readonly List<StaffLoadItem> workloads = new List<StaffLoadItem>();
+        private bool workloadsReady;          // false while loading
+        private string workloadsError;        // set if the workload could not be loaded
+        private bool staffChosenByUser;       // the user picked someone: the recommendation never overrides it
         private static readonly Color EnquiryColour = Color.FromArgb(217, 119, 6);
         private static readonly Color ConfirmedColour = Color.FromArgb(37, 99, 235);
 
@@ -66,8 +70,6 @@ namespace Winform_CST2550
             this.template = template;
             this.presetVenueId = presetVenueId;
             this.presetGuests = presetGuests;
-            // TODO: backend - the team's workload + recommendation method
-            workloads = AppData.GetStaffWorkloads();
 
             // Left column: what and when
             txtName = AddTextBox("Event name");
@@ -103,6 +105,7 @@ namespace Winform_CST2550
             cboStaff.ItemHeight = 36;
             cboStaff.DropDownHeight = 36 * 6 + 2;
             cboStaff.DrawItem += StaffItem_Draw;
+            cboStaff.SelectionChangeCommitted += (sender, e) => staffChosenByUser = true;
             AddNote("Bars: orange = enquiries, blue = confirmed events.");
             lstVendors = AddCheckedList("Vendors", 96);
             foreach (VendorItem v in AppData.Vendors)
@@ -200,9 +203,9 @@ namespace Winform_CST2550
                 if (cboClient.Items.Count > 0) { cboClient.SelectedIndex = 0; }
                 if (cboVenue.Items.Count > 0) { cboVenue.SelectedIndex = 0; }
                 if (presetVenueId > 0) { SelectById(cboVenue, presetVenueId); }
-                // The recommended (least busy) staff member is picked to start with; any other can be chosen
-                StaffWorkload recommended = FindRecommended();
-                SelectById(cboStaff, recommended != null ? recommended.StaffId : Session.StaffId);
+                // The signed-in user to start with; when the backend's workload arrives (OnShown) the
+                // recommended (least busy) staff member is picked instead, unless the user already chose
+                SelectById(cboStaff, Session.StaffId);
                 if (cboStaff.SelectedIndex == -1 && cboStaff.Items.Count > 0) { cboStaff.SelectedIndex = 0; }
                 dtpDate.Value = presetDate.HasValue ? presetDate.Value : DateTime.Today.AddDays(7);
                 numGuests.Value = presetGuests > 0 ? Math.Min(presetGuests, (int)numGuests.Maximum) : 50;
@@ -235,30 +238,32 @@ namespace Winform_CST2550
             }
         }
 
-        // The workload of one staff member, or null if they are inactive
-        private StaffWorkload FindWorkload(int staffId)
+        // Loads the workload from the backend once the form is on screen. A brand-new event (not a
+        // rebook, not an edit) starts with the recommended person unless the user has already chosen.
+        protected override async void OnShown(EventArgs e)
         {
-            for (int i = 0; i < workloads.Count; i++)
+            base.OnShown(e);
+            List<StaffLoadItem> loaded = new List<StaffLoadItem>();
+            string error = await Recommendations.LoadStaffLoadsAsync(loaded);
+            if (IsDisposed) { return; }
+
+            workloads.Clear();
+            workloads.AddRange(loaded);
+            workloadsError = error;
+            workloadsReady = true;
+
+            StaffLoadItem recommended = Recommendations.FindRecommended(workloads);
+            if (error == null && existing == null && template == null && !staffChosenByUser && recommended != null)
             {
-                if (workloads[i].StaffId == staffId)
-                {
-                    return workloads[i];
-                }
+                SelectById(cboStaff, recommended.StaffId);
             }
-            return null;
+            cboStaff.Invalidate();
         }
 
-        // The staff member marked Recommended, or null if there is none
-        private StaffWorkload FindRecommended()
+        // The workload of one staff member, or null if they are inactive (or not loaded yet)
+        private StaffLoadItem FindWorkload(int staffId)
         {
-            for (int i = 0; i < workloads.Count; i++)
-            {
-                if (workloads[i].IsRecommended)
-                {
-                    return workloads[i];
-                }
-            }
-            return null;
+            return Recommendations.Find(workloads, staffId);
         }
 
         // One staff member in the drop-down: name, role, "Recommended" tag,
@@ -268,7 +273,7 @@ namespace Winform_CST2550
             if (e.Index < 0) { return; }
             ComboItem item = (ComboItem)cboStaff.Items[e.Index];
             StaffItem staff = AppData.FindStaff(item.Id);
-            StaffWorkload load = FindWorkload(item.Id);   // null = inactive (kept on an old event)
+            StaffLoadItem load = FindWorkload(item.Id);   // null = inactive (kept on an old event) or not loaded
 
             bool inBox = (e.State & DrawItemState.ComboBoxEdit) != 0;
             bool highlighted = !inBox && (e.State & DrawItemState.Selected) != 0;
@@ -310,13 +315,14 @@ namespace Winform_CST2550
 
             if (load == null)
             {
-                TextRenderer.DrawText(g, "Inactive", Theme.Small, new Point(x, y + 19), Theme.TextMuted);
+                string note = !workloadsReady ? "Loading workload..." : (workloadsError != null ? "Workload unavailable" : "Inactive");
+                TextRenderer.DrawText(g, note, Theme.Small, new Point(x, y + 19), Theme.TextMuted);
                 return;
             }
 
             // Bar scaled to the busiest person, so the lengths compare at a glance
             int most = 1;
-            foreach (StaffWorkload w in workloads) { most = Math.Max(most, w.Total); }
+            foreach (StaffLoadItem w in workloads) { most = Math.Max(most, w.Total); }
             const int barWidth = 110;
             Rectangle bar = new Rectangle(x, y + 24, barWidth, 6);
             using (SolidBrush track = new SolidBrush(Theme.Border)) g.FillRectangle(track, bar);

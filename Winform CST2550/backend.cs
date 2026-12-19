@@ -1,4 +1,5 @@
 ﻿using System;
+using EventManagementSystem.Agent;
 using EventManagementSystem.AsyncRepositories;
 using EventManagementSystem.Security;
 using EventManagementSystem.Services;
@@ -23,6 +24,14 @@ namespace Winform_CST2550
         public static readonly StaffService Staff = new StaffService(new AsyncStaffRepository(), securityRepository, Authorisation, hasher);
         public static readonly EventService Events = new EventService(new AsyncEventRepository(), new AsyncEventVendorRepository(),
             new AsyncVenueRepository(), bookingRepository, Authorisation, Clock);
+
+        // v0.8: Intelligent Staff Allocation and venue recommendation (the only recommendation algorithms)
+        public static readonly RecommendationService Recommendations = new RecommendationService(Staff, Events, Venues, Clock);
+
+        // v0.8: the single AI connection (Anthropic Claude; key from ANTHROPIC_API_KEY, model from EMS_AI_MODEL),
+        // shared by the AI Venue Advisor and the AI Assistant (EmsAgent, created per signed-in session)
+        public static readonly ClaudeClient Ai = new ClaudeClient();
+        public static readonly ClaudeVenueAdvisor VenueAdvisor = new ClaudeVenueAdvisor(Ai);
 
         // Raised when the backend says the session is over (30 minutes idle, password changed elsewhere,
         // account deactivated). The main window listens and goes back to the login screen.

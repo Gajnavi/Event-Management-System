@@ -51,10 +51,13 @@ namespace Winform_CST2550
             // before it finishes, its results are thrown away instead of replacing the lists
             UserSession owner = Session.Current;
 
+            // Everything is loaded into temporary lists first; the shared lists are replaced only
+            // after the session check below, so a stale load can never overwrite another user's data
+            LoadedLists loaded = new LoadedLists();
             string error;
             try
             {
-                error = await LoadAllAsync();
+                error = await LoadAllAsync(owner, loaded);
             }
             catch (Exception ex)
             {
@@ -76,6 +79,12 @@ namespace Winform_CST2550
             }
             else
             {
+                // Complete and still the current session: publish all five lists in one go
+                Clients.Clear(); Clients.AddRange(loaded.Clients);
+                Venues.Clear(); Venues.AddRange(loaded.Venues);
+                Vendors.Clear(); Vendors.AddRange(loaded.Vendors);
+                Staff.Clear(); Staff.AddRange(loaded.Staff);
+                Events.Clear(); Events.AddRange(loaded.Events);
                 IsLoaded = true;
             }
             LoadError = error;
@@ -83,25 +92,36 @@ namespace Winform_CST2550
             return error;
         }
 
-        private static async Task<string> LoadAllAsync()
+        // The five lists of one load, kept apart from the shared lists until the load is complete
+        private class LoadedLists
         {
-            ServiceResult<HashTable<int, ClientModel>> clients = await Backend.Clients.GetAllClientsAsync(Session.Current);
+            public readonly List<ClientItem> Clients = new List<ClientItem>();
+            public readonly List<VenueItem> Venues = new List<VenueItem>();
+            public readonly List<VendorItem> Vendors = new List<VendorItem>();
+            public readonly List<StaffItem> Staff = new List<StaffItem>();
+            public readonly List<EventItem> Events = new List<EventItem>();
+        }
+
+        // Every call uses the session the load started with (never a newer one)
+        private static async Task<string> LoadAllAsync(UserSession owner, LoadedLists into)
+        {
+            ServiceResult<HashTable<int, ClientModel>> clients = await Backend.Clients.GetAllClientsAsync(owner);
             string problem = Backend.Problem(clients);
             if (problem != null) { return problem; }
 
-            ServiceResult<HashTable<int, VenueModel>> venues = await Backend.Venues.GetAllVenuesAsync(Session.Current);
+            ServiceResult<HashTable<int, VenueModel>> venues = await Backend.Venues.GetAllVenuesAsync(owner);
             problem = Backend.Problem(venues);
             if (problem != null) { return problem; }
 
-            ServiceResult<HashTable<int, VendorModel>> vendors = await Backend.Vendors.GetAllVendorsAsync(Session.Current);
+            ServiceResult<HashTable<int, VendorModel>> vendors = await Backend.Vendors.GetAllVendorsAsync(owner);
             problem = Backend.Problem(vendors);
             if (problem != null) { return problem; }
 
-            ServiceResult<EventManagementSystem.LinkedList<StaffSummary>> staff = await Backend.Staff.GetStaffAsync(Session.Current, false);
+            ServiceResult<EventManagementSystem.LinkedList<StaffSummary>> staff = await Backend.Staff.GetStaffAsync(owner, false);
             problem = Backend.Problem(staff);
             if (problem != null) { return problem; }
 
-            ServiceResult<EventManagementSystem.LinkedList<EventModel>> events = await Backend.Events.GetEventsAsync(Session.Current, null, null, null);
+            ServiceResult<EventManagementSystem.LinkedList<EventModel>> events = await Backend.Events.GetEventsAsync(owner, null, null, null);
             problem = Backend.Problem(events);
             if (problem != null) { return problem; }
 
@@ -112,7 +132,7 @@ namespace Winform_CST2550
             for (int i = 0; i < collector.Events.Count; i++)
             {
                 EventModel model = collector.Events[i];
-                ServiceResult<EventManagementSystem.LinkedList<EventVendorModel>> links = await Backend.Events.GetEventVendorsAsync(Session.Current, model.GetEventId());
+                ServiceResult<EventManagementSystem.LinkedList<EventVendorModel>> links = await Backend.Events.GetEventVendorsAsync(owner, model.GetEventId());
                 problem = Backend.Problem(links);
                 if (problem != null) { return problem; }
                 Collector linkCollector = new Collector();
@@ -120,29 +140,24 @@ namespace Winform_CST2550
                 newEvents.Add(ToItem(model, linkCollector.VendorIds.ToArray()));
             }
 
-            // Everything loaded: replace the lists in one go
-            Clients.Clear();
+            // Everything loaded: fill the temporary lists (ReloadAsync publishes them after its session check)
             ClientModel[] clientArray = clients.GetValue().GetAllValues();
-            for (int i = 0; i < clientArray.Length; i++) { Clients.Add(ToItem(clientArray[i])); }
-            Clients.Sort(CompareClients);
+            for (int i = 0; i < clientArray.Length; i++) { into.Clients.Add(ToItem(clientArray[i])); }
+            into.Clients.Sort(CompareClients);
 
-            Venues.Clear();
             VenueModel[] venueArray = venues.GetValue().GetAllValues();
-            for (int i = 0; i < venueArray.Length; i++) { Venues.Add(ToItem(venueArray[i])); }
-            Venues.Sort(CompareVenues);
+            for (int i = 0; i < venueArray.Length; i++) { into.Venues.Add(ToItem(venueArray[i])); }
+            into.Venues.Sort(CompareVenues);
 
-            Vendors.Clear();
             VendorModel[] vendorArray = vendors.GetValue().GetAllValues();
-            for (int i = 0; i < vendorArray.Length; i++) { Vendors.Add(ToItem(vendorArray[i])); }
-            Vendors.Sort(CompareVendors);
+            for (int i = 0; i < vendorArray.Length; i++) { into.Vendors.Add(ToItem(vendorArray[i])); }
+            into.Vendors.Sort(CompareVendors);
 
-            Staff.Clear();
             Collector staffCollector = new Collector();
             staff.GetValue().ForEach(staffCollector.AddStaff);
-            for (int i = 0; i < staffCollector.Staff.Count; i++) { Staff.Add(ToItem(staffCollector.Staff[i])); }
+            for (int i = 0; i < staffCollector.Staff.Count; i++) { into.Staff.Add(ToItem(staffCollector.Staff[i])); }
 
-            Events.Clear();
-            Events.AddRange(newEvents);
+            into.Events.AddRange(newEvents);
             return null;
         }
 
@@ -383,8 +398,11 @@ namespace Winform_CST2550
             return copy;
         }
 
-        // Venue availability (until v0.8)
-        // TODO: v0.8 - replace with RecommendationService.GetVenueAvailabilityAsync (real records are used meanwhile).
+        // Venue availability colours for the calendar's day card (display only).
+        // Painted from the loaded records on every repaint, including past days, so it does not call
+        // the backend; the same rule as RecommendationService.GetVenueAvailabilityAsync (Confirmed and
+        // Completed reserve, enquiries do not). Venue RECOMMENDATIONS come only from the backend
+        // (Booking Studio and AI Assistant use RecommendationService.FindSuitableVenuesAsync).
         // Active venues only. A cell that is several things at once shows the first of:
         // Reserved, TooSmall, Enquiry, Available.
         public static List<VenueDayCell> GetVenueAvailability(DateTime date, int guests)
@@ -410,33 +428,7 @@ namespace Winform_CST2550
             return cells;
         }
 
-        // Staff workload (until v0.8)
-        // TODO: v0.8 - replace with RecommendationService.GetStaffWorkloadsAsync / RecommendStaffAsync.
-        // Active staff only; Completed and Cancelled events don't count.
-        // Stand-in recommendation: lowest total, then fewer Confirmed, then the first in the list.
-        public static List<StaffWorkload> GetStaffWorkloads()
-        {
-            List<StaffWorkload> list = new List<StaffWorkload>();
-            foreach (StaffItem s in Staff)
-            {
-                if (!s.IsActive) { continue; }
-                StaffWorkload w = new StaffWorkload { StaffId = s.StaffId };
-                foreach (EventItem e in Events)
-                {
-                    if (e.StaffId != s.StaffId) { continue; }
-                    if (e.Status == "Enquiry") { w.Enquiries++; }
-                    else if (e.Status == "Confirmed") { w.Confirmed++; }
-                }
-                list.Add(w);
-            }
-            StaffWorkload best = null;
-            foreach (StaffWorkload w in list)
-            {
-                if (best == null || w.Total < best.Total || (w.Total == best.Total && w.Confirmed < best.Confirmed)) { best = w; }
-            }
-            if (best != null) { best.IsRecommended = true; }
-            return list;
-        }
+        // Staff workload and the recommendation come from the backend (v0.8): see Recommendations.cs
 
         // Random temporary password that meets the password rules, e.g. "Tmp#4k9qz2"
         // The backend checks it against the password rules and stores only a PBKDF2 hash

@@ -41,6 +41,7 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
@@ -88,6 +89,15 @@
     <Compile Include="Services\ServiceErrorCodes.cs" />
     <Compile Include="Services\ServiceResult.cs" />
     <Compile Include="Services\SqlErrorTranslator.cs" />
+    <Compile Include="Services\RecommendationService.cs" />
+    <Compile Include="Services\StaffWorkload.cs" />
+    <Compile Include="Services\VenueAvailability.cs" />
+    <Compile Include="Agent\AgentTools.cs" />
+    <Compile Include="Agent\ClaudeClient.cs" />
+    <Compile Include="Agent\EmsAgent.cs" />
+    <Compile Include="Agent\PendingEnquiry.cs" />
+    <Compile Include="Agent\VenueAdvisor.cs" />
+    <Compile Include="Agent\VenueRecommendation.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
