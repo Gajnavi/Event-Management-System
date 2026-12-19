@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 // One-off tool that sets the first Administrator password (v0.7)
@@ -14,3 +15,4 @@ using System.Runtime.InteropServices;
 [assembly: Guid("feddfbcd-a999-4a0c-a0bb-58f85d1cc388")]
 [assembly: AssemblyVersion("0.7.0.0")]
 [assembly: AssemblyFileVersion("0.7.0.0")]
+[assembly: InternalsVisibleTo("EventManagementSystem.Tests")]
