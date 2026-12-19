@@ -5,9 +5,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Shared layout for every Add/Edit pop-up (event, client, venue, vendor, staff).
-    // Fields are stacked from top to bottom; a "wide" dialog has two columns.
-    // Each dialog only builds its fields and writes ValidateAndSave().
+
     internal abstract class EditDialog : Form
     {
         private const int TopOfFields = 112;
@@ -56,13 +54,9 @@ namespace Winform_CST2550
             lblSub.Location = new Point(33, 70);
             Controls.Add(lblSub);
         }
-
-        // The dialog checks the fields and saves through the backend. Return an error message
-        // to show (the backend's own message when it refuses), or null when saved (the dialog closes).
+   
         protected abstract Task<string> ValidateAndSaveAsync();
 
-        // After a successful save the records are reloaded from the backend (lists, bell, badges).
-        // A dialog that changes no records (change password) turns this off.
         protected virtual bool ReloadAfterSave
         {
             get { return true; }
@@ -222,7 +216,7 @@ namespace Winform_CST2550
                 }
                 if (ReloadAfterSave)
                 {
-                    await AppData.ReloadAsync(); // lists, bell and badges show the saved record
+                    await AppData.ReloadAsync(); 
                 }
                 DialogResult = DialogResult.OK;
             }

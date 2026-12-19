@@ -5,8 +5,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // One item of the sidebar menu: rounded highlight, icon, name and an optional badge.
-    // It is drawn by hand so it can look modern; it still works like a normal button.
+
     internal class NavButton : Button
     {
         private bool hovering;
@@ -14,7 +13,7 @@ namespace Winform_CST2550
         public string PageName { get; private set; }
         public string IconName { get; private set; }
         public bool Active { get; set; }
-        public string Badge { get; set; }   // e.g. "3", or null for none
+        public string Badge { get; set; }   
 
         public NavButton(string pageName, string iconName)
         {
@@ -52,7 +51,7 @@ namespace Winform_CST2550
             TextRenderer.DrawText(g, Text, Theme.Nav, new Rectangle(46, 0, Width - 90, Height), colour,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
 
-            // Small yellow badge on the right, e.g. number of enquiries
+            // Small yellow badge on the right
             if (!string.IsNullOrEmpty(Badge))
             {
                 Size size = TextRenderer.MeasureText(Badge, Theme.SmallBold);

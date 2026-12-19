@@ -3,8 +3,7 @@ using System.Drawing.Drawing2D;
 
 namespace Winform_CST2550
 {
-    // Simple line icons drawn with code (no image files needed).
-    // Each icon is designed on a 24 x 24 grid and scaled to the box you give it.
+    // simple line icons
     internal static class Icons
     {
         public static void Draw(Graphics g, string name, Rectangle box, Color colour)
@@ -105,8 +104,7 @@ namespace Winform_CST2550
             g.Restore(saved);
         }
 
-        // The app logo: a rounded square in the company colour (light at the top-left,
-        // darker at the bottom-right) with a white calendar and a gold sparkle.
+        // app logo
         public static void DrawLogo(Graphics g, Rectangle r)
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;

@@ -6,10 +6,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Shared layout for the Events, Clients, Venues, Vendors and Staff pages:
-    //   title + "Add" button, then a white card with a search box,
-    //   action buttons (Edit, Delete ...) and a table.
-    // Each page only has to say which columns it has and how to fill/add/edit/delete.
+ 
     internal abstract class ListPage : Panel
     {
         protected readonly bool isAdmin;
@@ -100,12 +97,12 @@ namespace Winform_CST2550
         }
 
         // What each page must provide
-        protected abstract void DefineColumns(DataGridView grid);  // add the columns
-        protected abstract void FillRows();                        // add one row per record
+        protected abstract void DefineColumns(DataGridView grid);  
+        protected abstract void FillRows();                     
         protected abstract void AddClicked();
         protected abstract void EditItem(int id);
-        protected abstract Task<string> DeleteItemAsync(int id);   // returns the backend's message, or null if deleted
-        protected abstract string ItemName(int id);                // used in "Delete X?" message
+        protected abstract Task<string> DeleteItemAsync(int id);  
+        protected abstract string ItemName(int id);               
 
         // Double-click on a row. Pages can change this (Events opens the details).
         protected virtual void RowOpened(int id)
@@ -114,8 +111,6 @@ namespace Winform_CST2550
         }
 
         // Tools for the pages
-        // For page actions such as Deactivate: shows the backend's message when it refuses,
-        // otherwise reloads the records and the table. Returns true when it worked.
         protected async Task<bool> AfterBackendCall<T>(ServiceResult<T> result, string title)
         {
             string problem = Backend.Problem(result);
@@ -129,7 +124,7 @@ namespace Winform_CST2550
             return true;
         }
 
-        // Adds a button next to Edit/Delete, e.g. "Reset password"
+        // Adds a button next to Edit/Delete
         protected Button AddActionButton(string text, Action onClick)
         {
             Button btn = Ui.SmallButton(text, false, TextRenderer.MeasureText(text, Theme.BodyBold).Width + 36);

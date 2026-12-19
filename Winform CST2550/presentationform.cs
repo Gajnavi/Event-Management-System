@@ -6,9 +6,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Full-screen, branded view of one event to show a client in a meeting.
-    // No admin clutter: just the event, the venue, travel time and who to contact.
-    // Esc (or "Exit") closes it; "Print proposal" opens the booking confirmation.
+
     internal class PresentationForm : Form
     {
         private readonly EventItem ev;
@@ -44,8 +42,6 @@ namespace Winform_CST2550
             btnExit.Click += (sender, e) => Close();
             Controls.Add(btnExit);
 
-            // The only action kept here: print the client document.
-            // Enquiry -> proposal, Confirmed -> booking confirmation, otherwise nothing to print.
             btnPrint = Ui.PrimaryButton(ev.Status == "Enquiry" ? "Print proposal" : "Print confirmation", 0, 0, 200);
             btnPrint.Click += (sender, e) => DocumentBuilder.OpenConfirmation(ev, this);
             btnPrint.Visible = ev.Status == "Enquiry" || ev.Status == "Confirmed";
@@ -58,7 +54,6 @@ namespace Winform_CST2550
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        // Everything is laid out in a 1200-wide column in the middle of the screen
         private Rectangle Column
         {
             get
@@ -173,7 +168,7 @@ namespace Winform_CST2550
                     TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             }
 
-            // Suppliers (chips)
+            // Suppliers
             int chipY = col.Y + 512;
             TextRenderer.DrawText(g, "YOUR SUPPLIERS", Theme.SmallBold, new Point(col.X, chipY), Color.FromArgb(153, 246, 228));
             int x = col.X;

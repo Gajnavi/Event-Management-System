@@ -14,8 +14,6 @@ namespace EventManagementSystem.AsyncRepositories
             @"EventID, ClientID, StaffID, VenueID, EventName, EventType, OtherEventType, EventDescription,
               EventDate, GuestCount, Status, CancellationReason, CancelledAt, CancelledByStaffID";
 
-        // ---------------- Transactions ----------------
-
         // Create a new Enquiry (A1) with optional vendors, all or nothing
         public async Task<ServiceResult<int>> CreateEnquiryAsync(EventModel newEvent, int[] vendorIds,
             DateTime mauritiusToday)

@@ -2,9 +2,6 @@
 
 namespace Winform_CST2550
 {
-    // Display classes for the screens.
-    // AppData.ReloadAsync fills them from the backend models (EventModel, ClientModel ...);
-    // they never hold passwords or password hashes.
 
     internal class EventItem
     {
@@ -14,15 +11,15 @@ namespace Winform_CST2550
         public int StaffId { get; set; }
         public string EventName { get; set; }
         public string EventType { get; set; }
-        public string OtherEventType { get; set; }   // only used when EventType is "Other"
+        public string OtherEventType { get; set; }   
         public string Description { get; set; }
         public DateTime EventDate { get; set; }
         public int GuestCount { get; set; }
-        public string Status { get; set; }           // Enquiry, Confirmed, Completed, Cancelled
+        public string Status { get; set; }         
         public string CancellationReason { get; set; }
-        public DateTime? CancelledAtUtc { get; set; }   // set together with the reason (backend rule)
-        public int? CancelledByStaffId { get; set; }     // the signed-in staff member who cancelled
-        public int[] VendorIds { get; set; }         // vendors linked to this event
+        public DateTime? CancelledAtUtc { get; set; }   
+        public int? CancelledByStaffId { get; set; }     
+        public int[] VendorIds { get; set; }       
 
         public EventItem()
         {
@@ -30,13 +27,12 @@ namespace Winform_CST2550
             VendorIds = new int[0];
         }
 
-        // Booking reference shown to clients, e.g. EMS-2026-0007
+        // Booking reference shown to clients
         public string BookingRef
         {
             get { return "EMS-" + EventDate.Year + "-" + EventId.ToString("0000"); }
         }
 
-        // "Other (Graduation)" instead of just "Other"
         public string TypeText
         {
             get
@@ -57,7 +53,7 @@ namespace Winform_CST2550
         public string Phone { get; set; }
         public string Email { get; set; }
         public string Address { get; set; }
-        public string ClientType { get; set; }       // Individual or Corporate
+        public string ClientType { get; set; }  // Individual or Corporate
     }
 
     internal class VenueItem
@@ -85,7 +81,7 @@ namespace Winform_CST2550
     {
         public int StaffId { get; set; }
         public string StaffName { get; set; }
-        public string Role { get; set; }             // Administrator, Manager or Coordinator
+        public string Role { get; set; } // Administrator, Manager or Coordinator
         public string Email { get; set; }
         public string Username { get; set; }
 
@@ -103,9 +99,7 @@ namespace Winform_CST2550
     }
 
     // Venue availability and staff workload
-    // The team's backend methods fill these in; the frontend only shows them.
 
-    // One venue on one day, for the calendar's availability list
     internal class VenueDayCell
     {
         public int VenueId { get; set; }
@@ -116,7 +110,7 @@ namespace Winform_CST2550
 
     internal static class VenueDayStates
     {
-        public const string Available = "Available"; // free and big enough               -> green
+        public const string Available = "Available"; // free and big enough -> green
         public const string Reserved = "Reserved";   // a Confirmed or Completed event holds it -> red
         public const string Enquiry = "Enquiry";     // only enquiries so far, still available -> orange
         public const string TooSmall = "TooSmall";   // too small to confirm (enquiry allowed) -> grey
@@ -129,6 +123,6 @@ namespace Winform_CST2550
         public int Enquiries { get; set; }
         public int Confirmed { get; set; }
         public int Total { get { return Enquiries + Confirmed; } }
-        public bool IsRecommended { get; set; }      // interim v0.7 rule in AppData; RecommendationService in v0.8
+        public bool IsRecommended { get; set; }    
     }
 }

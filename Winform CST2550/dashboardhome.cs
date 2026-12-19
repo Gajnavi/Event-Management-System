@@ -6,9 +6,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // The dashboard page: greeting, 4 number cards, the "next event" countdown,
-    // "needs attention" list, upcoming events table and the status chart.
-    // Everything is worked out from the event data each time the page is shown.
+
     internal class DashboardHome : Panel
     {
         private readonly string userName;
@@ -25,7 +23,7 @@ namespace Winform_CST2550
         private LinkLabel lnkViewAll;
         private StatusCard status;
 
-        // Number of "needs attention" items (the dashboard shows it on the bell)
+        // num of need attention items
         public int AttentionCount { get { return attention.Count; } }
 
         public DashboardHome(string userName, Action<string> showEvents)
@@ -43,7 +41,7 @@ namespace Winform_CST2550
             Build();
         }
 
-        // Build the parts (positions are set in LayoutParts)
+        // Build the parts 
         private void Build()
         {
             lblGreeting = new Label();
@@ -156,7 +154,7 @@ namespace Winform_CST2550
             attention.Bounds = new Rectangle(32 + half + 16, 246, inner - half - 16, 240);
 
             int tableW = (int)((inner - 16) * 0.62);
-            // The bottom row grows to fill the window (e.g. when it is maximised)
+            // The bottom row grows to fill the window 
             int bottomH = Math.Max(330, Height - 502 - 32);
             tableCard.Bounds = new Rectangle(32, 502, tableW, bottomH);
             status.Bounds = new Rectangle(32 + tableW + 16, 502, inner - tableW - 16, bottomH);
@@ -166,7 +164,7 @@ namespace Winform_CST2550
             content.Height = 502 + bottomH + 32;
         }
 
-        // Fill everything from the data (called whenever the page is shown)
+        // Fill everything from the data 
         public void RefreshData()
         {
             // Events loaded from EventService (AppData.ReloadAsync)
@@ -265,9 +263,9 @@ namespace Winform_CST2550
         }
     }
 
-    // 
+ 
     // Dark card with the next event and a live countdown
-    // 
+
     internal class HeroCard : RoundedPanel
     {
         private EventItem ev;
@@ -386,9 +384,9 @@ namespace Winform_CST2550
         }
     }
 
-    // 
-    // "Needs attention": events that need someone to act, worked out by rules
-    // 
+
+    // Needs attention: events that need someone to act, worked out by rules
+    
     internal class AttentionCard : RoundedPanel
     {
         private class Item
@@ -478,7 +476,7 @@ namespace Winform_CST2550
             return found;
         }
 
-        // How many events need attention (the number on the bell)
+        // number events requiring attention
         public static int CountNeeded(List<EventItem> eventsByDate)
         {
             return BuildItems(eventsByDate).Count;
@@ -518,7 +516,6 @@ namespace Winform_CST2550
                 return;
             }
 
-            // Up to 3 rows: icon tile, title, explanation, arrow
             for (int i = 0; i < items.Count && i < 3; i++)
             {
                 Item it = items[i];
@@ -573,9 +570,9 @@ namespace Winform_CST2550
         }
     }
 
-    // 
+  
     // Ring chart of the 4 statuses + bookings per venue
-    // 
+
     internal class StatusCard : RoundedPanel
     {
         private int[] counts = new int[4];
@@ -643,7 +640,7 @@ namespace Winform_CST2550
                 float sweep = 360f * counts[i] / total;
                 using (Pen pen = new Pen(StatusColour(i), 18))
                 {
-                    g.DrawArc(pen, ring, start, Math.Max(1, sweep - 2)); // small gap between parts
+                    g.DrawArc(pen, ring, start, Math.Max(1, sweep - 2)); 
                 }
                 start += sweep;
             }

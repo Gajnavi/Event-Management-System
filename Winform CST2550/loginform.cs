@@ -6,8 +6,6 @@ using EventManagementSystem.Services;
 
 namespace Winform_CST2550
 {
-    // First screen of the app. Everyone uses the same form: the role
-    // (Administrator, Manager or Coordinator) comes from the account in the database.
     internal class LoginForm : Form
     {
         private const int BrandWidth = 380;
@@ -19,7 +17,6 @@ namespace Winform_CST2550
         private Button btnSignIn;
 
         // Program.cs reads these after a successful login
-        // (the details are also kept in Session for the rest of the app)
         public string LoggedInName { get; private set; }
         public string LoggedInRole { get; private set; }
         public string LoggedInUsername { get; private set; }
@@ -38,9 +35,8 @@ namespace Winform_CST2550
             BuildLoginCard();
         }
 
-        // 
-        // STEP 1: the navy panel on the left
-        // 
+        //  the navy panel on the left
+      
         private void BuildBrandPanel()
         {
             Panel brand = new Panel();
@@ -99,9 +95,9 @@ namespace Winform_CST2550
             brand.Controls.Add(footer);
         }
 
-        // 
-        // STEP 2: the white sign-in card on the right
-        // 
+      
+        // the white sign-in card on the right
+     
         private void BuildLoginCard()
         {
             int cardWidth = 400;
@@ -156,7 +152,7 @@ namespace Winform_CST2550
             btnSignIn.Click += SignIn_Click;
             card.Controls.Add(btnSignIn);
 
-            AcceptButton = btnSignIn; // pressing Enter clicks "Sign in"
+            AcceptButton = btnSignIn; 
 
             Label hint = new Label();
             hint.Text = "New staff: sign in with your temporary password.\nAfter 3 wrong passwords the account is locked for 15 minutes.";
@@ -173,12 +169,12 @@ namespace Winform_CST2550
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            txtUsername.Focus(); // cursor starts in the username box
+            txtUsername.Focus(); 
         }
 
-        // 
-        // STEP 3: what happens when you click "Sign in"
-        // 
+    
+        //  what happens when you click "Sign in"
+ 
         private void ShowPassword_Changed(object sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
@@ -190,9 +186,9 @@ namespace Winform_CST2550
             lblError.Text = "";
 
             string username = txtUsername.Text.Trim();
-            string password = txtPassword.Text; // passwords are never trimmed
+            string password = txtPassword.Text; 
 
-            // 1. Both boxes must be filled in
+            // 1.Both boxes must be filled in
             if (username == "" || password == "")
             {
                 lblError.Text = "Please enter your username and password.";
@@ -200,7 +196,7 @@ namespace Winform_CST2550
             }
 
             // 2. The backend checks everything: wrong password, unknown user, inactive or locked
-            //    account (3 wrong passwords = 15 minutes). It gives one message for all of them.
+      
             btnSignIn.Enabled = false;
             UseWaitCursor = true;
             ServiceResult<UserSession> result;
@@ -210,7 +206,7 @@ namespace Winform_CST2550
             }
             catch (Exception ex)
             {
-                // e.g. no EMSConnection string in App.config, or SQL Server is not running
+             
                 System.Diagnostics.Trace.WriteLine(ex.ToString());
                 lblError.Text = Backend.UnreachableMessage(ex);
                 return;
