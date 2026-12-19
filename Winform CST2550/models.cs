@@ -116,13 +116,18 @@ namespace Winform_CST2550
         public const string TooSmall = "TooSmall";   // too small to confirm (enquiry allowed) -> grey
     }
 
-    // One active staff member's workload: Enquiry + Confirmed events only
-    internal class StaffWorkload
+    // One active staff member's workload for display: Enquiry + Confirmed events only.
+    // Filled from the backend's RecommendationService (v0.8 Intelligent Staff Allocation) by
+    // Recommendations.LoadStaffLoadsAsync; renamed from StaffWorkload so it no longer clashes with
+    // EventManagementSystem.Services.StaffWorkload.
+    internal class StaffLoadItem
     {
         public int StaffId { get; set; }
+        public string StaffName { get; set; }
+        public string Role { get; set; }
         public int Enquiries { get; set; }
         public int Confirmed { get; set; }
         public int Total { get { return Enquiries + Confirmed; } }
-        public bool IsRecommended { get; set; }    
+        public bool IsRecommended { get; set; }      // lowest workload, lowest StaffID on a tie (backend rule)
     }
 }

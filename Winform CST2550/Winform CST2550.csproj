@@ -51,6 +51,13 @@
     </Compile>
     <Compile Include="appdata.cs" />
     <Compile Include="backend.cs" />
+    <Compile Include="recommendations.cs" />
+    <Compile Include="bookingstudiopage.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aiassistantpage.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="formrules.cs" />
     <Compile Include="session.cs" />
     <Compile Include="eventactions.cs" />
