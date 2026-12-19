@@ -108,37 +108,33 @@ namespace EventManagementSystem.Tests
             Assert.AreEqual(VenueDayStates.Enquiry, CellFor(cells, 2).State);
         }
 
-        // AD06: workloads -> counts enquiries and confirmed events, skips inactive staff, recommends the least busy
+        // AD06 (changed in v0.8): staff workloads now come from the backend (see RecommendationServiceTests).
+        // The screen only picks out the person marked as recommended.
         [TestMethod]
-        public void AD06_GetStaffWorkloads_CountsAndRecommendsLeastBusy()
+        public void AD06_FindRecommended_PicksFlaggedPerson()
         {
-            AddEvent(1, 1, 1, "Enquiry", Day);
-            AddEvent(2, 1, 1, "Confirmed", Day.AddDays(1));
-            AddEvent(3, 1, 2, "Enquiry", Day.AddDays(2));
-            AddEvent(4, 1, 2, "Completed", Day.AddDays(3));   // finished events do not count
+            List<StaffLoadItem> loads = new List<StaffLoadItem>
+            {
+                new StaffLoadItem { StaffId = 1, IsRecommended = false },
+                new StaffLoadItem { StaffId = 2, IsRecommended = true }
+            };
 
-            List<StaffWorkload> list = AppData.GetStaffWorkloads();
-
-            Assert.AreEqual(2, list.Count);
-            StaffWorkload priya = list[0].StaffId == 1 ? list[0] : list[1];
-            StaffWorkload kevin = list[0].StaffId == 2 ? list[0] : list[1];
-            Assert.AreEqual(2, priya.Total);
-            Assert.AreEqual(1, kevin.Total);
-            Assert.IsTrue(kevin.IsRecommended);
-            Assert.IsFalse(priya.IsRecommended);
+            Assert.AreEqual(2, Recommendations.FindRecommended(loads).StaffId);
+            Assert.IsNull(Recommendations.FindRecommended(new List<StaffLoadItem>()));
         }
 
-        // AD07: workloads tie on total -> the one with fewer confirmed events is recommended
+        // AD07 (changed in v0.8): find a staff member's workload by ID; a missing ID gives null
         [TestMethod]
-        public void AD07_GetStaffWorkloads_TieBrokenByConfirmed()
+        public void AD07_FindLoad_ById()
         {
-            AddEvent(1, 1, 1, "Confirmed", Day);
-            AddEvent(2, 1, 2, "Enquiry", Day);
+            List<StaffLoadItem> loads = new List<StaffLoadItem>
+            {
+                new StaffLoadItem { StaffId = 1, Enquiries = 2 },
+                new StaffLoadItem { StaffId = 2, Enquiries = 1 }
+            };
 
-            List<StaffWorkload> list = AppData.GetStaffWorkloads();
-
-            StaffWorkload kevin = list[0].StaffId == 2 ? list[0] : list[1];
-            Assert.IsTrue(kevin.IsRecommended);
+            Assert.AreEqual(1, Recommendations.Find(loads, 2).Enquiries);
+            Assert.IsNull(Recommendations.Find(loads, 99));
         }
 
         // AD08: a vendor's ongoing count includes Enquiry and Confirmed events only

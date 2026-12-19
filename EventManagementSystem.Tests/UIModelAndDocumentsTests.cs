@@ -77,11 +77,11 @@ namespace EventManagementSystem.Tests
             Assert.IsFalse(new StaffItem { LockoutUntilUtc = null }.IsLocked);
         }
 
-        // MD05: workload total = enquiries + confirmed
+        // MD05 (changed in v0.8, StaffWorkload was renamed StaffLoadItem): total = enquiries + confirmed
         [TestMethod]
-        public void MD05_StaffWorkload_Total()
+        public void MD05_StaffLoadItem_Total()
         {
-            Assert.AreEqual(5, new StaffWorkload { Enquiries = 2, Confirmed = 3 }.Total);
+            Assert.AreEqual(5, new StaffLoadItem { Enquiries = 2, Confirmed = 3 }.Total);
         }
 
         // DC01: an Enquiry gives a PROPOSAL; a Confirmed event gives a BOOKING CONFIRMATION

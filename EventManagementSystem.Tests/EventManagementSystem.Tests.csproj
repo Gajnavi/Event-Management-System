@@ -49,10 +49,12 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
     <Compile Include="AdminProvisionerTests.cs" />
+    <Compile Include="AgentToolsTests.cs" />
     <Compile Include="AppDataTests.cs" />
     <Compile Include="AsyncClientRepositoryTests.cs" />
     <Compile Include="AsyncConcurrencyTests.cs" />
@@ -68,6 +70,7 @@
     <Compile Include="ClockAndAuthorisationTests.cs" />
     <Compile Include="CommonRulesTests.cs" />
     <Compile Include="DbtestHelpers.cs" />
+    <Compile Include="EmsAgentTests.cs" />
     <Compile Include="EventModelTests.cs" />
     <Compile Include="EventRepositoryTests.cs" />
     <Compile Include="EventRulesTests.cs" />
@@ -82,6 +85,8 @@
     <Compile Include="NodeTest.cs" />
     <Compile Include="PasswordHasherTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RecommendationModelTests.cs" />
+    <Compile Include="RecommendationServiceTests.cs" />
     <Compile Include="RegressionTests.cs" />
     <Compile Include="RulesConsistencyTests.cs" />
     <Compile Include="ServiceLayerTests.cs" />
@@ -92,12 +97,15 @@
     <Compile Include="TestHelpers.cs" />
     <Compile Include="UIModelAndDocumentsTests.cs" />
     <Compile Include="V06TestHelpers.cs" />
+    <Compile Include="V08TestHelpers.cs" />
     <Compile Include="VendorModelTests.cs" />
     <Compile Include="VendorRepositoryTests.cs" />
+    <Compile Include="VenueAdvisorTests.cs" />
     <Compile Include="VenueModelTests.cs" />
     <Compile Include="VenueRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClaudeClientTests.cs" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
