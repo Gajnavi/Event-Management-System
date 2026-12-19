@@ -21,4 +21,6 @@ using System.Runtime.InteropServices;
 // Version information for assembly
 [assembly: AssemblyVersion("0.3.1.0")]
 [assembly: AssemblyFileVersion("0.3.1.0")]
+[assembly: InternalsVisibleTo("Winform CST2550")]
+[assembly: InternalsVisibleTo("EventManagementSystem.AdminSetup")]
 [assembly: InternalsVisibleTo("EventManagementSystem.Tests")]

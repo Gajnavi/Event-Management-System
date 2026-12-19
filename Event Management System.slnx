@@ -1,4 +1,6 @@
-<Solution>
+﻿<Solution>
   <Project Path="Event Management System/Event Management System.csproj" Id="01e64678-92e8-4a95-9934-0e88c5eb75ac" />
   <Project Path="EventManagementSystem.Tests/EventManagementSystem.Tests.csproj" Id="e71c6750-dfb5-4774-9d4a-e50001a1a705" />
+  <Project Path="Winform CST2550/Winform CST2550.csproj" Id="aa0c4ef6-1b23-442b-bac3-9748dedf5dee" />
+  <Project Path="EventManagementSystem.AdminSetup/EventManagementSystem.AdminSetup.csproj" Id="592a8ded-4354-45dc-b951-ed84d42da757" />
 </Solution>
