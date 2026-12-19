@@ -381,6 +381,13 @@ namespace Winform_CST2550
             return copy;
         }
 
+        // Venue availability colours for the calendar's day card (display only).
+        // Painted from the loaded records on every repaint, including past days, so it does not call
+        // the backend; the same rule as RecommendationService.GetVenueAvailabilityAsync (Confirmed and
+        // Completed reserve, enquiries do not). Venue RECOMMENDATIONS come only from the backend
+        // (Booking Studio and AI Assistant use RecommendationService.FindSuitableVenuesAsync).
+        // Active venues only. A cell that is several things at once shows the first of:
+        // Reserved, TooSmall, Enquiry, Available.
         public static List<VenueDayCell> GetVenueAvailability(DateTime date, int guests)
         {
             List<VenueDayCell> cells = new List<VenueDayCell>();
@@ -404,29 +411,7 @@ namespace Winform_CST2550
             return cells;
         }
 
-        public static List<StaffWorkload> GetStaffWorkloads()
-        {
-            List<StaffWorkload> list = new List<StaffWorkload>();
-            foreach (StaffItem s in Staff)
-            {
-                if (!s.IsActive) { continue; }
-                StaffWorkload w = new StaffWorkload { StaffId = s.StaffId };
-                foreach (EventItem e in Events)
-                {
-                    if (e.StaffId != s.StaffId) { continue; }
-                    if (e.Status == "Enquiry") { w.Enquiries++; }
-                    else if (e.Status == "Confirmed") { w.Confirmed++; }
-                }
-                list.Add(w);
-            }
-            StaffWorkload best = null;
-            foreach (StaffWorkload w in list)
-            {
-                if (best == null || w.Total < best.Total || (w.Total == best.Total && w.Confirmed < best.Confirmed)) { best = w; }
-            }
-            if (best != null) { best.IsRecommended = true; }
-            return list;
-        }
+        // Staff workload and the recommendation come from the backend (v0.8): see Recommendations.cs
 
 
         public static string MakeTempPassword()

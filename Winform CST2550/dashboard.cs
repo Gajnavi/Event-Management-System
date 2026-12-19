@@ -31,6 +31,8 @@ namespace Winform_CST2550
         private VendorsPage vendorsPage;
         private StaffPage staffPage;
         private SettingsPage settingsPage;
+        private BookingStudioPage studioPage;     // v0.8 Interactive Booking Studio + Intelligent Staff Allocation
+        private AiAssistantPage assistantPage;    // v0.8 AI Arm
 
         // Program.cs checks these when the window closes
         public bool LoggedOut { get; private set; }
@@ -179,9 +181,10 @@ namespace Winform_CST2550
             workspace.Location = new Point(24, 96);
             sidebar.Controls.Add(workspace);
 
-            // Page name + icon name.
-            // view the staff list only Administrators can change staff accounts.
-            string[,] pages = new string[,] { { "Dashboard", "dashboard" }, { "Events", "calendar" }, { "Clients", "clients" },
+            // Page name + icon name. Every role sees every page (the backend lets all roles
+            // view the staff list); only Administrators can change staff accounts.
+            string[,] pages = new string[,] { { "Dashboard", "dashboard" }, { "Events", "calendar" },
+                                              { "Booking Studio", "star" }, { "AI Assistant", "chat" }, { "Clients", "clients" },
                                               { "Venues", "venues" }, { "Vendors", "vendors" },
                                               { "Staff", "staff" }, { "Settings", "settings" } };
 
@@ -396,6 +399,7 @@ namespace Winform_CST2550
         {
             if (currentPage == homePage && homePage != null) { homePage.RefreshData(); }
             else if (currentPage is ListPage) { ((ListPage)currentPage).RefreshList(); }
+            else if (currentPage == studioPage && studioPage != null) { studioPage.RefreshData(); }
             UpdateBadges();
         }
 
@@ -429,6 +433,12 @@ namespace Winform_CST2550
                 case "Events":
                     if (eventsPage == null) { eventsPage = new EventsPage(isAdmin, size); }
                     page = eventsPage; break;
+                case "Booking Studio":
+                    if (studioPage == null) { studioPage = new BookingStudioPage(); }
+                    page = studioPage; break;
+                case "AI Assistant":
+                    if (assistantPage == null) { assistantPage = new AiAssistantPage(); }
+                    page = assistantPage; break;
                 case "Clients":
                     if (clientsPage == null) { clientsPage = new ClientsPage(isAdmin, size); }
                     page = clientsPage; break;
