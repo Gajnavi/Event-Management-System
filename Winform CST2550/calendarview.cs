@@ -6,12 +6,6 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Month calendar of events (shown on the Events page when "Calendar" is picked).
-    // Click a day to see it on the right; double-click an empty day to book it.
-    // The right-hand card also shows every active venue's availability that day for the
-    // number of guests typed in "Guests": green available, orange enquiry (still available),
-    // grey too small to confirm, red reserved. Clicking a venue opens the event form with
-    // that venue, date and guest count filled in.
     internal class CalendarView : Panel
     {
         private DateTime month;          // first day of the month shown

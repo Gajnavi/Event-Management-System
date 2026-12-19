@@ -7,7 +7,6 @@ using EventManagementSystem.Services;
 namespace Winform_CST2550
 {
     // The backend services, created once and shared by every screen.
-    // Constructors are the backend's own (v0.6); no repository, query or rule is duplicated here.
     internal static class Backend
     {
         public static readonly Clock Clock = new Clock();
@@ -37,8 +36,7 @@ namespace Winform_CST2550
         // account deactivated). The main window listens and goes back to the login screen.
         public static event Action SessionEnded;
 
-        // A plain message for an error the services did not translate (no raw SQL text for users).
-        // The missing-connection-string message comes from the team's DatabaseConnection and is safe to show.
+  
         public static string UnreachableMessage(Exception ex)
         {
             if (ex is InvalidOperationException && ex.Message.Contains("connection string"))

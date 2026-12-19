@@ -4,10 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace Winform_CST2550
 {
-    // The frontend's copy of the backend v0.6 rules (CommonRules, StaffRules, EventRules).
-    // The forms check these BEFORE calling the backend, so the user sees the problem
-    // straight away and the messages are the same as the backend's.
-    // The backend still checks everything again; this class only gives quicker feedback.
+
     internal static class FormRules
     {
         // Fixed lists (must match the database CHECK constraints exactly)
@@ -162,7 +159,7 @@ namespace Winform_CST2550
                 if (text == null) { return fieldName + " is required when Other is selected."; }
                 if (text.Length > MaxOtherLength) { return fieldName + " cannot exceed " + MaxOtherLength + " characters."; }
             }
-            return null; // for other types the form clears the box, so it is never sent
+            return null; 
         }
 
         // Usernames (created by the backend from the staff name)
@@ -223,8 +220,7 @@ namespace Winform_CST2550
         public const string PasswordHint = "8+ characters with an uppercase letter, a lowercase letter, a digit and a symbol.";
 
         // Event statuses
-        // Allowed: Enquiry -> Confirmed or Cancelled, Confirmed -> Completed or Cancelled.
-        // Completed and Cancelled are final.
+     
         public static bool CanTransition(string from, string to)
         {
             if (from == "Enquiry") { return to == "Confirmed" || to == "Cancelled"; }

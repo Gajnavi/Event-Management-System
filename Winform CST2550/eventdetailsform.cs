@@ -6,8 +6,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Shows one event: booking reference, status progress, key facts,
-    // and buttons to move it along (Confirm -> Complete) or cancel it.
+    // Shows one event: booking reference, status progress, key facts,and buttons to move it along (Confirm -> Complete) or cancel it.
     internal class EventDetailsForm : Form
     {
         private EventItem ev;   // replaced by the reloaded record after every change
@@ -375,8 +374,7 @@ namespace Winform_CST2550
         }
     }
 
-    // Small pop-up that asks why an event is being cancelled.
-    // The backend also records who cancelled (the signed-in staff member) and when.
+    // Small pop-up that asks why an event is being cancelled. The backend also records who cancelled (the signed-in staff member) and when.
     internal class CancelEventForm : EditDialog
     {
         private readonly EventItem ev;

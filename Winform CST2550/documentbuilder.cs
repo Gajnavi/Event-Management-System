@@ -9,13 +9,7 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Builds the document a client receives, as an HTML page with CSS:
-    //   - Enquiry   -> a PROPOSAL (what we are offering)
-    //   - Confirmed -> a BOOKING CONFIRMATION
-    // Completed and cancelled events don't get one.
-    // It is saved in Documents\EMS and opened in the browser, where it can be
-    // printed or saved as PDF (Ctrl+P). Nothing is stored in the database: it is
-    // made fresh from the event's data each time.
+
     internal static class DocumentBuilder
     {
         // Makes the file and opens it in the browser

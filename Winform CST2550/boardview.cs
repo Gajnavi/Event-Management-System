@@ -5,12 +5,6 @@ using System.Windows.Forms;
 
 namespace Winform_CST2550
 {
-    // Pipeline board (shown on the Events page when "Board" is picked).
-    // One column per status. Drag a card to another column, or use its button,
-    // to change the event's status. Double-click a card to open the event.
-    // Only the moves the backend allows work:
-    //   Enquiry -> Confirmed or Cancelled, Confirmed -> Completed or Cancelled.
-    // Completed and Cancelled are final; "Rebook" creates a NEW enquiry from a cancelled event.
     internal class BoardView : Panel
     {
         private static readonly string[] Statuses = { "Enquiry", "Confirmed", "Completed", "Cancelled" };

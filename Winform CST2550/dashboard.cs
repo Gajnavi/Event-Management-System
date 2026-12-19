@@ -7,24 +7,19 @@ using EventManagementSystem.Security;
 
 namespace Winform_CST2550
 {
-    // The main window after login, for both roles.
-    //   Left:  sidebar menu (pages depend on the role)
-    //   Top:   search bar + notifications, on every page
-    //   Right: the page that is open
-    // Every role sees: Dashboard, Events, Clients, Venues, Vendors, Staff, Settings
     internal class DashboardForm : Form
     {
         private const int SidebarWidth = 240;
 
-        private readonly string userName;   // display name, e.g. "Jane Morel"
-        private readonly string username;   // login name, e.g. "jane"
-        private readonly string role;       // Administrator, Manager or Coordinator
-        private readonly bool isAdmin;      // only Administrators manage staff accounts and branding
+        private readonly string userName;  
+        private readonly string username;   
+        private readonly string role;       
+        private readonly bool isAdmin;      
 
         private Panel sidebar;
         private NavButton[] navButtons;
         private Panel topBar;
-        private Panel contentHost;      // holds whichever page is showing
+        private Panel contentHost;     
         private Control currentPage;
         private Panel lblBellCount;   // the round number on the bell (drawn smoothly in Paint)
 
@@ -68,9 +63,6 @@ namespace Winform_CST2550
             // The backend ended the session (30 minutes idle, password changed, account deactivated)
             Backend.SessionEnded += SessionEnded;
 
-            // Signs out after the backend's idle limit even if the user does nothing.
-            // Only reads the session's last-activity time, so it never calls the backend
-            // and never keeps the session alive.
             idleTimer = new Timer();
             idleTimer.Interval = 30000;
             idleTimer.Tick += IdleTimer_Tick;
@@ -92,7 +84,6 @@ namespace Winform_CST2550
             }
         }
 
-        // Loads every record from the backend once the window is on screen
         protected override async void OnShown(EventArgs e)
         {
             base.OnShown(e);
@@ -122,7 +113,7 @@ namespace Winform_CST2550
 
         private bool endingSession;
 
-        // Back to the login screen: close any open pop-ups first, then this window
+ 
         private void SessionEnded()
         {
             if (endingSession || IsDisposed) { return; }
@@ -145,10 +136,8 @@ namespace Winform_CST2550
             LoggedOut = true; // Program.cs sends the user back to the login form
             Close();
         }
-
-        // 
+        
         // Sidebar
-        // 
         private void BuildSidebar()
         {
             sidebar = new Panel();
@@ -269,10 +258,8 @@ namespace Winform_CST2550
             TextRenderer.DrawText(e.Graphics, initial, Theme.BodyBold, p.ClientRectangle,
                 Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
-
-        // 
+ 
         // Top bar (search + bell) and the page area
-        // 
         private void BuildRightSide()
         {
             Panel right = new Panel();
@@ -298,11 +285,10 @@ namespace Winform_CST2550
             search.Click += (sender, e) => OpenSearch();
             topBar.Controls.Add(search);
 
-            // Bell: number of "needs attention" items; click to go to the dashboard
             Button bell = new CleanButton();
             bell.Size = new Size(44, 44);
             bell.FlatStyle = FlatStyle.Flat;
-            bell.FlatAppearance.BorderSize = 0;   // rounded outline drawn below instead
+            bell.FlatAppearance.BorderSize = 0;  
             bell.FlatAppearance.MouseOverBackColor = Theme.CardBack;
             bell.BackColor = Theme.InputBack;
             bell.Cursor = Cursors.Hand;
@@ -322,7 +308,7 @@ namespace Winform_CST2550
             Ui.RoundCorners(bell, 10);
             topBar.Controls.Add(bell);
 
-            // Smooth circle with the number in it (a clipped Label looks jagged)
+            // Smooth circle with the number in it 
             lblBellCount = new Panel();
             lblBellCount.Size = new Size(20, 20);
             lblBellCount.BackColor = Theme.PageBack;
@@ -384,9 +370,8 @@ namespace Winform_CST2550
             else if (picked.Kind == "Vendor") { ShowPage("Vendors"); }
         }
 
-        // 
         // Switching pages
-        // 
+ 
         public void ShowPage(string pageName)
         {
             // Pages this role can't see fall back to the dashboard

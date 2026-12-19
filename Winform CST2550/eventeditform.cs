@@ -8,12 +8,6 @@ using EventManagementSystem.Services;
 
 namespace Winform_CST2550
 {
-    // Create / edit an event. Follows the backend's EventService:
-    //   - a NEW event is always an Enquiry (status changes happen in the event details)
-    //   - the date must be today or later for a new event, or when the date or venue changes
-    //   - an Enquiry may go over capacity or share a day with another booking (only a WARNING here);
-    //     a Confirmed event must fit the venue and be the only booking there that day (an ERROR)
-    //   - Completed and Cancelled events can't be edited
     internal class EventEditForm : EditDialog
     {
         private EventItem existing;   // refreshed after a partly saved edit
@@ -28,10 +22,10 @@ namespace Winform_CST2550
         // The Events page uses this to open the new event afterwards
         public int SavedEventId { get; private set; }
 
-        private readonly DateTime? presetDate;   // e.g. the day picked in the calendar
-        private readonly EventItem template;     // a cancelled event being rebooked as a new one
-        private readonly int presetVenueId;      // a venue picked in the calendar's availability list
-        private readonly int presetGuests;       // the guest count typed in the calendar
+        private readonly DateTime? presetDate;  
+        private readonly EventItem template;   
+        private readonly int presetVenueId;    
+        private readonly int presetGuests;       
 
         // Active staff workloads (Enquiry + Confirmed events), shown inside the staff drop-down.
         // Loaded from the backend's RecommendationService when the form opens (v0.8 Intelligent Staff Allocation)
@@ -100,7 +94,7 @@ namespace Winform_CST2550
             cboVenue = AddComboBox("Venue", VenueChoices());
             lblVenueCheck = AddNote("");
             cboStaff = AddComboBox("Staff in charge", StaffChoices());
-            // Each staff member is drawn with their workload bar and a "Recommended" tag
+         
             cboStaff.DrawMode = DrawMode.OwnerDrawFixed;
             cboStaff.ItemHeight = 36;
             cboStaff.DropDownHeight = 36 * 6 + 2;
@@ -266,8 +260,6 @@ namespace Winform_CST2550
             return Recommendations.Find(workloads, staffId);
         }
 
-        // One staff member in the drop-down: name, role, "Recommended" tag,
-        // and a bar split into enquiries (orange) and confirmed events (blue)
         private void StaffItem_Draw(object sender, DrawItemEventArgs e)
         {
             if (e.Index < 0) { return; }
@@ -335,7 +327,6 @@ namespace Winform_CST2550
             TextRenderer.DrawText(g, counts, Theme.Small, new Point(x + barWidth + 10, y + 19), Theme.TextMuted);
         }
 
-        // "+ New client": add a client, then pick them in the drop-down
         private void NewClient_Click(object sender, EventArgs e)
         {
             int newId;
@@ -359,8 +350,6 @@ namespace Winform_CST2550
             txtOtherType.BackColor = txtOtherType.Parent.BackColor;
         }
 
-        // Live message under the venue box: green = fine, amber = allowed for an enquiry
-        // but must be sorted before confirming, red = can't be saved
         private void UpdateVenueCheck()
         {
             VenueItem venue = AppData.FindVenue(SelectedComboId(cboVenue));
@@ -447,10 +436,6 @@ namespace Winform_CST2550
                 return "Completed or Cancelled events cannot be changed.";
             }
 
-            // Quick checks for usability. Everything else (date not in the past, active venue,
-            // active staff and vendors, capacity and clashes for Confirmed events) is checked by
-            // EventService, and its message is shown. An enquiry may go over capacity or share a
-            // day with another booking: the backend allows it and stops it at confirmation.
             string name = FormRules.NormaliseName(txtName.Text);
             string type = (string)cboType.SelectedItem;
             string problem = FormRules.RequiredText(name, "Event name", FormRules.MaxNameLength);
@@ -484,8 +469,7 @@ namespace Winform_CST2550
                 problem = Backend.Problem(created);
                 if (problem != null)
                 {
-                    // Lost connection or timeout: the enquiry may or may not exist now. Nothing is retried;
-                    // the lists are reloaded so the user can see whether it was created before saving again.
+
                     if (created.GetErrorCode() == ServiceErrorCodes.DatabaseError)
                     {
                         await AppData.ReloadAsync();
@@ -508,10 +492,6 @@ namespace Winform_CST2550
             bool savedSomething = false;
             ServiceResult<bool> step;
 
-            // For a Confirmed event, each call checks the guest count against the venue the event is at
-            // when that call runs. With more guests, move first: the old count fits the new venue whenever
-            // the new count does. With the same or fewer guests, save the details first: the new count
-            // fits the current venue. The backend still checks every step.
             bool moveFirst = moved && guests > existing.GuestCount;
 
             if (moveFirst)
@@ -569,11 +549,7 @@ namespace Winform_CST2550
             return null;
         }
 
-        // A step did not go through. Nothing is undone and nothing is retried automatically.
-        // Refused by a rule: that step was not saved. Lost connection or timeout (DatabaseError): that
-        // step may or may not have been saved. Either way, when anything may have been saved the records
-        // are reloaded at once, so every screen shows what is really saved, and this form compares
-        // against the saved event, so pressing Save again only repeats the steps still missing.
+
         private async Task<string> StopAfterProblem(bool savedSomething, string problem, string errorCode, int id)
         {
             // The session has ended: the main window is closing, so there is nothing to reload

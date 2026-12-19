@@ -5,10 +5,6 @@ using System.IO;
 
 namespace Winform_CST2550
 {
-    // The company's own settings ("white-label"): name, colour and contact line,
-    // plus each user's own choice of light or dark mode.
-    // Saved in a small text file next to the .exe (one "key=value" per line),
-    // so no database table is needed.
     internal static class AppSettings
     {
         public static string CompanyName = "EMS";

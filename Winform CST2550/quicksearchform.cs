@@ -16,8 +16,6 @@ namespace Winform_CST2550
         public string Tag;    // status for events, kind for the rest
     }
 
-    // Pop-up search over everything (opened from the top bar or with Ctrl+K).
-    // Type to filter; arrow keys to move; Enter to open; Esc to close.
     internal class QuickSearchForm : Form
     {
         private readonly TextBox txtQuery;
@@ -175,9 +173,7 @@ namespace Winform_CST2550
             string q = txtQuery.Text.Trim().ToLower();
             List<SearchResult> results = new List<SearchResult>();
 
-            // TODO: backend - a booking ref / event ID goes straight to the event service,
-            // which finds it in the custom hash table in O(1). The other matches
-            // come from the services' lists.
+
             foreach (EventItem ev in AppData.EventsByDate())
             {
                 string text = (ev.EventName + " " + ev.BookingRef + " " + AppData.ClientName(ev.ClientId) + " " +

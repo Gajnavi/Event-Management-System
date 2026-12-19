@@ -14,8 +14,7 @@ namespace Winform_CST2550
         private TextBox txtConfirm;
         private Label lblError;
 
-        // Opened by the login form, which already has the temporary password (the backend
-        // needs the current password to make the change)
+        // Opened by the login form, which already has the temporary password 
         public ChangePasswordForm(string temporaryPassword)
         {
             this.temporaryPassword = temporaryPassword;
@@ -94,8 +93,8 @@ namespace Winform_CST2550
             btnSave.Click += Save_Click;
             Controls.Add(btnSave);
 
-            AcceptButton = btnSave;   // Enter = Save
-            CancelButton = btnCancel; // Esc = Cancel
+            AcceptButton = btnSave;   
+            CancelButton = btnCancel; 
         }
 
         protected override void OnShown(EventArgs e)
@@ -118,8 +117,7 @@ namespace Winform_CST2550
                 return;
             }
 
-            // The backend checks the password rules, that it differs from the current one,
-            // and that the current one is right; its message is shown
+      
             saving = true;
             UseWaitCursor = true;
             ServiceResult<bool> result;

@@ -18,7 +18,6 @@ namespace Winform_CST2550
             // Company name, colour and light/dark mode from the settings file
             AppSettings.Load();
 
-            // Login -> Dashboard -> (Log out) -> Login again ...
             while (true)
             {
                 string name;
@@ -47,7 +46,6 @@ namespace Winform_CST2550
                     {
                         dashboard.ShowDialog();
 
-                        // Settings were saved: reopen the window with the new look, same user
                         if (dashboard.RestartRequested)
                         {
                             startPage = "Settings";
@@ -68,7 +66,6 @@ namespace Winform_CST2550
 
         private static void ShowError(object sender, System.Threading.ThreadExceptionEventArgs e)
         {
-            // Details for the developer (Visual Studio's Output window); a plain message for the user
             System.Diagnostics.Trace.WriteLine(e.Exception.ToString());
             MessageBox.Show("Something went wrong. Please try again.", "Event Management System",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
