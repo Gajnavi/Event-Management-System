@@ -574,7 +574,7 @@ Database records are stored locally within the configured SQL Server instance. P
 | Brian Kamuchisa | Team Leader, Scrum Master, project documentation and AI integration |
 | Tawonga T. Kagura | Secretary, meeting documentation, database development and integration |
 | Bhavish Seesurn | Custom data structures, algorithms and backend development |
-| Gajnavi Luchmun | Windows Forms development, user interface design and application integration |
-| Yukta Bocho Naiko | Software testing, quality assurance and application development support |
+| Gajnavi Luchmun | Async, Business Rules, user interface design and application integration |
+| Yukta Bocho Naiko | Software testing, quality assurance and application development support,  Windows Forms development, user interface design and application integration |
 
 Meeting minutes are on the `minutes-of-meeting` branch.
