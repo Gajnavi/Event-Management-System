@@ -16,16 +16,16 @@ The system also incorporates an Intelligent Booking Studio, venue recommendation
 
 | Version | Content |
 |---|---|
-| v0.1 | Initial custom hash table |
-| v0.2 | Hash table with dynamic resizing |
-| v0.3 / v0.3.1 | Domain models and application structure |
-| v0.4 | SQL Server database integration |
+| v0.1 | Initial custom hash table and linked list |
+| v0.2 | Hash table with dynamic resizing, count, ForEach and GetAllValues |
+| v0.3 / v0.3.1 | Domain models (client, venue, event, event–vendor link, staff, vendor) matching the database |
+| v0.4 | SQL Server database integration (repositories) |
 | v0.5 | Asynchronous database repositories |
-| v0.6 | Business services, rules, authentication, authorisation and security |
-| v0.7 | WinForms integration, secure administrator provisioning and application refinements |
-| v0.8 | Recommendation algorithms, Intelligent Booking Studio and AI integration |
-| v0.9 | Final integration and formal testing (planned) |
-| v1.0 | Final release (planned) |
+| v0.6 | Business rules, services, authentication, authorisation and password security |
+| v0.7 | WinForms application, booking documents and secure Administrator setup tool |
+| v0.8 | Intelligent staff allocation, venue recommendation, AI Venue Advisor and AI Assistant |
+| v0.9 | Formal system testing and performance evaluation (reported on testing branch) |
+| v1.0 | Final application verification and release (release status to be confirmed) |
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ An Anthropic API key is not required to operate the core Event Management System
 
 Both front-end projects reference the backend through relative project references.
 
-Backend classes remain `internal`. The backend's `Properties/AssemblyInfo.cs` grants access to `Winform CST2550` and `EventManagementSystem.AdminSetup` only.
+Backend classes remain `internal`. The backend's `Properties/AssemblyInfo.cs` grants access to the front-end projects. The testing branch also contains the test project.
 
 ## Database Setup
 
@@ -162,19 +162,13 @@ The default connection string is:
 Data Source=(local)\EMS2022;Initial Catalog=EventManagementSystemDB;Integrated Security=True;
 ```
 
-If your SQL Server instance has a different name, change the `Data Source` value in both configuration files:
+If your SQL Server instance has a different name, change the `Data Source` value in the applicable configuration files:
 
 - `Winform CST2550/App.config`
 - `EventManagementSystem.AdminSetup/App.config`
-- `EventManagementSystem.Tests/App.config`
+- `EventManagementSystem.Tests/App.config` (testing branch only)
 
-Never put a SQL user name or password in these files. Windows Authentication is used.
-
-Ensure that the database name matches the restored or newly created database.
-
-The application uses Windows Authentication to establish the database connection.
-
-SQL Server usernames and passwords must not be hardcoded into the application or committed to the repository.
+Ensure that the database name matches the restored or newly created database. Windows Authentication is used; do not hardcode or commit SQL Server credentials.
 
 ## Administrator Provisioning
 
@@ -270,6 +264,22 @@ The Event Management System provides the following functionalities:
 - Intelligent venue and staff recommendations
 - AI-assisted event planning
 
+## Using the application
+
+| Page | What you can do |
+|---|---|
+| **Dashboard** | Today's figures, events that need attention (bell icon), upcoming events |
+| **Events** | Calendar, board and list views. Create an event (always starts as an Enquiry), then edit, assign vendors, confirm, complete, cancel (with a reason) or reschedule. Open the booking document or a full-screen presentation view |
+| **Booking Studio** | Pick a date and guest count to see the recommended staff member and suitable venues, smallest first. Optionally ask the AI Venue Advisor to rank them |
+| **AI Assistant** | Ask questions such as *"Which venues are free on 20 June for 120 guests?"*. If you ask it to book something, review the prepared enquiry and press **Confirm and create** or **Discard** |
+| **Clients / Venues / Vendors** | Add, edit, search; deactivate instead of deleting records that are in use |
+| **Staff** | Administrators create accounts (a temporary password is shown once), edit, deactivate, unlock and reset passwords. Other roles can only view |
+| **Settings** | Change your password, switch dark mode, and (Administrator) set the company name, colour and contact line used on documents |
+
+- **Quick Search:** press **Ctrl + K** anywhere, or click the search bar, to find events, clients, venues and vendors.
+- **Calendar colours:** red = venue reserved (Confirmed or Completed event), orange = enquiry only, grey = venue too small, green = available.
+- **Event rules:** new and rescheduled events can't be in the past. A venue cannot have conflicting Confirmed or Completed bookings on the same date. Confirmed events need at least 1 guest and no more than the venue's capacity. An event can only be completed on or after its date. Completed and Cancelled events are final.
+
 ## Intelligent Booking and AI Integration
 
 The Event Management System includes intelligent recommendation and AI-powered functionalities to support event planning and decision-making.
@@ -298,6 +308,12 @@ The application integrates the Anthropic Claude API to support:
 AI-assisted operations remain subject to applicable business rules, validation and user authorisation.
 
 AI-generated recommendations are intended to assist users in making decisions and do not replace the application's business rules or validation mechanisms.
+
+Safety measures:
+- The AI only sees what its tools return. Staff data sent to it contains no emails, usernames or password details.
+- It can't change or delete records. It can only prepare an enquiry, which the user must confirm.
+- Venue suggestions are checked against the real list, so a venue the AI invents is ignored.
+- If the AI refuses, gives an unreadable reply, or the internet is down, a clear message is shown and the normal (non-AI) lists still work.
 
 ## Anthropic API Configuration
 
@@ -371,6 +387,8 @@ Repeat the configuration when launching the application from a new Command Promp
 
 Administrator privileges are not required for this configuration method.
 
+For persistent configuration, if permitted by Windows, use `setx ANTHROPIC_API_KEY "YOUR_ACTUAL_API_KEY"` and restart Visual Studio or open a new Command Prompt. If access is denied, use the temporary method above. Optionally set `EMS_AI_MODEL` to a supported model using the same environment-variable method. Leave it unset to use the application's configured default.
+
 ## Security and Credential Management
 
 The application incorporates security measures for staff authentication, database access and external API integration.
@@ -420,6 +438,47 @@ Available functionalities include:
 - SQL Server database operations
 
 Only external AI-powered functionalities require access to the Anthropic API.
+
+## Data Structures
+
+| Structure | Used for | Key operations | Time complexity |
+|---|---|---|---|
+| `HashTable<TKey,TValue>`: separate chaining with linked-list buckets; doubles in size when the load factor passes 0.75 | Storing and searching clients, venues, vendors, staff and events by ID | Insert, Search, TryGetValue, Update, Delete | O(1) average, O(n) worst case |
+| | | Resize | Expected O(n + m); worst-case O(n² + m) if rehashing uses linked-list append without a tail pointer (m = bucket count) |
+| | | ForEach, GetAllValues | O(n) |
+| `LinkedList<T>`: singly linked | Hash table buckets; lists of events and vendor links returned by queries | Insert (at end) | O(n) |
+| | | Search, Delete, TryFind | O(n) |
+| | | ForEach, Clear | O(n), O(1) |
+
+Reported performance on the team's test machine (hardware- and workload-dependent):
+- **Hash table:** 1,000 searches took about **0.1 ms** whether it held 1,000 or 100,000 items.
+- **Linked list:** searching for the last item took about 10× longer for every 10× more items.
+- **At 30,000 items**, the same 1,000 searches took 0.16 ms in the hash table and 135 ms in the linked list.
+
+## Running the Tests
+
+The test project `EventManagementSystem.Tests` contains **425 automated tests**. They're on the **testing** branch, with a tag for each tested version (`test-v0.2` … `test-v0.9`). To run them, check out the testing branch first.
+
+1. **Use an isolated test database or SQL Server instance.** Back up any existing data and verify that the scripts and all applicable connection strings target only the disposable test environment. Run `schema.sql`, then `seed_data.sql`. The database tests expect the original seed data. Never run these reset scripts against the restored demonstration database.
+2. **Run the tests before AdminSetup.** Test LG06 checks that the seed admin account still has its placeholder password.
+3. In Visual Studio: **Build → Rebuild Solution**, then **Test → Test Explorer → Run All Tests** (the double green arrow).
+4. Review the actual test results. The expected outcome is 0 failed and 0 not run.
+
+Notes:
+- No internet or AI key is needed. The AI tests use a fake AI client with fixed replies.
+- Database tests add their own records with random names. Reset the database before each full run.
+- **Performance tests** (category `Performance`, P01–P10) only record timings. Run them one at a time on a **Release** build and read the times under *Open additional output*. Reset the database afterwards, because P09 adds 1,000 events.
+- After testing, run the AdminSetup tool to use the app.
+
+| Test type | Examples |
+|---|---|
+| Unit | Hash table, linked list, models, business rules, password hashing, screen form rules |
+| Integration (database) | Repositories and services against SQL Server |
+| Concurrency | Many async database calls at once |
+| Security | Lockout, session timeout, permissions, HTML escaping, AI data limits |
+| AI (fake client) | Venue Advisor and AI Assistant: invented venues, refusals, timeouts, the Confirm step |
+| Regression | The whole suite is rerun on every version |
+| Performance | Hash table vs linked list timings at 1,000 / 10,000 / 100,000 items |
 
 ## Troubleshooting
 
@@ -479,6 +538,16 @@ If the expected demonstration records are not displayed:
 
 Database records are stored locally within the configured SQL Server instance. Pulling or cloning the GitHub repository does not automatically synchronise database records between computers.
 
+### Additional Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Duplicate key error when seeding | Check whether the database is already seeded. Do not rerun the seed script on the restored demonstration database. Reset only an isolated, disposable database if necessary. |
+| Account locked | Wait 15 minutes or ask an authorised Administrator to unlock the account. |
+| Solution Explorer is empty or reports invalid XML | Check the `.slnx` file for unresolved Git conflict markers and recover a known-good version. |
+| Tests show Not run | Rebuild the solution and select Run All Tests in Test Explorer. |
+| Database tests fail | Verify the isolated test database, original seed data and connection strings; run tests before AdminSetup. |
+
 ## Technologies Used
 
 | Technology | Purpose |
@@ -505,136 +574,5 @@ Database records are stored locally within the configured SQL Server instance. P
 | Bhavish Seesurn | Custom data structures, algorithms and backend development |
 | Gajnavi Luchmun | Windows Forms development, user interface design and application integration |
 | Yukta Bocho Naiko | Software testing, quality assurance and application development support |
-
-## Setting up the first Administrator (run once)
-
-The seed accounts store the placeholder `REPLACE_WITH_PBKDF2_HASH`, so **nobody can sign in until an Administrator is set up**. The database lives on each person's own PC, so everyone (including markers) runs this once on their own machine.
-
-1. In Visual Studio, right-click **EventManagementSystem.AdminSetup → Debug → Start New Instance**.
-2. Check the server and database shown, then enter the username **`admin`**.
-3. Type **`PROVISION`** to confirm.
-4. Enter a temporary password twice. It needs 8–128 characters, with an uppercase letter, a lowercase letter, a digit and a special character, e.g. `Temp#Pass1`.
-
-The tool only changes an active Administrator whose password is still the placeholder. Running it again is refused, and it never overwrites a real password. For later password problems, sign in as an Administrator and use **Staff → Reset password**.
-
-> If you also want to run the tests, run them **before** this step (see [Running the tests](#running-the-tests)).
-
-## Running the application
-
-1. Right-click **Winform CST2550 → Set as Startup Project**.
-2. Press **F5**.
-3. Sign in as `admin` with the temporary password. You'll be asked to choose a new password before the dashboard opens.
-
-## Using the application
-
-| Page | What you can do |
-|---|---|
-| **Dashboard** | Today's figures, events that need attention (bell icon), upcoming events |
-| **Events** | Calendar, board and list views. Create an event (always starts as an Enquiry), then edit, assign vendors, confirm, complete, cancel (with a reason) or reschedule. Open the booking document or a full-screen presentation view |
-| **Booking Studio** | Pick a date and guest count to see the recommended staff member and suitable venues, smallest first. Optionally ask the AI Venue Advisor to rank them |
-| **AI Assistant** | Ask questions such as *"Which venues are free on 20 June for 120 guests?"*. If you ask it to book something, review the prepared enquiry and press **Confirm and create** or **Discard** |
-| **Clients / Venues / Vendors** | Add, edit, search; deactivate instead of deleting records that are in use |
-| **Staff** | Administrators create accounts (a temporary password is shown once), edit, deactivate, unlock and reset passwords. Other roles can only view |
-| **Settings** | Change your password, switch dark mode, and (Administrator) set the company name, colour and contact line used on documents |
-
-- **Quick Search:** press **Ctrl + K** anywhere, or click the search bar, to find events, clients, venues and vendors.
-- **Calendar colours:** red = venue reserved (Confirmed or Completed event), orange = enquiry only, grey = venue too small, green = available.
-- **Event rules:** new and rescheduled events can't be in the past. A venue holds one Confirmed event per day. Confirmed events need at least 1 guest and no more than the venue's capacity. An event can only be completed on or after its date. Completed and Cancelled events are final.
-
-## AI features (optional)
-
-The app works fully without AI. The AI pages show *"not configured"* until a key is set.
-
-1. Get an API key from the Anthropic Console.
-2. Set it as a Windows user environment variable, then **restart Visual Studio**:
-   ```
-   setx ANTHROPIC_API_KEY "your-key-here"
-   ```
-3. *(Optional)* choose a model: `setx EMS_AI_MODEL "model-name"`. The default is `claude-sonnet-5-5`.
-
-Safety measures:
-- The AI only sees what its tools return. Staff data sent to it contains no emails, usernames or password details.
-- It can't change or delete records. It can only prepare an enquiry, which the user must confirm.
-- Venue suggestions are checked against the real list, so a venue the AI invents is ignored.
-- If the AI refuses, gives an unreadable reply, or the internet is down, a clear message is shown and the normal (non-AI) lists still work.
-
-## Data structures
-
-| Structure | Used for | Key operations | Time complexity |
-|---|---|---|---|
-| `HashTable<TKey,TValue>`: separate chaining with linked-list buckets; doubles in size when the load factor passes 0.75 | Storing and searching clients, venues, vendors, staff and events by ID | Insert, Search, TryGetValue, Update, Delete | O(1) average, O(n) worst case |
-| | | Resize | O(n), amortised O(1) per insert |
-| | | ForEach, GetAllValues | O(n) |
-| `LinkedList<T>`: singly linked | Hash table buckets; lists of events and vendor links returned by queries | Insert (at end) | O(n) |
-| | | Search, Delete, TryFind | O(n) |
-| | | ForEach, Clear | O(n), O(1) |
-
-Measured performance on the team's test machine:
-- **Hash table:** 1,000 searches took about **0.1 ms** whether it held 1,000 or 100,000 items.
-- **Linked list:** searching for the last item took about 10× longer for every 10× more items.
-- **At 30,000 items**, the same 1,000 searches took 0.16 ms in the hash table and 135 ms in the linked list.
-
-## Running the tests
-
-The test project `EventManagementSystem.Tests` contains **425 automated tests**. They're on the **testing** branch, with a tag for each tested version (`test-v0.2` … `test-v0.9`). To run them, check out the testing branch first.
-
-1. **Reset the database:** in SSMS, run `schema.sql`, then `seed_data.sql`. The database tests expect the seed data exactly as the script leaves it.
-2. **Run the tests before AdminSetup.** Test LG06 checks that the seed admin account still has its placeholder password.
-3. In Visual Studio: **Build → Rebuild Solution**, then **Test → Test Explorer → Run All Tests** (the double green arrow).
-4. All tests should pass, with 0 failed and 0 not run.
-
-Notes:
-- No internet or AI key is needed. The AI tests use a fake AI client with fixed replies.
-- Database tests add their own records with random names. Reset the database before each full run.
-- **Performance tests** (category `Performance`, P01–P10) only record timings. Run them one at a time on a **Release** build and read the times under *Open additional output*. Reset the database afterwards, because P09 adds 1,000 events.
-- After testing, run the AdminSetup tool to use the app.
-
-| Test type | Examples |
-|---|---|
-| Unit | Hash table, linked list, models, business rules, password hashing, screen form rules |
-| Integration (database) | Repositories and services against SQL Server |
-| Concurrency | Many async database calls at once |
-| Security | Lockout, session timeout, permissions, HTML escaping, AI data limits |
-| AI (fake client) | Venue Advisor and AI Assistant: invented venues, refusals, timeouts, the Confirm step |
-| Regression | The whole suite is rerun on every version |
-| Performance | Hash table vs linked list timings at 1,000 / 10,000 / 100,000 items |
-
-## Version history
-
-| Version | Content |
-|---|---|
-| v0.1 | Initial custom hash table and linked list |
-| v0.2 | Hash table with dynamic resizing, count, ForEach and GetAllValues |
-| v0.3 / v0.3.1 | Domain models (client, venue, event, event–vendor link, staff, vendor) matching the database |
-| v0.4 | SQL Server database integration (repositories) |
-| v0.5 | Asynchronous database repositories |
-| v0.6 | Business rules, services, authentication, authorisation and password security |
-| v0.7 | WinForms application, booking documents and secure Administrator setup tool |
-| v0.8 | Intelligent staff allocation, venue recommendation, AI Venue Advisor and AI Assistant |
-| v0.9 | Formal system testing and performance evaluation |
-| v1.0 | Final application verification and release |
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| *"The database could not be reached"* | Start the **SQL Server (EMS2022)** service (Windows Services), and check `Data Source` in `App.config` |
-| Can't sign in as `admin` | Run the AdminSetup tool (see above). It's needed once on every PC |
-| *"Violation of UNIQUE KEY constraint … admin@ems.mu"* when seeding | Run `schema.sql` first, then `seed_data.sql` |
-| Account locked | Wait 15 minutes, or ask an Administrator to unlock it on the Staff page |
-| AI pages say *"not configured"* | Set `ANTHROPIC_API_KEY` and restart Visual Studio |
-| Solution Explorer is empty or shows `Name cannot begin with '<'` | The `.slnx` file has a Git merge conflict. Restore it from the last commit |
-| Tests show "Not run" | Use **Run All Tests** (double arrow), not "Repeat Last Run". If they still don't run, check **Build → Rebuild** shows 0 errors |
-| Database tests fail | Reset the database (`schema.sql`, then `seed_data.sql`) and run the tests before AdminSetup |
-
-## Team
-
-| Role | Name |
-|---|---|
-| Scrum Master | Brian Kamuchisa |
-| Secretary | Tawonga T Kagura |
-| Developer | Bhavish Seesurn |
-| Developer | Gajnavi Luchmun |
-| Tester | Yukta Bocho Naiko |
 
 Meeting minutes are on the `minutes-of-meeting` branch.
