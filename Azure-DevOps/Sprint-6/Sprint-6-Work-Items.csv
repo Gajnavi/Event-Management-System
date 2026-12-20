@@ -1,0 +1,537 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"30","User Story","Initial draft","","Closed","Tawonga T Kagura","Event Management System\Sprint 6","2",,,,,,"CST2550; Documentation; Draft; Report-Writing","","Objective: Assemble the initial consolidated Word draft of the CST2550 technical report from team architecture, database, code, and test inputs.
+Expected output: Initial report layout and consolidated draft circulated to the team on 11 December (MoM #4, #10, #11)."
+"31","Task","get the content","30","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","2",,,,,,"Content-Collection; Dev-Notes; Report-Writing; Testing-Notes","","Objective: Gather developer, model-alignment, integration, and QA testing notes for inclusion in the technical report.
+Expected output: Consolidated developer and testing inputs delivered for the 11 December report draft (MoM #8, #10, #11)."
+"32","Task","Consult the developers","30","Closed","Tawonga T Kagura","Event Management System\Sprint 6","2",,,,,,"Coordination; Developer-Input; Pseudocode; Report-Writing","","Objective: Coordinate with developers (Bhavish and Gajnavi) to verify technical accuracy of hash table pseudocode, v0.3.1 models, and build standards.
+Expected output: Verified technical content and condensed pseudocode incorporated into the final draft (MoM #8, #11, #12)."
+"33","User Story","Finial draft","","Closed","Brian Kamuchisa","Event Management System\Sprint 6","2",,,,,,"CST2550; Final-Draft; Report-Writing; Rubric-Check","","Objective: Finalize the CST2550 technical report draft, ensuring full alignment with the coursework marking rubric and 7-page limit.
+Expected output: Approved final 7-page technical report PDF signed off for submission (MoM #11, #12)."
+"34","Task","Check for errors","33","Closed","Brian Kamuchisa","Event Management System\Sprint 6","2",,,,,,"QA; Report-Writing; Review; Rubric-Audit","","Objective: Audit the report draft against the CST2550 rubric, 7-page cap, SQL test counts (16/16), and model checks (8/8).
+Expected output: Error-free, rubric-aligned report content confirmed during final review (MoM #10–#12)."
+"35","Task","format the with the report","33","Closed","Tawonga T Kagura","Event Management System\Sprint 6","2",,,,,,"7-Page-Limit; Formatting; PDF-Export; Report-Writing","","Objective: Format diagrams, 3NF schema tables, condensed pseudocode, and test summaries to fit within the 7-page CST2550 maximum.
+Expected output: Properly formatted 7-page PDF exported and verified (MoM #11, #12)."
+"36","Task","add citations","33","Closed","Tawonga T Kagura","Event Management System\Sprint 6","2",,,,,,"Citations; Documentation; References; Report-Writing","","Objective: Add and verify technical references and citations across the final CST2550 technical report.
+Expected output: Complete, properly cited final technical report ready for PDF export (MoM #11, #12)."
+"335","Epic","Sprint 6 — AI Integration, Finalisation and Submission","","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,,,,,"AI-Agent; EMS; Epic; Finalisation; Retrospective-Record; Sprint-6; Submission; V0.8","","Add the AI assistant, AI venue adviser and intelligent booking studio (v0.8) using the Anthropic API safely, integrate and verify the final version, prepare the demonstration and complete the documentation and submission.
+Sprint objectives: - Integrate Claude through ClaudeClient with the key in ANTHROPIC_API_KEY (optional EMS_AI_MODEL).
+- Keep the AI inside business rules: tools call services and enquiries need staff confirmation.
+- Merge and verify the final build.
+- Complete the demonstration, documentation and submission.
+Expected deliverables: - v0.8 AI features (PR #17).
+- EMS.Tests.v0.8 (78 test methods, Downloads).
+- Demonstration script and video.
+- Final report, README and submission package.
+Features: - 6.1 AI Architecture and Integration
+- 6.2 Intelligent Application Features
+- 6.3 Final Application Integration
+- 6.4 Demonstration Preparation
+- 6.5 Final Documentation and Submission
+Evidence window: Observed repository activity 19 Dec 2026 (v0.8 integration 15:09, PR #18 merged 17:15, PR #17 merged 17:45). No repository evidence of the report, video or submission dates. Sprint start and finish dates are intentionally left blank until the team confirms the official dates.
+Record status: Retrospective planning record created in the New state. The team closes items manually against actual completion evidence."
+"336","Feature","6.1 AI Architecture and Integration","335","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,,,,,"AI-Agent; AI-Architecture-and-Integration; EMS; Feature; Retrospective-Record; Sprint-6; V0.8","","Connect the EMS to Claude through a small API client that reads its credentials from the environment, handles errors, and keeps the AI behind the existing service layer.
+Objectives: - A secure, reliable connection to the Anthropic API.
+Expected outcomes: - ClaudeClient with environment-based configuration and error handling.
+Acceptance criteria: - The key is read from ANTHROPIC_API_KEY (ANTHROPIC_AUTH_TOKEN also supported) and never stored in source or App.config.
+- The model comes from EMS_AI_MODEL with a default (claude-sonnet-5-5).
+- API, network and timeout errors produce a clear message and never crash the app.
+User stories: - 6.1.1 Establish AI Service Integration
+Parent: Sprint 6 — AI Integration, Finalisation and Submission
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"337","User Story","6.1.1 Establish AI Service Integration","336","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","5.0",,,,,"AI-Agent; AI-Architecture-and-Integration; EMS; Retrospective-Record; Sprint-6; User-Story; V0.8","- Requirements for the assistant (scope, allowed actions, confirmation) are written down.
+- ClaudeClient sends requests asynchronously with HttpClient.
+- Missing key and API errors are handled gracefully.","Description: Establish AI Service Integration delivers the part of “6.1 AI Architecture and Integration” in which the application to talk to Claude securely, so that AI features can be added without exposing credentials.
+User story: As a member of staff using EMS, I want the application to talk to Claude securely, so that AI features can be added without exposing credentials.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.1.1.1 Define AI assistant requirements — Brian Kamuchisa, 2 h
+- 6.1.1.2 Integrate Claude API — Brian Kamuchisa, 4 h
+- 6.1.1.3 Implement secure API credential handling — Brian Kamuchisa, 2 h
+- 6.1.1.4 Implement AI response and error handling — Brian Kamuchisa, 3 h
+Story points: 5 (derived from 11 h of proposed task estimates)
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent feature: 6.1 AI Architecture and Integration"
+"338","Task","6.1.1.1 Define AI assistant requirements","337","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"2.0",,,"Requirements","AI-Agent; AI-Architecture-and-Integration; EMS; Requirements; Retrospective-Record; Sprint-6; V0.8","","Description: Decide what the AI may and may not do. This is required for user story 6.1.1 Establish AI Service Integration, where the application to talk to Claude securely; its output (AI requirements note) contributes to feature 6.1 AI Architecture and Integration.
+Objective: Decide what the AI may and may not do.
+Implementation steps: - List questions the assistant should answer from EMS data.
+- Decide that it may draft enquiries but staff must confirm.
+- List data it must never see (passwords, lockout data, emails).
+- Review against Sprint 0 AI research (#111–#115).
+Expected deliverables: AI requirements note.
+Completion criteria: Requirements agreed by the team.
+Dependencies: 0.3.6.5
+Evidence to check before closing: Sprint 0 items #111–#115; AgentTools.cs comment on excluded staff data.
+Parent user story: 6.1.1 Establish AI Service Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"339","Task","6.1.1.2 Integrate Claude API","337","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"4.0",,,"Development","AI-Agent; AI-Architecture-and-Integration; Development; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Call the Anthropic Messages API from C#. This is required for user story 6.1.1 Establish AI Service Integration, where the application to talk to Claude securely; its output (Agent/ClaudeClient.cs) contributes to feature 6.1 AI Architecture and Integration.
+Objective: Call the Anthropic Messages API from C#.
+Implementation steps: - Implement ClaudeClient with HttpClient and async calls.
+- Build request JSON with model, system prompt, messages and tools.
+- Parse text and tool-use responses.
+Expected deliverables: Agent/ClaudeClient.cs.
+Completion criteria: A test prompt returns a parsed response.
+Dependencies: 6.1.1.1
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.1.1 Establish AI Service Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"340","Task","6.1.1.3 Implement secure API credential handling","337","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"2.0",,,"Development","AI-Agent; AI-Architecture-and-Integration; Development; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Keep the API key out of source control. This is required for user story 6.1.1 Establish AI Service Integration, where the application to talk to Claude securely; its output (Credential handling in ClaudeClient.cs) contributes to feature 6.1 AI Architecture and Integration.
+Objective: Keep the API key out of source control.
+Implementation steps: - Read ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN) with Environment.GetEnvironmentVariable.
+- Read optional EMS_AI_MODEL with a default.
+- Show a clear message when no key is set.
+- Never log the key.
+Expected deliverables: Credential handling in ClaudeClient.cs.
+Completion criteria: No key appears in the repository and the app works when the variable is set.
+Dependencies: 6.1.1.2
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.1.1 Establish AI Service Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"341","Task","6.1.1.4 Implement AI response and error handling","337","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"3.0",,,"Development","AI-Agent; AI-Architecture-and-Integration; Development; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Handle failures without crashing. This is required for user story 6.1.1 Establish AI Service Integration, where the application to talk to Claude securely; its output (Error handling in ClaudeClient.cs and callers) contributes to feature 6.1 AI Architecture and Integration.
+Objective: Handle failures without crashing.
+Implementation steps: - Handle HTTP errors, timeouts and malformed responses.
+- Return user-friendly messages.
+- Allow the app to work without AI when unavailable.
+Expected deliverables: Error handling in ClaudeClient.cs and callers.
+Completion criteria: Each failure type shows a message and the app continues.
+Dependencies: 6.1.1.2
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.1.1 Establish AI Service Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"342","Feature","6.2 Intelligent Application Features","335","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,,,,,"AI-Agent; EMS; Feature; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Use Claude and the RecommendationService to help staff: a conversational assistant that can draft enquiries for confirmation, an AI venue adviser, and a booking studio with staff workload analysis and recommendations.
+Objectives: - Faster, better-informed booking decisions.
+Expected outcomes: - AI assistant page, venue adviser, booking studio and RecommendationService.
+Acceptance criteria: - Agent tools call EMS services so rules and authorisation still apply.
+- Drafted enquiries are held in PendingEnquiry until staff confirm.
+- Calendar availability and staff workload use RecommendationService instead of the interim v0.7 calculations.
+User stories: - 6.2.1 Implement AI Assistant
+- 6.2.2 Implement AI Venue Advisor
+- 6.2.3 Implement Intelligent Booking Studio
+Parent: Sprint 6 — AI Integration, Finalisation and Submission
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"343","User Story","6.2.1 Implement AI Assistant","342","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","5.0",,,,,"AI-Agent; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; User-Story; V0.8","- EmsAgent runs the tool-use loop with AgentTools.
+- Enquiries are only created after staff confirm the PendingEnquiry.
+- The assistant page shows the conversation and confirms with a toast (“Enquiry … created”).","Description: Implement AI Assistant delivers the part of “6.2 Intelligent Application Features” in which an AI assistant that answers questions about EMS data and drafts enquiries, so that I can respond to clients faster.
+User story: As the EMS project team, I want an AI assistant that answers questions about EMS data and drafts enquiries, so that I can respond to clients faster.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.2.1.1 Implement conversational assistant — Brian Kamuchisa, 4 h
+- 6.2.1.2 Implement controlled enquiry creation — Brian Kamuchisa, 4 h
+- 6.2.1.3 Integrate AI assistant interface — Brian Kamuchisa, 3 h
+Story points: 5 (derived from 11 h of proposed task estimates)
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent feature: 6.2 Intelligent Application Features"
+"344","Task","6.2.1.1 Implement conversational assistant","343","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"4.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Answer staff questions using EMS data. This is required for user story 6.2.1 Implement AI Assistant, where an AI assistant that answers questions about EMS data and drafts enquiries; its output (Agent/EmsAgent.cs, AgentTools.cs) contributes to feature 6.2 Intelligent Application Features.
+Objective: Answer staff questions using EMS data.
+Implementation steps: - Implement EmsAgent with conversation history.
+- Define read-only AgentTools for events, venues, clients and workload.
+- Run the tool-use loop until a final answer.
+Expected deliverables: Agent/EmsAgent.cs, AgentTools.cs.
+Completion criteria: The assistant answers with real data from the database.
+Dependencies: 6.1.1.4
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.1 Implement AI Assistant
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"345","Task","6.2.1.2 Implement controlled enquiry creation","343","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"4.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Let the agent draft enquiries without saving on its own. This is required for user story 6.2.1 Implement AI Assistant, where an AI assistant that answers questions about EMS data and drafts enquiries; its output (Agent/PendingEnquiry.cs and confirmation flow) contributes to feature 6.2 Intelligent Application Features.
+Objective: Let the agent draft enquiries without saving on its own.
+Implementation steps: - Add a tool that builds a PendingEnquiry.
+- Show the draft for staff confirmation.
+- Save through EventService.CreateEnquiryAsync only after confirmation.
+Expected deliverables: Agent/PendingEnquiry.cs and confirmation flow.
+Completion criteria: No enquiry is saved without explicit staff confirmation.
+Dependencies: 6.2.1.1
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.1 Implement AI Assistant
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"346","Task","6.2.1.3 Integrate AI assistant interface","343","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"3.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Give staff a chat page. This is required for user story 6.2.1 Implement AI Assistant, where an AI assistant that answers questions about EMS data and drafts enquiries; its output (Winform CST2550/aiassistantpage.cs) contributes to feature 6.2 Intelligent Application Features.
+Objective: Give staff a chat page.
+Implementation steps: - Build aiassistantpage.cs.
+- Show messages, tool results and pending enquiries.
+- Show errors and confirmations as toasts.
+Expected deliverables: Winform CST2550/aiassistantpage.cs.
+Completion criteria: The page works end to end with the agent.
+Dependencies: 6.2.1.2
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.1 Implement AI Assistant
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"347","User Story","6.2.2 Implement AI Venue Advisor","342","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","3.0",,,,,"AI-Agent; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; User-Story; V0.8","- ClaudeVenueAdvisor implements IVenueRecommendationService and returns VenueRecommendation results.
+- Only venues with enough capacity and free on the date are suggested.
+- A clear fallback is shown when AI is unavailable.","Description: Implement AI Venue Advisor delivers the part of “6.2 Intelligent Application Features” in which venue suggestions that respect capacity and availability, so that I choose a suitable venue quickly.
+User story: As the EMS project team, I want venue suggestions that respect capacity and availability, so that I choose a suitable venue quickly.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.2.2.1 Implement venue recommendation logic — Brian Kamuchisa, 3 h
+- 6.2.2.2 Integrate venue capacity and availability — Brian Kamuchisa, 3 h
+Story points: 3 (derived from 6 h of proposed task estimates)
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent feature: 6.2 Intelligent Application Features"
+"348","Task","6.2.2.1 Implement venue recommendation logic","347","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"3.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Suggest and explain venue choices. This is required for user story 6.2.2 Implement AI Venue Advisor, where venue suggestions that respect capacity and availability; its output (Agent/VenueAdvisor.cs, VenueRecommendation.cs) contributes to feature 6.2 Intelligent Application Features.
+Objective: Suggest and explain venue choices.
+Implementation steps: - Define IVenueRecommendationService.
+- Implement ClaudeVenueAdvisor with structured output.
+- Return ranked VenueRecommendation objects with reasons.
+Expected deliverables: Agent/VenueAdvisor.cs, VenueRecommendation.cs.
+Completion criteria: The adviser returns ranked suggestions with reasons.
+Dependencies: 6.1.1.4
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.2 Implement AI Venue Advisor
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"349","Task","6.2.2.2 Integrate venue capacity and availability","347","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"3.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Ground suggestions in real constraints. This is required for user story 6.2.2 Implement AI Venue Advisor, where venue suggestions that respect capacity and availability; its output (Filtering in VenueAdvisor / RecommendationService) contributes to feature 6.2 Intelligent Application Features.
+Objective: Ground suggestions in real constraints.
+Implementation steps: - Filter venues by capacity ≥ guest count.
+- Exclude venues booked on the date (RecommendationService availability).
+- Pass only eligible venues to the AI.
+Expected deliverables: Filtering in VenueAdvisor / RecommendationService.
+Completion criteria: No suggested venue is over capacity or already booked.
+Dependencies: 6.2.2.1, 6.2.3.2
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.2 Implement AI Venue Advisor
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"350","User Story","6.2.3 Implement Intelligent Booking Studio","342","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","5.0",,,,,"AI-Agent; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; User-Story; V0.8","- RecommendationService returns VenueAvailability and StaffWorkload from real records.
+- RecommendStaffAsync suggests the least-loaded active staff member.
+- Bookings created in the studio go through EventService and its rules.","Description: Implement Intelligent Booking Studio delivers the part of “6.2 Intelligent Application Features” in which a booking studio showing availability, staff workload and recommendations, so that bookings are balanced across staff and venues.
+User story: As the EMS project team, I want a booking studio showing availability, staff workload and recommendations, so that bookings are balanced across staff and venues.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.2.3.1 Implement Booking Studio interface — Brian Kamuchisa, 4 h
+- 6.2.3.2 Implement staff workload analysis — Brian Kamuchisa, 3 h
+- 6.2.3.3 Implement staff recommendations — Brian Kamuchisa, 3 h
+Story points: 5 (derived from 10 h of proposed task estimates)
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs. README “v0.8 integration points”.
+Parent feature: 6.2 Intelligent Application Features"
+"351","Task","6.2.3.1 Implement Booking Studio interface","350","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"4.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Bring availability, workload and suggestions into one booking screen. This is required for user story 6.2.3 Implement Intelligent Booking Studio, where a booking studio showing availability, staff workload and recommendations; its output (Winform CST2550/bookingstudiopage.cs, recommendations.cs) contributes to feature 6.2 Intelligent Application Features.
+Objective: Bring availability, workload and suggestions into one booking screen.
+Implementation steps: - Build bookingstudiopage.cs.
+- Show venue availability, staff workload and AI suggestions.
+- Create the enquiry through EventService and show the booking reference.
+Expected deliverables: Winform CST2550/bookingstudiopage.cs, recommendations.cs.
+Completion criteria: A booking can be created from the studio and respects all rules.
+Dependencies: 6.2.2.2, 6.2.3.3
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.3 Implement Intelligent Booking Studio
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"352","Task","6.2.3.2 Implement staff workload analysis","350","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"3.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Measure each staff member's current load. This is required for user story 6.2.3 Implement Intelligent Booking Studio, where a booking studio showing availability, staff workload and recommendations; its output (Services/RecommendationService.cs, StaffWorkload.cs) contributes to feature 6.2 Intelligent Application Features.
+Objective: Measure each staff member's current load.
+Implementation steps: - Count ongoing events per active staff member in RecommendationService.
+- Return StaffWorkload results.
+- Replace the interim GetStaffWorkloads in appdata.cs.
+Expected deliverables: Services/RecommendationService.cs, StaffWorkload.cs.
+Completion criteria: Workload counts match the database.
+Dependencies: 6.1.1.1
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.3 Implement Intelligent Booking Studio
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"353","Task","6.2.3.3 Implement staff recommendations","350","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"3.0",,,"Development","AI-Agent; Development; EMS; Intelligent-Application-Features; Retrospective-Record; Sprint-6; V0.8","","Description: Suggest who should handle a new booking. This is required for user story 6.2.3 Implement Intelligent Booking Studio, where a booking studio showing availability, staff workload and recommendations; its output (RecommendStaffAsync in RecommendationService.cs) contributes to feature 6.2 Intelligent Application Features.
+Objective: Suggest who should handle a new booking.
+Implementation steps: - Implement RecommendStaffAsync using StaffWorkload.
+- Exclude inactive staff.
+- Show the suggestion in the studio.
+Expected deliverables: RecommendStaffAsync in RecommendationService.cs.
+Completion criteria: The recommended staff member is active and least loaded.
+Dependencies: 6.2.3.2
+Evidence to check before closing: Commit 452e57b “Integrate v0.8 AI assistant, venue adviser and intelligent booking studio” (Brian Kamuchisa, 19 Dec 2026), merged via PR #17. Agent/ClaudeClient.cs, EmsAgent.cs, AgentTools.cs, PendingEnquiry.cs, VenueAdvisor.cs; Services/RecommendationService.cs; Winform CST2550/aiassistantpage.cs, bookingstudiopage.cs, recommendations.cs.
+Parent user story: 6.2.3 Implement Intelligent Booking Studio
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"354","Feature","6.3 Final Application Integration","335","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,,,,,"AI-Agent; EMS; Feature; Final-Application-Integration; Retrospective-Record; Sprint-6; V0.8","","Merge the v0.7 and v0.8 branches into main, resolve conflicts, and verify the final build and its AI features.
+Objectives: - One verified final version on main.
+Expected outcomes: - Merged main branch; build and AI test results.
+Acceptance criteria: - PR #18 (feature/v0.7) and PR #17 (feature/v0.8) are merged.
+- The solution builds from a clean clone of main.
+- AI tests run without calling the paid API.
+User stories: - 6.3.1 Integrate Final Application Version
+Parent: Sprint 6 — AI Integration, Finalisation and Submission
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"355","User Story","6.3.1 Integrate Final Application Version","354","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","5.0",,,,,"AI-Agent; EMS; Final-Application-Integration; Retrospective-Record; Sprint-6; User-Story; V0.8","- The v0.8 pull request is reviewed before merging.
+- Merge conflicts between main and feature/v0.8 are resolved.
+- Final build and AI functionality are verified and recorded.","Description: Integrate Final Application Version delivers the part of “6.3 Final Application Integration” in which the final branches merged and the build verified, so that the submitted code is a single, working version.
+User story: As the EMS project team, I want the final branches merged and the build verified, so that the submitted code is a single, working version.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.3.1.1 Review v0.8 pull request — Gajnavi Luchmun, 2 h
+- 6.3.1.2 Resolve integration conflicts — Gajnavi Luchmun, 2 h
+- 6.3.1.3 Verify final application build — Yukta Bocho Naiko, 2 h
+- 6.3.1.4 Validate AI functionality — Yukta Bocho Naiko, 3 h
+Story points: 5 (derived from 9 h of proposed task estimates)
+Evidence to check before closing: Merges d48fde7 (PR #18, Gajnavi), 62ae8e0 (main into feature/v0.8, Gajnavi), 42abd63 (PR #17, yuktabn), 19 Dec 2026. EMS.Tests.v0.8 (Downloads).
+Parent feature: 6.3 Final Application Integration"
+"356","Task","6.3.1.1 Review v0.8 pull request","355","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"2.0",,,"Development","AI-Agent; Development; EMS; Final-Application-Integration; Retrospective-Record; Sprint-6; V0.8","","Description: Peer-review the AI integration before merging. This is required for user story 6.3.1 Integrate Final Application Version, where the final branches merged and the build verified; its output (PR #17 review) contributes to feature 6.3 Final Application Integration.
+Objective: Peer-review the AI integration before merging.
+Implementation steps: - Review the PR #17 diff.
+- Check no API key is committed.
+- Build locally and approve or comment.
+Expected deliverables: PR #17 review.
+Completion criteria: PR #17 is reviewed with no unresolved comments.
+Dependencies: 6.2.3.1
+Evidence to check before closing: PR #17 merged by yuktabn (42abd63). Confirm the review record on GitHub before closing.
+Parent user story: 6.3.1 Integrate Final Application Version
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"357","Task","6.3.1.2 Resolve integration conflicts","355","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"2.0",,,"Development","AI-Agent; Development; EMS; Final-Application-Integration; Retrospective-Record; Sprint-6; V0.8","","Description: Merge main into feature/v0.8 cleanly. This is required for user story 6.3.1 Integrate Final Application Version, where the final branches merged and the build verified; its output (Merge commit 62ae8e0) contributes to feature 6.3 Final Application Integration.
+Objective: Merge main into feature/v0.8 cleanly.
+Implementation steps: - Merge main into feature/v0.8.
+- Resolve conflicts in shared WinForms and service files.
+- Build and smoke-test.
+Expected deliverables: Merge commit 62ae8e0.
+Completion criteria: Merged branch builds and runs.
+Dependencies: 6.3.1.1
+Evidence to check before closing: Commit 62ae8e0 “Merge branch 'main' into feature/v0.8” (Gajnavi, 19 Dec 2026).
+Parent user story: 6.3.1 Integrate Final Application Version
+Reconciliation note: The conflict-resolution merge was committed by Gajnavi. Reassigned to match commit evidence. Baseline assignee: Brian Kamuchisa.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"358","Task","6.3.1.3 Verify final application build","355","Closed","Yukta Bocho Naiko","Event Management System\Sprint 6","1",,"2.0",,,"Testing","AI-Agent; EMS; Final-Application-Integration; Retrospective-Record; Sprint-6; Testing; V0.8","","Description: Confirm the final main branch builds and runs. This is required for user story 6.3.1 Integrate Final Application Version, where the final branches merged and the build verified; its output (Final build check) contributes to feature 6.3 Final Application Integration.
+Objective: Confirm the final main branch builds and runs.
+Implementation steps: - Clone main fresh.
+- Build all three projects.
+- Sign in and smoke-test each page.
+Expected deliverables: Final build check.
+Completion criteria: Clean clone builds and the smoke test passes.
+Dependencies: 6.3.1.2
+Evidence to check before closing: Main at 42abd63.
+Parent user story: 6.3.1 Integrate Final Application Version
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"359","Task","6.3.1.4 Validate AI functionality","355","Closed","Yukta Bocho Naiko","Event Management System\Sprint 6","1",,"3.0",,,"Testing","AI-Agent; EMS; Final-Application-Integration; Retrospective-Record; Sprint-6; Testing; V0.8","","Description: Test the AI features without real API calls. This is required for user story 6.3.1 Integrate Final Application Version, where the final branches merged and the build verified; its output (EMS.Tests.v0.8 results) contributes to feature 6.3 Final Application Integration.
+Objective: Test the AI features without real API calls.
+Implementation steps: - Run ClaudeClientTests with a stubbed HTTP handler.
+- Run EmsAgentTests, AgentToolsTests and VenueAdvisorTests.
+- Run RecommendationServiceTests and record results.
+Expected deliverables: EMS.Tests.v0.8 results.
+Completion criteria: AI tests run offline and results are recorded.
+Dependencies: 6.3.1.3
+Evidence to check before closing: EMS.Tests.v0.8: 9 files, 78 test methods (Downloads only; not committed to the repository).
+Parent user story: 6.3.1 Integrate Final Application Version
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"360","Feature","6.4 Demonstration Preparation","335","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,,,,,"AI-Agent; Demonstration-Preparation; EMS; Feature; Retrospective-Record; Sprint-6; V0.8","","Prepare a reliable environment and script for the software demonstration video and record it.
+Objectives: - A smooth, repeatable demonstration.
+Expected outcomes: - Demonstration database, backup, script and video.
+Acceptance criteria: - The demonstration database contains realistic records and passes integrity checks.
+- A verified backup allows the database to be restored before recording.
+- The video follows the script and shows every key feature.
+User stories: - 6.4.1 Prepare Demonstration Environment
+Parent: Sprint 6 — AI Integration, Finalisation and Submission
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"361","User Story","6.4.1 Prepare Demonstration Environment","360","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1","5.0",,,,,"AI-Agent; Demonstration-Preparation; EMS; Retrospective-Record; Sprint-6; User-Story; V0.8","- Demonstration data is loaded and verified.
+- A backup is created and verified with RESTORE VERIFYONLY.
+- The script and recording cover sign-in, entities, lifecycle, safeguards and AI.","Description: Prepare Demonstration Environment delivers the part of “6.4 Demonstration Preparation” in which a prepared demonstration database, script and recording, so that markers see the full system working.
+User story: As the EMS project team, I want a prepared demonstration database, script and recording, so that markers see the full system working.
+Responsible: Gajnavi Luchmun (Developer 2 / WinForms)
+Tasks: - 6.4.1.1 Prepare demonstration database records — Gajnavi Luchmun, 3 h
+- 6.4.1.2 Verify demonstration database integrity — Gajnavi Luchmun, 2 h
+- 6.4.1.3 Create and verify database backup — Gajnavi Luchmun, 1 h
+- 6.4.1.4 Prepare video demonstration script — Gajnavi Luchmun, 2 h
+- 6.4.1.5 Record application demonstration — Gajnavi Luchmun, 2 h
+Story points: 5 (derived from 10 h of proposed task estimates)
+Evidence to check before closing: EMS_Frontend_Technical_Demonstration_Script.docx (Downloads). Demonstration dataset, backup and video not found locally.
+Parent feature: 6.4 Demonstration Preparation"
+"362","Task","6.4.1.1 Prepare demonstration database records","361","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"3.0",,,"Deployment","AI-Agent; Demonstration-Preparation; Deployment; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Load realistic data for the demonstration. This is required for user story 6.4.1 Prepare Demonstration Environment, where a prepared demonstration database, script and recording; its output (Demonstration seed script and database) contributes to feature 6.4 Demonstration Preparation.
+Objective: Load realistic data for the demonstration.
+Implementation steps: - Write the demonstration seed (target: 20 clients, 10 venues, 12 vendors, 3 staff, 30 events, 40 event–vendor links).
+- Load it into a separate demonstration database.
+- Check every status appears.
+Expected deliverables: Demonstration seed script and database.
+Completion criteria: Record counts match the target.
+Dependencies: 6.3.1.3
+Evidence to check before closing: Not found: the repository and acceptance seeds contain 3 staff, 4 clients, 3 venues, 4 vendors, 5 events and 3 event–vendor links. Attach the demonstration seed before closing.
+Parent user story: 6.4.1 Prepare Demonstration Environment
+Reconciliation note: The demonstration dataset described in the baseline was not found locally.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"363","Task","6.4.1.2 Verify demonstration database integrity","361","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"2.0",,,"Testing","AI-Agent; Demonstration-Preparation; EMS; Retrospective-Record; Sprint-6; Testing; V0.8","","Description: Make sure the demonstration data obeys every rule. This is required for user story 6.4.1 Prepare Demonstration Environment, where a prepared demonstration database, script and recording; its output (Integrity check results) contributes to feature 6.4 Demonstration Preparation.
+Objective: Make sure the demonstration data obeys every rule.
+Implementation steps: - Run database_tests.sql against the demonstration database.
+- Check no venue is double-booked and no event exceeds capacity.
+- Fix data problems.
+Expected deliverables: Integrity check results.
+Completion criteria: All integrity checks pass.
+Dependencies: 6.4.1.1
+Evidence to check before closing: DATABASE/database_tests.sql.
+Parent user story: 6.4.1 Prepare Demonstration Environment
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"364","Task","6.4.1.3 Create and verify database backup","361","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"1.0",,,"Deployment","AI-Agent; Demonstration-Preparation; Deployment; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Allow the demonstration database to be restored before recording. This is required for user story 6.4.1 Prepare Demonstration Environment, where a prepared demonstration database, script and recording; its output (Verified .bak file) contributes to feature 6.4 Demonstration Preparation.
+Objective: Allow the demonstration database to be restored before recording.
+Implementation steps: - Run BACKUP DATABASE to a .bak file.
+- Run RESTORE VERIFYONLY on the file.
+- Record the file name and location.
+Expected deliverables: Verified .bak file.
+Completion criteria: RESTORE VERIFYONLY succeeds.
+Dependencies: 6.4.1.2
+Evidence to check before closing: No backup script or file found – attach evidence before closing.
+Parent user story: 6.4.1 Prepare Demonstration Environment
+Reconciliation note: No backup evidence found locally.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"365","Task","6.4.1.4 Prepare video demonstration script","361","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"2.0",,,"Documentation","AI-Agent; Demonstration-Preparation; Documentation; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Plan what the video shows and in which order. This is required for user story 6.4.1 Prepare Demonstration Environment, where a prepared demonstration database, script and recording; its output (EMS_Frontend_Technical_Demonstration_Script.docx) contributes to feature 6.4 Demonstration Preparation.
+Objective: Plan what the video shows and in which order.
+Implementation steps: - List features to show.
+- Order them as a realistic booking story.
+- Time each part.
+Expected deliverables: EMS_Frontend_Technical_Demonstration_Script.docx.
+Completion criteria: Script agreed by the team.
+Dependencies: 6.3.1.3
+Evidence to check before closing: Downloads/EMS_Frontend_Technical_Demonstration_Script.docx.
+Parent user story: 6.4.1 Prepare Demonstration Environment
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"366","Task","6.4.1.5 Record application demonstration","361","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"2.0",,,"Documentation","AI-Agent; Demonstration-Preparation; Documentation; EMS; Retrospective-Record; Sprint-6; V0.8","","Description: Record the software demonstration video. This is required for user story 6.4.1 Prepare Demonstration Environment, where a prepared demonstration database, script and recording; its output (Demonstration video) contributes to feature 6.4 Demonstration Preparation.
+Objective: Record the software demonstration video.
+Implementation steps: - Restore the demonstration database.
+- Record following the script.
+- Edit and export in the required format.
+Expected deliverables: Demonstration video.
+Completion criteria: The video covers every scripted feature.
+Dependencies: 6.4.1.3, 6.4.1.4
+Evidence to check before closing: No video found locally – attach the link before closing.
+Parent user story: 6.4.1 Prepare Demonstration Environment
+Reconciliation note: No video evidence found locally.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"367","Feature","6.5 Final Documentation and Submission","335","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,,,,,"AI-Agent; EMS; Feature; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Complete every document the coursework requires and submit the final package.
+Objectives: - Complete, accurate documentation.
+- An on-time, complete submission.
+Expected outcomes: - Final report, minutes, README, configuration notes and submission package.
+Acceptance criteria: - Report, data structure, interface and testing documentation are final and consistent with the code.
+- README covers database setup, Administrator provisioning, Anthropic API configuration and launch.
+- Submission is checked against the compulsory deliverables (#49) and submission requirements (#52).
+User stories: - 6.5.1 Complete Project Documentation
+- 6.5.2 Prepare Final Submission
+Parent: Sprint 6 — AI Integration, Finalisation and Submission
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"368","User Story","6.5.1 Complete Project Documentation","367","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","8.0",,,,,"AI-Agent; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; User-Story; V0.8","- The technical report is complete within the page limit.
+- Minutes of all meetings are consolidated.
+- README and configuration notes match the submitted code.","Description: Complete Project Documentation delivers the part of “6.5 Final Documentation and Submission” in which all project documentation finalised, so that markers and future maintainers can understand and run the system.
+User story: As the EMS project team, I want all project documentation finalised, so that markers and future maintainers can understand and run the system.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.5.1.1 Finalise technical report — Brian Kamuchisa, 4 h
+- 6.5.1.2 Consolidate minutes of meetings — Tawonga T Kagura, 3 h
+- 6.5.1.3 Finalise data structure documentation — Bhavish Seesurn, 2 h
+- 6.5.1.4 Finalise interface documentation — Gajnavi Luchmun, 2 h
+- 6.5.1.5 Finalise testing documentation — Yukta Bocho Naiko, 3 h
+- 6.5.1.6 Update GitHub README — Yukta Bocho Naiko, 2 h
+- 6.5.1.7 Document Anthropic API configuration and launch instructions — Brian Kamuchisa, 1.5 h
+Story points: 8 (derived from 17.5 h of proposed task estimates)
+Evidence to check before closing: EMS Report.docx; README.md (last changed in 0b7aca5, 18 Dec; still lists v0.8 as planned). Earlier report items #30–#36.
+Parent feature: 6.5 Final Documentation and Submission"
+"369","Task","6.5.1.1 Finalise technical report","368","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"4.0",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Produce the final coursework report. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (Final report PDF) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Produce the final coursework report.
+Implementation steps: - Integrate design, data structure, database, testing and AI sections.
+- Check against the marking criteria (#48).
+- Check page limit, formatting and references.
+Expected deliverables: Final report PDF.
+Completion criteria: Report approved by the team for submission.
+Dependencies: 6.5.1.3, 6.5.1.4, 6.5.1.5
+Evidence to check before closing: EMS Report.docx (Downloads); legacy items #33–#36.
+Parent user story: 6.5.1 Complete Project Documentation
+Possible overlap with existing items: #35, #36 — review before closing to avoid double counting.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"370","Task","6.5.1.2 Consolidate minutes of meetings","368","Closed","Tawonga T Kagura","Event Management System\Sprint 6","1",,"3.0",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Complete the meeting record. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (Complete minutes set) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Complete the meeting record.
+Implementation steps: - Gather minutes for every meeting.
+- Restore MoM 1–5 deleted from the minutes branch on 30 Nov if needed.
+- Store final versions together.
+Expected deliverables: Complete minutes set.
+Completion criteria: Every meeting has stored minutes.
+Dependencies: 5.5.1.4
+Evidence to check before closing: origin/minutes-of-meeting (MoM 1–5 deleted 30 Nov; newer remote commits not inspected).
+Parent user story: 6.5.1 Complete Project Documentation
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"371","Task","6.5.1.3 Finalise data structure documentation","368","Closed","Bhavish Seesurn","Event Management System\Sprint 6","1",,"2.0",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Document the custom data structures for the report. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (Data structure section) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Document the custom data structures for the report.
+Implementation steps: - Describe HashTable, LinkedList, Node and HashEntry.
+- Include pseudocode and complexity from 2.1.2.
+- Check consistency with the final code.
+Expected deliverables: Data structure section.
+Completion criteria: Section reviewed and consistent with HashTable.cs.
+Dependencies: 2.1.2.3
+Evidence to check before closing: DataStructures/*.cs; tasks 2.1.2.1–2.1.2.3.
+Parent user story: 6.5.1 Complete Project Documentation
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"372","Task","6.5.1.4 Finalise interface documentation","368","Closed","Gajnavi Luchmun","Event Management System\Sprint 6","1",,"2.0",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Document the WinForms interface. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (Interface documentation) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Document the WinForms interface.
+Implementation steps: - Describe pages and navigation.
+- Add key screenshots.
+- Explain role-based restrictions.
+Expected deliverables: Interface documentation.
+Completion criteria: Section reviewed by the team leader.
+Dependencies: 4.7.1.2
+Evidence to check before closing: Winform CST2550/*.cs; EMS frontend and route planner guide.docx (Downloads).
+Parent user story: 6.5.1 Complete Project Documentation
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"373","Task","6.5.1.5 Finalise testing documentation","368","Closed","Yukta Bocho Naiko","Event Management System\Sprint 6","1",,"3.0",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Finalise the testing evidence for submission. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (Final testing documentation) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Finalise the testing evidence for submission.
+Implementation steps: - Finalise the full test report.
+- Summarise testing for the report.
+- Reference the full report in the appendix.
+Expected deliverables: Final testing documentation.
+Completion criteria: Testing section and full report are final.
+Dependencies: 5.5.1.1, 6.3.1.4
+Evidence to check before closing: EMS Report – Testing (final).docx; Full Test Report.
+Parent user story: 6.5.1 Complete Project Documentation
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"374","Task","6.5.1.6 Update GitHub README","368","Closed","Yukta Bocho Naiko","Event Management System\Sprint 6","1",,"2.0",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Make the README match the submitted version. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (Updated README.md) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Make the README match the submitted version.
+Implementation steps: - Mark v0.8 as delivered in the version table.
+- Decide whether v0.9/v1.0 rows remain.
+- Check setup, provisioning and launch steps on a clean clone.
+Expected deliverables: Updated README.md.
+Completion criteria: README matches the submitted code.
+Dependencies: 6.3.1.3
+Evidence to check before closing: README.md version table currently lists v0.8 as planned.
+Parent user story: 6.5.1 Complete Project Documentation
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"375","Task","6.5.1.7 Document Anthropic API configuration and launch instructions","368","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"1.5",,,"Documentation","AI-Agent; Documentation; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Explain how to enable the AI features and launch the application. This is required for user story 6.5.1 Complete Project Documentation, where all project documentation finalised; its output (AI configuration and launch section in README.md) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Explain how to enable the AI features and launch the application.
+Implementation steps: - Document setting ANTHROPIC_API_KEY (and optional EMS_AI_MODEL) as user environment variables without committing them.
+- Explain that Visual Studio must be restarted to pick up new variables.
+- Document launch order: database setup, AdminSetup provisioning, Winform CST2550 as startup project.
+- Describe behaviour when no key is set.
+Expected deliverables: AI configuration and launch section in README.md.
+Completion criteria: A member who did not write it can enable AI and launch the app from the instructions.
+Dependencies: 6.1.1.3
+Evidence to check before closing: ClaudeClient.cs environment variables; README.md “Launching the application”.
+Parent user story: 6.5.1 Complete Project Documentation
+Reconciliation note: Added at the team's request.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"376","User Story","6.5.2 Prepare Final Submission","367","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1","3.0",,,,,"AI-Agent; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; User-Story; V0.8","- A checklist shows every compulsory deliverable is included.
+- The submission package is assembled and submitted.
+- A final retrospective is recorded.","Description: Prepare Final Submission delivers the part of “6.5 Final Documentation and Submission” in which the submission checked against the requirements and submitted, so that nothing required is missing.
+User story: As the EMS project team, I want the submission checked against the requirements and submitted, so that nothing required is missing.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 6.5.2.1 Review coursework requirements — Brian Kamuchisa, 2 h
+- 6.5.2.2 Verify submission deliverables — Brian Kamuchisa, 2 h
+- 6.5.2.3 Conduct final project retrospective — Brian Kamuchisa, 1 h
+- 6.5.2.4 Prepare final submission package — Brian Kamuchisa, 2 h
+Story points: 3 (derived from 7 h of proposed task estimates)
+Evidence to check before closing: Sprint 0 items #49 (compulsory deliverables) and #52 (submission requirements). Submission evidence not available locally.
+Parent feature: 6.5 Final Documentation and Submission"
+"377","Task","6.5.2.1 Review coursework requirements","376","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"2.0",,,"Requirements","AI-Agent; EMS; Final-Documentation-and-Submission; Requirements; Retrospective-Record; Sprint-6; V0.8","","Description: Re-check the brief before submitting. This is required for user story 6.5.2 Prepare Final Submission, where the submission checked against the requirements and submitted; its output (Requirements checklist) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Re-check the brief before submitting.
+Implementation steps: - Re-read the coursework specification and marking criteria.
+- Build a checklist from #49 and #52.
+- Note any gaps.
+Expected deliverables: Requirements checklist.
+Completion criteria: Checklist covers every requirement.
+Dependencies: 6.5.1.1
+Evidence to check before closing: CST2550_Group_Coursework.pdf; items #46–#52.
+Parent user story: 6.5.2 Prepare Final Submission
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"378","Task","6.5.2.2 Verify submission deliverables","376","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"2.0",,,"Requirements","AI-Agent; EMS; Final-Documentation-and-Submission; Requirements; Retrospective-Record; Sprint-6; V0.8","","Description: Confirm every deliverable is complete. This is required for user story 6.5.2 Prepare Final Submission, where the submission checked against the requirements and submitted; its output (Completed checklist) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Confirm every deliverable is complete.
+Implementation steps: - Tick each checklist item against the actual file.
+- Check the video link and repository access.
+- Fix gaps.
+Expected deliverables: Completed checklist.
+Completion criteria: Every item is ticked.
+Dependencies: 6.5.2.1, 6.4.1.5
+Evidence to check before closing: Checklist.
+Parent user story: 6.5.2 Prepare Final Submission
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"379","Task","6.5.2.3 Conduct final project retrospective","376","Closed","Brian Kamuchisa","Event Management System\Sprint 6","2",,"1.0",,,"Requirements","AI-Agent; EMS; Final-Documentation-and-Submission; Requirements; Retrospective-Record; Sprint-6; V0.8","","Description: Reflect on the whole project. This is required for user story 6.5.2 Prepare Final Submission, where the submission checked against the requirements and submitted; its output (Final retrospective notes) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Reflect on the whole project.
+Implementation steps: - Review what worked across sprints.
+- Record lessons learned.
+- Close the project record.
+Expected deliverables: Final retrospective notes.
+Completion criteria: Notes stored with project records.
+Dependencies: 6.5.2.4
+Evidence to check before closing: Minutes record (origin/minutes-of-meeting and MoM documents) – confirm the meeting number before closing; no meeting is assumed.
+Parent user story: 6.5.2 Prepare Final Submission
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"380","Task","6.5.2.4 Prepare final submission package","376","Closed","Brian Kamuchisa","Event Management System\Sprint 6","1",,"2.0",,,"Deployment","AI-Agent; Deployment; EMS; Final-Documentation-and-Submission; Retrospective-Record; Sprint-6; V0.8","","Description: Assemble and submit the package. This is required for user story 6.5.2 Prepare Final Submission, where the submission checked against the requirements and submitted; its output (Submitted package and receipt) contributes to feature 6.5 Final Documentation and Submission.
+Objective: Assemble and submit the package.
+Implementation steps: - Collect report, code link, video link and README.
+- Package in the required format.
+- Submit and keep the receipt.
+Expected deliverables: Submitted package and receipt.
+Completion criteria: Submission receipt is kept.
+Dependencies: 6.5.2.2
+Evidence to check before closing: Not available locally – attach the receipt before closing.
+Parent user story: 6.5.2 Prepare Final Submission
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."

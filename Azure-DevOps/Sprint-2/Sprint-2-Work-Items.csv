@@ -1,0 +1,275 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"179","Epic","Sprint 2 — Enhanced Data Structures and Backend Development","","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,,,,,"Backend; Data-Structures; EMS; Epic; Retrospective-Record; Sprint-2; v0.2; v0.3","","Extend the v0.1 fixed-capacity generic hash table with load-factor monitoring, dynamic resizing and rehashing, analyse its efficiency, and build the backend entity layer that later sprints persist to SQL Server. This sprint turns the Sprint 1 data structure into the in-memory store the EMS uses for fast lookups by ID.
+Sprint objectives: - Keep average insert, search and remove close to O(1) as data grows by resizing at load factor 0.75.
+- Document time and space complexity for the report.
+- Implement validated entity models for all six EMS tables and prepare them for persistence.
+- Verify v0.2 and v0.3 behaviour with automated tests.
+Expected deliverables: - v0.2 HashTable<TKey,TValue> with LoadFactorThreshold = 0.75, Resize (capacity × 2) and RehashEntry.
+- Complexity analysis for the report.
+- v0.3 / v0.3.1 entity models (ClientModel, StaffModel, VenueModel, VendorModel, EventModel, EventVendorModel).
+- v0.2 and v0.3.1 test evidence and Sprint 2 review minutes.
+Features: - 2.1 Hash Table Enhancement
+- 2.2 Backend Development
+- 2.3 Sprint Review and Closure
+Evidence window: Observed repository activity 3–11 Dec 2026 (v0.2 merged 3 Dec, v0.3 7 Dec, v0.3.1 11 Dec); related tests committed 16–17 Dec. Sprint start and finish dates are intentionally left blank until the team confirms the official dates.
+Record status: Retrospective planning record created in the New state. The team closes items manually against actual completion evidence."
+"180","Feature","2.1 Hash Table Enhancement","179","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,,,,,"EMS; Feature; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; v0.2; v0.3","","Upgrade the v0.1 separate-chaining HashTable<TKey,TValue> (array of LinkedList<HashEntry<TKey,TValue>> buckets) so that it monitors its load factor and grows automatically. Without resizing, bucket chains lengthen as events, clients and venues are added and lookups degrade towards O(n).
+Objectives: - Automatic growth at load factor 0.75.
+- Measured and documented efficiency.
+Expected outcomes: - Self-resizing generic hash table used by all repositories.
+- Complexity analysis ready for the coursework report (sections 4.3/4.4).
+Acceptance criteria: - Inserting the entry that takes Count / capacity above 0.75 triggers Resize to double capacity.
+- Every key inserted before a resize is still found afterwards and none is duplicated.
+- Average and worst-case complexity of Insert, Search, Remove, GetAll and Resize is documented and reviewed.
+User stories: - 2.1.1 Implement Dynamic Hash Table
+- 2.1.2 Evaluate Algorithm Efficiency
+Parent: Sprint 2 — Enhanced Data Structures and Backend Development
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"181","User Story","2.1.1 Implement Dynamic Hash Table","180","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1","5.0",,,,,"EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; User-Story; v0.2; v0.3","- LoadFactor is recalculated after every insert and compared with LoadFactorThreshold = 0.75.
+- Resize allocates a bucket array of capacity × 2 (using checked arithmetic) and RehashEntry moves every entry to its new bucket.
+- Collision handling with linked-list buckets is validated by tests in which two keys share a bucket.","Description: Implement Dynamic Hash Table delivers the part of “2.1 Hash Table Enhancement” in which the hash table to track its load factor and resize and rehash itself, so that lookups by ID stay fast as the number of EMS records grows.
+User story: As the EMS project team, I want the hash table to track its load factor and resize and rehash itself, so that lookups by ID stay fast as the number of EMS records grows.
+Responsible: Bhavish Seesurn (Developer 1 / Data structures)
+Tasks: - 2.1.1.1 Implement load factor monitoring — Bhavish Seesurn, 2 h
+- 2.1.1.2 Implement dynamic resizing — Bhavish Seesurn, 3 h
+- 2.1.1.3 Implement rehashing algorithm — Bhavish Seesurn, 3 h
+- 2.1.1.4 Validate collision handling — Yukta Bocho Naiko, 2 h
+Story points: 5 (derived from 10 h of proposed task estimates)
+Evidence to check before closing: Commit a79ff1d “Release v0.2 - Data structure enhancements and code restructuring” (Bhavish Seesurn, 3 Dec 2026), merged via PR #2. DataStructures/HashTable.cs: LoadFactorThreshold = 0.75, newCapacity = checked(capacity * 2).
+Parent feature: 2.1 Hash Table Enhancement"
+"182","Task","2.1.1.1 Implement load factor monitoring","181","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,"2.0",,,"Development","Development; EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Make the table aware of how full it is so it can decide when to grow. This is required for user story 2.1.1 Implement Dynamic Hash Table, where the hash table to track its load factor and resize and rehash itself; its output (LoadFactor property and threshold check in DataStructures/HashTable.cs) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Make the table aware of how full it is so it can decide when to grow.
+Implementation steps: - Add a Count field updated on successful Insert and Remove.
+- Implement LoadFactor as Count / bucket array length.
+- Declare LoadFactorThreshold = 0.75 as a private constant.
+- After each Insert, call Resize when LoadFactor exceeds the threshold.
+Expected deliverables: LoadFactor property and threshold check in DataStructures/HashTable.cs.
+Completion criteria: LoadFactor reports the correct ratio after inserts and removes, and the threshold check runs on every insert.
+Dependencies: 1.2.1.2
+Evidence to check before closing: Commit a79ff1d “Release v0.2 - Data structure enhancements and code restructuring” (Bhavish Seesurn, 3 Dec 2026), merged via PR #2.
+Parent user story: 2.1.1 Implement Dynamic Hash Table
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"183","Task","2.1.1.2 Implement dynamic resizing","181","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,"3.0",,,"Development","Development; EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Grow the bucket array when the threshold is exceeded. This is required for user story 2.1.1 Implement Dynamic Hash Table, where the hash table to track its load factor and resize and rehash itself; its output (Resize method in HashTable.cs) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Grow the bucket array when the threshold is exceeded.
+Implementation steps: - Implement Resize to compute newCapacity = checked(capacity * 2) so overflow throws instead of wrapping.
+- Allocate the new bucket array of LinkedList buckets.
+- Swap the new array in only after all entries are moved.
+- Keep Count unchanged across the resize.
+Expected deliverables: Resize method in HashTable.cs.
+Completion criteria: Capacity doubles exactly once per threshold crossing and Count is unchanged.
+Dependencies: 2.1.1.1
+Evidence to check before closing: Commit a79ff1d “Release v0.2 - Data structure enhancements and code restructuring” (Bhavish Seesurn, 3 Dec 2026), merged via PR #2.
+Parent user story: 2.1.1 Implement Dynamic Hash Table
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"184","Task","2.1.1.3 Implement rehashing algorithm","181","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,"3.0",,,"Development","Development; EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Place every existing entry in the correct bucket of the resized array. This is required for user story 2.1.1 Implement Dynamic Hash Table, where the hash table to track its load factor and resize and rehash itself; its output (RehashEntry method and rehash loop in HashTable.cs) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Place every existing entry in the correct bucket of the resized array.
+Implementation steps: - Implement RehashEntry to recompute the bucket index from the key's hash code and the new capacity.
+- Walk every LinkedList bucket of the old array and rehash each HashEntry.
+- Handle negative hash codes when computing the index.
+- Confirm Search finds every pre-resize key.
+Expected deliverables: RehashEntry method and rehash loop in HashTable.cs.
+Completion criteria: All keys remain retrievable after one or more resizes.
+Dependencies: 2.1.1.2
+Evidence to check before closing: Commit a79ff1d “Release v0.2 - Data structure enhancements and code restructuring” (Bhavish Seesurn, 3 Dec 2026), merged via PR #2.
+Parent user story: 2.1.1 Implement Dynamic Hash Table
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"185","Task","2.1.1.4 Validate collision handling","181","Closed","Yukta Bocho Naiko","Event Management System\Sprint 2","2",,"2.0",,,"Testing","EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; Testing; v0.2; v0.3","","Description: Prove separate chaining keeps colliding keys distinct before and after resizing. This is required for user story 2.1.1 Implement Dynamic Hash Table, where the hash table to track its load factor and resize and rehash itself; its output (Collision and regression tests (testing branch, v0.2)) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Prove separate chaining keeps colliding keys distinct before and after resizing.
+Implementation steps: - Choose keys that map to the same bucket at the initial capacity.
+- Insert, search and remove each colliding key.
+- Force a resize and repeat the searches.
+- Record results in the v0.2 section of the test report.
+Expected deliverables: Collision and regression tests (testing branch, v0.2).
+Completion criteria: Colliding keys are stored, found and removed independently, including after a resize.
+Dependencies: 2.1.1.3
+Evidence to check before closing: Commit fdb5f47 “Add v0.2 unit, integration and regression tests” (yukta, 16 Dec 2026).
+Parent user story: 2.1.1 Implement Dynamic Hash Table
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"186","User Story","2.1.2 Evaluate Algorithm Efficiency","180","Closed","Bhavish Seesurn","Event Management System\Sprint 2","2","3.0",,,,,"EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; User-Story; v0.2; v0.3","- Average and worst-case time complexity is stated for Insert, Search, Remove, GetAll and Resize, including amortised resize cost.
+- Space complexity accounts for the bucket array and linked-list nodes.
+- The team leader has reviewed the analysis and agreed it for the report.","Description: Evaluate Algorithm Efficiency delivers the part of “2.1 Hash Table Enhancement” in which the time and space cost of the hash table operations analysed and reviewed, so that the report can justify the chosen data structure with evidence.
+User story: As the EMS project team, I want the time and space cost of the hash table operations analysed and reviewed, so that the report can justify the chosen data structure with evidence.
+Responsible: Bhavish Seesurn (Developer 1 / Data structures)
+Tasks: - 2.1.2.1 Analyse time complexity — Bhavish Seesurn, 2 h
+- 2.1.2.2 Analyse space complexity — Bhavish Seesurn, 2 h
+- 2.1.2.3 Review algorithm efficiency — Brian Kamuchisa, 1 h
+Story points: 3 (derived from 5 h of proposed task estimates)
+Evidence to check before closing: DataStructures/HashTable.cs, LinkedList.cs; Sprint 0 research items #88–#92; EMS Report.docx (Downloads).
+Parent feature: 2.1 Hash Table Enhancement"
+"187","Task","2.1.2.1 Analyse time complexity","186","Closed","Bhavish Seesurn","Event Management System\Sprint 2","2",,"2.0",,,"Documentation","Documentation; EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Explain how fast each hash table operation is on average and in the worst case. This is required for user story 2.1.2 Evaluate Algorithm Efficiency, where the time and space cost of the hash table operations analysed and reviewed; its output (Time complexity table with explanation) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Explain how fast each hash table operation is on average and in the worst case.
+Implementation steps: - Derive the average cost of Insert, Search and Remove under separate chaining at load factor ≤ 0.75.
+- Explain the O(n) worst case when all keys collide.
+- Show why doubling capacity gives amortised O(1) inserts.
+- Summarise results in a table.
+Expected deliverables: Time complexity table with explanation.
+Completion criteria: Every public operation has an average and worst-case complexity with reasoning.
+Dependencies: 2.1.1.3
+Evidence to check before closing: HashTable.cs; Sprint 0 item #90.
+Parent user story: 2.1.2 Evaluate Algorithm Efficiency
+Possible overlap with existing items: #90 — review before closing to avoid double counting.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"188","Task","2.1.2.2 Analyse space complexity","186","Closed","Bhavish Seesurn","Event Management System\Sprint 2","2",,"2.0",,,"Documentation","Documentation; EMS; Hash-Table-Enhancement; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Explain how much memory the structure uses. This is required for user story 2.1.2 Evaluate Algorithm Efficiency, where the time and space cost of the hash table operations analysed and reviewed; its output (Space complexity section) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Explain how much memory the structure uses.
+Implementation steps: - Count memory for the bucket array and each Node/HashEntry.
+- Explain the temporary extra memory during Resize.
+- Compare with a plain array and the built-in Dictionary the coursework disallows.
+Expected deliverables: Space complexity section.
+Completion criteria: Space use is expressed in terms of n and capacity, including resize overhead.
+Dependencies: 2.1.1.2
+Evidence to check before closing: HashTable.cs, LinkedList.cs, Node.cs.
+Parent user story: 2.1.2 Evaluate Algorithm Efficiency
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"189","Task","2.1.2.3 Review algorithm efficiency","186","Closed","Brian Kamuchisa","Event Management System\Sprint 2","2",,"1.0",,,"Requirements","EMS; Hash-Table-Enhancement; Requirements; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Check the analysis is correct and ready for the report. This is required for user story 2.1.2 Evaluate Algorithm Efficiency, where the time and space cost of the hash table operations analysed and reviewed; its output (Review comments or approval) contributes to feature 2.1 Hash Table Enhancement.
+Objective: Check the analysis is correct and ready for the report.
+Implementation steps: - Read the time and space analysis.
+- Check claims against HashTable.cs.
+- Approve or return comments to Bhavish.
+Expected deliverables: Review comments or approval.
+Completion criteria: Analysis is approved for inclusion in the report.
+Dependencies: 2.1.2.1, 2.1.2.2
+Evidence to check before closing: EMS Report.docx – confirm section before closing.
+Parent user story: 2.1.2 Evaluate Algorithm Efficiency
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"190","Feature","2.2 Backend Development","179","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,,,,,"Backend-Development; EMS; Feature; Retrospective-Record; Sprint-2; v0.2; v0.3","","Build the backend entity layer in the Event Management System class library: one validated model per database table, ready to be persisted and later used by services. The repository shows v0.3 added only Models/ and Program.cs; services were added later in v0.6, and model-to-schema alignment was done in v0.3.1.
+Objectives: - Represent every EMS entity as a validated C# class.
+- Prepare the models for SQL Server persistence.
+Expected outcomes: - Six entity models with validation.
+- Models aligned with the revised six-table schema.
+Acceptance criteria: - ClientModel, StaffModel, VenueModel, VendorModel, EventModel and EventVendorModel exist with validating setters.
+- EventModel supports the statuses Enquiry, Confirmed, Completed and Cancelled.
+- Every model property maps to a column in DATABASE/schema.sql.
+User stories: - 2.2.1 Establish Backend Architecture
+Parent: Sprint 2 — Enhanced Data Structures and Backend Development
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"191","User Story","2.2.1 Establish Backend Architecture","190","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1","5.0",,,,,"Backend-Development; EMS; Retrospective-Record; Sprint-2; User-Story; v0.2; v0.3","- Models/ contains six entity classes whose setters reject invalid values (empty names, negative capacity, invalid email, guest count ≤ 0).
+- Service classes for clients, venues, vendors, staff and events exist under Services/ and return ServiceResult.
+- Model properties match the schema column names and types after v0.3.1.","Description: Establish Backend Architecture delivers the part of “2.2 Backend Development” in which a backend class library with validated entity models and a clear place for services and persistence, so that the database and interface layers can be built on a consistent foundation.
+User story: As the EMS project team, I want a backend class library with validated entity models and a clear place for services and persistence, so that the database and interface layers can be built on a consistent foundation.
+Responsible: Bhavish Seesurn (Developer 1 / Data structures)
+Tasks: - 2.2.1.1 Implement entity models — Bhavish Seesurn, 3 h
+- 2.2.1.2 Implement backend services — Gajnavi Luchmun, 4 h
+- 2.2.1.3 Implement input validation — Bhavish Seesurn, 2 h
+- 2.2.1.4 Prepare persistence integration — Gajnavi Luchmun, 3 h
+Story points: 5 (derived from 12 h of proposed task estimates)
+Evidence to check before closing: Commit bee7b40 “Release v0.3 - Entity class implementation and validation” (Bhavish Seesurn, 7 Dec 2026), merged via PR #3. Commit f21ab8d “Release v0.3.1 - Align entity models with revised database schema” (Gajnavi Luchmun, 8 Dec 2026), merged via PR #5 by Bhavish Seesurn. Services/*.cs: Commit da874e4 “Complete V0.6 business logic and authentication” (Gajnavi Luchmun, 18 Dec 2026), merged via PR #16.
+Parent feature: 2.2 Backend Development"
+"192","Task","2.2.1.1 Implement entity models","191","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,"3.0",,,"Development","Backend-Development; Development; EMS; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Create the C# classes that represent every EMS table. This is required for user story 2.2.1 Establish Backend Architecture, where a backend class library with validated entity models and a clear place for services and persistence; its output (Models/*.cs (six classes)) contributes to feature 2.2 Backend Development.
+Objective: Create the C# classes that represent every EMS table.
+Implementation steps: - Create ClientModel, StaffModel, VenueModel and VendorModel with private fields and validating Set methods.
+- Create EventModel with client, venue, date, guest count, budget and status (Enquiry, Confirmed, Completed, Cancelled).
+- Create EventVendorModel for the event–vendor link.
+- Build and check each model rejects invalid values.
+Expected deliverables: Models/*.cs (six classes).
+Completion criteria: All six models compile and enforce their validation rules.
+Dependencies: 0.4.2.1
+Evidence to check before closing: Commit bee7b40 “Release v0.3 - Entity class implementation and validation” (Bhavish Seesurn, 7 Dec 2026), merged via PR #3.
+Parent user story: 2.2.1 Establish Backend Architecture
+Possible overlap with existing items: #19 — review before closing to avoid double counting.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"193","Task","2.2.1.2 Implement backend services","191","Closed","Gajnavi Luchmun","Event Management System\Sprint 2","1",,"4.0",,,"Development","Backend-Development; Development; EMS; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Provide one service per entity that applies rules and calls the repositories. This is required for user story 2.2.1 Establish Backend Architecture, where a backend class library with validated entity models and a clear place for services and persistence; its output (Services/*.cs) contributes to feature 2.2 Backend Development.
+Objective: Provide one service per entity that applies rules and calls the repositories.
+Implementation steps: - Create ClientService, VenueService, VendorService, StaffService and EventService.
+- Return ServiceResult<T> with ServiceErrorCodes instead of throwing to callers.
+- Translate SQL errors with SqlErrorTranslator.
+- Check permissions through AuthorisationService before each change.
+Expected deliverables: Services/*.cs.
+Completion criteria: Each service performs its entity's operations and returns ServiceResult.
+Dependencies: 2.2.1.1, 3.3.1.2
+Evidence to check before closing: Commit da874e4 “Complete V0.6 business logic and authentication” (Gajnavi Luchmun, 18 Dec 2026), merged via PR #16.
+Parent user story: 2.2.1 Establish Backend Architecture
+Reconciliation note: Repository shows the service layer was added in v0.6 by Gajnavi Luchmun, not in v0.3. Reassigned to match commit evidence; kept in Sprint 2 as in the baseline. Baseline assignee: Bhavish Seesurn.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"194","Task","2.2.1.3 Implement input validation","191","Closed","Bhavish Seesurn","Event Management System\Sprint 2","1",,"2.0",,,"Development","Backend-Development; Development; EMS; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Stop invalid data entering the system at the model layer. This is required for user story 2.2.1 Establish Backend Architecture, where a backend class library with validated entity models and a clear place for services and persistence; its output (Validation logic in Models/*.cs) contributes to feature 2.2 Backend Development.
+Objective: Stop invalid data entering the system at the model layer.
+Implementation steps: - List validation rules per property from the entity requirements (#130, #132).
+- Implement guard clauses in each Set method with clear messages.
+- Validate email format, phone, positive capacity and guest count.
+- Test valid and invalid values manually.
+Expected deliverables: Validation logic in Models/*.cs.
+Completion criteria: Every rule from #132 is enforced by at least one guard clause.
+Dependencies: 2.2.1.1
+Evidence to check before closing: Commit bee7b40 “Release v0.3 - Entity class implementation and validation” (Bhavish Seesurn, 7 Dec 2026), merged via PR #3.
+Parent user story: 2.2.1 Establish Backend Architecture
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"195","Task","2.2.1.4 Prepare persistence integration","191","Closed","Gajnavi Luchmun","Event Management System\Sprint 2","1",,"3.0",,,"Development","Backend-Development; Development; EMS; Retrospective-Record; Sprint-2; v0.2; v0.3","","Description: Align model properties with the revised six-table schema before repositories are written. This is required for user story 2.2.1 Establish Backend Architecture, where a backend class library with validated entity models and a clear place for services and persistence; its output (Aligned Models/*.cs (v0.3.1)) contributes to feature 2.2 Backend Development.
+Objective: Align model properties with the revised six-table schema before repositories are written.
+Implementation steps: - Compare each model with the Staff, Clients, Venues, Vendors, Events and EventVendors columns.
+- Rename and retype mismatched properties.
+- Add fields needed for persistence (IDs, soft-cancellation fields).
+- Grant test and front-end access through InternalsVisibleTo in Properties/AssemblyInfo.cs.
+Expected deliverables: Aligned Models/*.cs (v0.3.1).
+Completion criteria: No mismatch remains between models and schema.sql.
+Dependencies: 2.2.1.1, 3.2.1.2
+Evidence to check before closing: Commit f21ab8d “Release v0.3.1 - Align entity models with revised database schema” (Gajnavi Luchmun, 8 Dec 2026), merged via PR #5 by Bhavish Seesurn.
+Parent user story: 2.2.1 Establish Backend Architecture
+Reconciliation note: v0.3.1 alignment was committed by Gajnavi Luchmun and merged by Bhavish Seesurn. Reassigned to match commit evidence. Baseline assignee: Bhavish Seesurn.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"196","Feature","2.3 Sprint Review and Closure","179","Closed","Brian Kamuchisa","Event Management System\Sprint 2","2",,,,,,"EMS; Feature; Retrospective-Record; Sprint-2; Sprint-Review-and-Closure; v0.2; v0.3","","Verify the v0.2 and v0.3 deliverables, hold the Sprint 2 review and record its outcome so that Sprint 3 database work starts from tested foundations.
+Objectives: - Confirm Sprint 2 deliverables work.
+- Record decisions and actions.
+Expected outcomes: - Test evidence for v0.2 and v0.3.
+- Sprint 2 review notes and minutes.
+Acceptance criteria: - v0.2 and v0.3 verification results are recorded in the test report.
+- Each Sprint 2 user story is marked done or carried over with a reason.
+- Minutes record decisions and action owners.
+User stories: - 2.3.1 Review Backend Deliverables
+Parent: Sprint 2 — Enhanced Data Structures and Backend Development
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"197","User Story","2.3.1 Review Backend Deliverables","196","Closed","Brian Kamuchisa","Event Management System\Sprint 2","2","3.0",,,,,"EMS; Retrospective-Record; Sprint-2; Sprint-Review-and-Closure; User-Story; v0.2; v0.3","- v0.2 tests cover insert, search, remove, collisions and resizing.
+- v0.3/v0.3.1 tests cover each model's validation and cross-model integration.
+- Sprint 2 review outcome and actions are recorded.","Description: Review Backend Deliverables delivers the part of “2.3 Sprint Review and Closure” in which the Sprint 2 hash table and models verified and reviewed, so that the team agrees they are ready for database integration.
+User story: As the EMS project team, I want the Sprint 2 hash table and models verified and reviewed, so that the team agrees they are ready for database integration.
+Responsible: Brian Kamuchisa (Team Leader / Scrum Master)
+Tasks: - 2.3.1.1 Verify v0.2 functionality — Yukta Bocho Naiko, 2 h
+- 2.3.1.2 Verify v0.3 functionality — Yukta Bocho Naiko, 2 h
+- 2.3.1.3 Conduct sprint review — Brian Kamuchisa, 1 h
+- 2.3.1.4 Document sprint meeting — Tawonga T Kagura, 1 h
+Story points: 3 (derived from 6 h of proposed task estimates)
+Evidence to check before closing: Commits fdb5f47 and 8109d01 (yukta). EMS.Tests.v0.3.1 has 7 test files / 58 test methods. EMS_v0.3.1_Testing_Handover_Yukta.docx.
+Parent feature: 2.3 Sprint Review and Closure"
+"198","Task","2.3.1.1 Verify v0.2 functionality","197","Closed","Yukta Bocho Naiko","Event Management System\Sprint 2","1",,"2.0",,,"Testing","EMS; Retrospective-Record; Sprint-2; Sprint-Review-and-Closure; Testing; v0.2; v0.3","","Description: Confirm the v0.2 hash table works before data is loaded from SQL. This is required for user story 2.3.1 Review Backend Deliverables, where the Sprint 2 hash table and models verified and reviewed; its output (v0.2 test results) contributes to feature 2.3 Sprint Review and Closure.
+Objective: Confirm the v0.2 hash table works before data is loaded from SQL.
+Implementation steps: - Run unit tests for Insert, Search, Remove and GetAll.
+- Insert enough entries to cross 0.75 and check every key after resize.
+- Re-run v0.1 scenarios as regression tests.
+- Record results.
+Expected deliverables: v0.2 test results.
+Completion criteria: All v0.2 tests are run and results recorded; failures are logged as defects.
+Dependencies: 2.1.1.3
+Evidence to check before closing: Commit fdb5f47 (yukta, 16 Dec 2026). CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 2.3.1 Review Backend Deliverables
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"199","Task","2.3.1.2 Verify v0.3 functionality","197","Closed","Yukta Bocho Naiko","Event Management System\Sprint 2","1",,"2.0",,,"Testing","EMS; Retrospective-Record; Sprint-2; Sprint-Review-and-Closure; Testing; v0.2; v0.3","","Description: Confirm entity validation and model relationships work. This is required for user story 2.3.1 Review Backend Deliverables, where the Sprint 2 hash table and models verified and reviewed; its output (v0.3.1 test results and handover note) contributes to feature 2.3 Sprint Review and Closure.
+Objective: Confirm entity validation and model relationships work.
+Implementation steps: - Run ClientModelTests, StaffModelTests, VenueModelTests, VendorModelTests, EventModelTests, EventVendorModelTests.
+- Run ModelIntegrationTests.
+- Write the v0.3.1 testing handover note.
+Expected deliverables: v0.3.1 test results and handover note.
+Completion criteria: Results recorded and the handover note is shared.
+Dependencies: 2.2.1.3
+Evidence to check before closing: Commit 8109d01 (yukta, 17 Dec 2026); EMS.Tests.v0.3.1; EMS_v0.3.1_Testing_Handover_Yukta.docx.
+Parent user story: 2.3.1 Review Backend Deliverables
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"200","Task","2.3.1.3 Conduct sprint review","197","Closed","Brian Kamuchisa","Event Management System\Sprint 2","2",,"1.0",,,"Requirements","EMS; Requirements; Retrospective-Record; Sprint-2; Sprint-Review-and-Closure; v0.2; v0.3","","Description: Review what Sprint 2 delivered against its objectives. This is required for user story 2.3.1 Review Backend Deliverables, where the Sprint 2 hash table and models verified and reviewed; its output (Sprint 2 review outcome) contributes to feature 2.3 Sprint Review and Closure.
+Objective: Review what Sprint 2 delivered against its objectives.
+Implementation steps: - Walk through PRs #2, #3 and #5 and the test results.
+- Mark each story done or carried over.
+- Agree retrospective actions for Sprint 3.
+Expected deliverables: Sprint 2 review outcome.
+Completion criteria: Every Sprint 2 story has a recorded outcome.
+Dependencies: 2.3.1.1, 2.3.1.2
+Evidence to check before closing: PRs #2, #3, #5.
+Parent user story: 2.3.1 Review Backend Deliverables
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"201","Task","2.3.1.4 Document sprint meeting","197","Closed","Tawonga T Kagura","Event Management System\Sprint 2","2",,"1.0",,,"Documentation","Documentation; EMS; Retrospective-Record; Sprint-2; Sprint-Review-and-Closure; v0.2; v0.3","","Description: Keep the formal record of the Sprint 2 review. This is required for user story 2.3.1 Review Backend Deliverables, where the Sprint 2 hash table and models verified and reviewed; its output (Sprint 2 review minutes) contributes to feature 2.3 Sprint Review and Closure.
+Objective: Keep the formal record of the Sprint 2 review.
+Implementation steps: - Record attendees, agenda and decisions.
+- List actions with owners and due dates.
+- Store the minutes with the other MoM files.
+Expected deliverables: Sprint 2 review minutes.
+Completion criteria: Minutes are stored and shared with the team.
+Dependencies: 2.3.1.3
+Evidence to check before closing: Minutes record (origin/minutes-of-meeting and MoM documents) – confirm the meeting number before closing; no meeting is assumed.
+Parent user story: 2.3.1 Review Backend Deliverables
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."

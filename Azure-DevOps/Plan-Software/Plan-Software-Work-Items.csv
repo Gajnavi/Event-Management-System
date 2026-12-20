@@ -1,0 +1,13 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"14","User Story","App features","","Closed","Gajnavi Luchmun","Event Management System\Plan Software","2",,,,,,"EMS; Features; Plan-Software; Requirements; Validation","","Objective: Consolidate the Event Management System features, staff workflows, and core booking validation rules.
+Expected output: Baseline feature specification (What is EMS.docx) covering capacity checks, unique EventID, and soft cancellations (MoM #3, #5)."
+"15","Task","Discuss systems requirements","14","Closed","Gajnavi Luchmun","Event Management System\Plan Software","2",,,,,,"EMS; Plan-Software; Requirements; Workflows","","Objective: Discuss functional workflows, business rules, and entity requirements across the team.
+Expected output: Shared agreement on staff-only operations, capacity safeguards, and ADO.NET data flow (MoM #3, #5, #6)."
+"16","Task","Classs design","14","Closed","Gajnavi Luchmun","Event Management System\Plan Software","2",,,,,,"Architecture; Class-Design; CSharp; Plan-Software","","Objective: Design the C# class layout across EMS.UI, EMS.Library, and EMS.Tests.
+Expected output: Structured class design covering custom hash table classes and domain entity models aligned to Schema v0.3/v0.3.1 (MoM #3, #6, #8)."
+"17","Task","Review the system requirements","14","Closed","Brian Kamuchisa","Event Management System\Plan Software","2",,,,,,"CST2550; Plan-Software; Requirements; Review","","Objective: Review the documented EMS features, validation cases, and project plan against coursework goals.
+Expected output: Verified requirements baseline ready for implementation and rubric compliance (MoM #3, #5, #6)."
+"18","Task","PseudoCode","14","Closed","Bhavish Seesurn","Event Management System\Plan Software","2",,,,,,"Algorithms; HashTable; Plan-Software; Pseudocode; Report","","Objective: Author clear algorithm pseudocode for the custom separate-chaining Hash Table and core EMS operations.
+Expected output: Condensed algorithm pseudocode integrated into the final 7-page technical report (MoM #3, #6, #11, #12)."
+"19","Task","Entity classes","14","Closed","Bhavish Seesurn","Event Management System\Plan Software","2",,,,,,"CSharp; Entity-Models; Plan-Software; v0.3; v0.3.1","","Objective: Implement C# entity model classes with validation rules matching the normalized database schema.
+Expected output: StaffModel, ClientModel, VenueModel, VendorModel, EventModel (v0.3) and EventVendorModel alignment (v0.3.1) passing 8/8 checks (MoM #8–#10)."

@@ -1,0 +1,141 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"4","User Story","Project SetUp","","Closed","Brian Kamuchisa","Event Management System\Sprint 1","2",,,,,,"EMS; Onboarding; Project-Setup; Sprint-1; Visual-Studio","","Objective: Set up the Event Management System (EMS) project environment, workspace, and 3-project Visual Studio solution structure (EMS.UI, EMS.Library, EMS.Tests) on .NET Framework 4.7.2 / C# 7.3.
+Expected output: Configured repository, Azure DevOps workspace, and solution layout agreed across all team members (MoM #1–#6)."
+"11","User Story","Research on efficient data structures","","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"Algorithms; Design-Data-Structures; EMS; HashTable; Research","","Objective: Evaluate candidate custom in-memory lookup structures keyed by EventID without relying on built-in C# collections.
+Expected output: Technical rationale selecting a custom separate-chaining Hash Table for O(1) average lookup (MoM #2, #3)."
+"12","Task","compare the efficiency of data structures","11","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"BST; Complexity-Analysis; Design-Data-Structures; HashTable","","Objective: Compare lookup, insertion, and deletion efficiency between a Binary Search Tree and a custom Hash Table.
+Expected output: Complexity and suitability comparison presented during team design review (MoM #3)."
+"13","Task","select an efficient data structure","11","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"Architecture; Design-Data-Structures; HashTable; Separate-Chaining","","Objective: Finalize selection of the primary in-memory lookup data structure for EMS events.
+Expected output: Approved choice of a custom separate-chaining Hash Table keyed by EventID (MoM #3)."
+"20","Task","Algorithm design","11","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"Algorithms; Design-Data-Structures; HashTable; Separate-Chaining","","Objective: Design hashing, collision resolution, and Insert/Search/Remove operations using Node, LinkedList, HashEntry, and HashTable.
+Expected output: Verified v0.1 custom hash table algorithms merged into main via PR #1 (MoM #6–#8)."
+"21","Task","Review v0.1 core hash table","11","Closed","Gajnavi Luchmun","Event Management System\Sprint 1","2",,,,,,"Code-Review; Design-Data-Structures; PR-1; QA; v0.1","","Objective: Perform peer pull-request review and verification on Bhavish's v0.1 custom hash table implementation.
+Expected output: Approved PR #1 merge into protected main branch, tagged release v0.1, and QA verified (MoM #7, #8, #10)."
+"160","Epic","Sprint 1 Initial Data Structure Implementation","","Closed","Bhavish Seesurn","Event Management System\Sprint 1","1",,,,,,"EMS; Epic; sprint 1; Sprint-Planning; v0.1; v0.1.1","","Objective: 1 Initial Data Structure Implementation.
+Activities: Deliver v0.1 / v0.1.1 through the features in this manual, with repeatable verification and documented handover.
+Expected output: Approved sprint deliverables, test evidence, version status and review records.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Approved sprint deliverables, test evidence, version status and review records is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"161","Feature","1.1 Custom Data Structure Design","160","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"EMS; Feature; sprint 1; Sprint-Planning; v0.1; v0.1.1","","Objective: Custom Data Structure Design.
+Activities: Design Linked List and Node; Design Hash Table and Collision Handling.
+Expected output: Class design and invariant list; Pseudocode and complexity table; Class diagram and design rationale; Algorithm design and analysis.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"162","Feature","1.2 Initial Implementation","160","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"EMS; Feature; sprint 1; Sprint-Planning; v0.1; v0.1.1","","Objective: Initial Implementation.
+Activities: Implement v0.1 Data Structures; Verify and Clean Up v0.1.1.
+Expected output: Compilable initial linked list; Compilable v0.1 hash table; Test cases and execution evidence; Reviewed v0.1.1 baseline.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"163","Feature","1.3 Sprint Review and Closure","160","Closed","Brian Kamuchisa","Event Management System\Sprint 1","2",,,,,,"EMS; Feature; sprint 1; Sprint-Planning; v0.1; v0.1.1","","As the responsible team member, I want to review Sprint Outcomes and Handover so that the sprint deliverables can be verified.
+Objective: Review Sprint Outcomes and Handover.
+Activities: Review sprint deliverables and version evidence; Conduct retrospective and record actions.
+Expected output: Sprint review and updated backlog; Retrospective and action register.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"164","User Story","1.1.1 Design Linked List and Node","161","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"EMS; sprint 1; Sprint-Planning; user story; v0.1; v0.1.1","• Class design and invariant list; Pseudocode and complexity table is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete.","As the responsible team member, I want to design Linked List and Node so that the sprint deliverables can be verified.
+Objective: Design Linked List and Node.
+Activities: Define Node and LinkedList class contracts; Design linked list algorithms.
+Expected output: Class design and invariant list; Pseudocode and complexity table.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"165","Task","1.1.1.1 Define Node and LinkedList class contracts","164","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,"2.0",,,"Design","Design; EMS; sprint 1; Task; v0.1; v0.1.1","","Objective: Define Node and LinkedList class contracts.
+Activities: Specify generic Node<T> data and next references, getters/setters, head ownership and empty-list invariants; draw original class diagram before implementation where evidence exists.
+Expected output: Class design and invariant list.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Class design and invariant list is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"166","Task","1.1.1.2 Design linked list algorithms","164","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,"2.0",,,"Design","Design; EMS; sprint 1; Task; v0.1; v0.1.1","","Objective: Design linked list algorithms.
+Activities: Write pseudocode for Insert, Search, TryFind, Delete and DeleteByKey; trace empty, head, middle and tail cases; analyse traversal time and node space.
+Expected output: Pseudocode and complexity table.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Pseudocode and complexity table is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"167","User Story","1.1.2 Design Hash Table and Collision Handling","161","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"EMS; sprint 1; Sprint-Planning; user story; v0.1; v0.1.1","• Class diagram and design rationale; Algorithm design and analysis is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete.","As the responsible team member, I want to design Hash Table and Collision Handling so that the sprint deliverables can be verified.
+Objective: Design Hash Table and Collision Handling.
+Activities: Design HashEntry and HashTable contracts; Design hash operations and complexity.
+Expected output: Class diagram and design rationale; Algorithm design and analysis.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"168","Task","1.1.2.1 Design HashEntry and HashTable contracts","167","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,"2.0",,,"Design","Design; EMS; sprint 1; Task; v0.1; v0.1.1","","Objective: Design HashEntry and HashTable contracts.
+Activities: Specify generic key/value entry, bucket array of custom linked lists, key equality and collision handling; justify separate chaining against alternatives.
+Expected output: Class diagram and design rationale.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Class diagram and design rationale is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"169","User Story","1.2.1 Implement v0.1 Data Structures","162","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,,,,,"EMS; sprint 1; Sprint-Planning; User-Story; v0.1; v0.1.1","• Compilable initial linked list; Compilable v0.1 hash table is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete.","As the responsible team member, I want to implement v0.1 Data Structures so that the sprint deliverables can be verified.
+Objective: Implement v0.1 Data Structures.
+Activities: Implement Node and LinkedList; Implement HashEntry and HashTable.
+Expected output: Compilable initial linked list; Compilable v0.1 hash table.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"170","Task","1.2.1.1 Implement Node and LinkedList","169","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,"4.0",,,"Development","Development; EMS; sprint 1; Task; v0.1; v0.1.1","","Objective: Implement Node and LinkedList.
+Activities: Implement generic nodes and linked list traversal, insertion, lookup and deletion in the initial Program.cs structure; preserve named methods and encapsulation.
+Expected output: Compilable initial linked list.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Compilable initial linked list is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"171","Task","1.2.1.2 Implement HashEntry and HashTable","169","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,"5.0",,,"Development","Development; EMS; sprint 1; Task; v0.1; v0.1.1","","Objective: Implement HashEntry and HashTable.
+Activities: Implement key/value storage, bucket indexing, duplicate handling, separate chaining, lookup, update and removal; use custom structures rather than built-in Dictionary.
+Expected output: Compilable v0.1 hash table.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Compilable v0.1 hash table is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"172","User Story","1.2.2 Verify and Clean Up v0.1.1","162","Closed","Yukta Bocho Naiko","Event Management System\Sprint 1","2",,,,,,"EMS; sprint 1; Sprint-Planning; User-Story; v0.1; v0.1.1","• Test cases and execution evidence; Reviewed v0.1.1 baseline is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete.","As the responsible team member, I want to verify and Clean Up v0.1.1 so that the sprint deliverables can be verified.
+Objective: Verify and Clean Up v0.1.1.
+Activities: Test initial data structure operations; Review cleanup and version history.
+Expected output: Test cases and execution evidence; Reviewed v0.1.1 baseline.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"173","Task","1.2.2.1 Test initial data structure operations","172","Closed","Yukta Bocho Naiko","Event Management System\Sprint 1","2",,"3.0",,,"Testing","EMS; sprint 1; Task; Testing; v0.1; v0.1.1","","Objective: Test initial data structure operations.
+Activities: Execute repeatable empty, collision, duplicate, missing key, head/tail deletion and update tests; record actual results and defects.
+Expected output: Test cases and execution evidence.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Test cases and execution evidence is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"174","Task","1.2.2.2 Review cleanup and version history","172","Closed","Bhavish Seesurn","Event Management System\Sprint 1","2",,"2.0",,,"Development","Development; EMS; sprint 1; Task; v0.1; v0.1.1","","Objective: Review cleanup and version history.
+Activities: Compare v0.1 and v0.1.1 changes against original design; fix verified defects, rebuild, inspect diff and record commit/tag evidence without rewriting history.
+Expected output: Reviewed v0.1.1 baseline.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Reviewed v0.1.1 baseline is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"175","User Story","1.3.1 Review Sprint Outcomes and Handover","163","Closed","Brian Kamuchisa","Event Management System\Sprint 1","2",,,,,,"EMS; sprint 1; Sprint-Planning; User-Story; v0.1; v0.1.1","• Sprint review and updated backlog; Retrospective and action register is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete.","As the responsible team member, I want to review Sprint Outcomes and Handover so that the sprint deliverables can be verified.
+Objective: Review Sprint Outcomes and Handover.
+Activities: Review sprint deliverables and version evidence; Conduct retrospective and record actions.
+Expected output: Sprint review and updated backlog; Retrospective and action register.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure."
+"176","Task","1.3.1.1 Review sprint deliverables and version evidence","175","Closed","Brian Kamuchisa","Event Management System\Sprint 1","2",,"1.0",,,"Requirements","EMS; Requirements; sprint 1; Task; v0.1; v0.1.1","","Objective: Review sprint deliverables and version evidence.
+Activities: Compare actual deliverables with sprint goal; inspect build/test evidence, commit and tag status; record incomplete work and dependencies; do not claim unverified completion.
+Expected output: Sprint review and updated backlog.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Sprint review and updated backlog is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."
+"177","Task","1.3.1.2 Conduct retrospective and record actions","175","Closed","Brian Kamuchisa","Event Management System\Sprint 1","2",,"1.0",,,"Requirements","EMS; Requirements; sprint 1; Task; v0.1; v0.1.1","","Objective: Conduct retrospective and record actions.
+Activities: Collect feedback from all members; Tawonga records actual minutes; agree improvements, owners and dates; review estimates and capacity for next sprint.
+Expected output: Retrospective and action register.
+Completion criteria: Review the output against the approved requirements, retain evidence and record any blockers before closure.
+Acceptance Criteria:
+• Retrospective and action register is available for review.
+• The specified activities are verified against the approved design or requirements.
+• Actual results, unresolved issues and relevant evidence are recorded; no unverified work is marked complete."

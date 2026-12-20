@@ -1,0 +1,8 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"8","User Story","Brainstorming","","Closed","Brian Kamuchisa","Event Management System\Project setUp","1",,,,,,"Brainstorming; EMS; Project-Setup; Scope","Understanding the task
+Presenting multiple ways of approaching the task","Objective: Define the real-world problem, target users, and core scope for the Event Management System (EMS).
+Expected output: Agreed internal staff-only desktop model with shared booking records and initial entity ideas (MoM #2, #3)."
+"9","Task","Github set up","8","Closed","Gajnavi Luchmun","Event Management System\Project setUp","2",,,,,,"GitHub; Onboarding; Project-Setup; Version-Control","","Objective: Initialize the Group 6608 GitHub repository, verify team invitations, and configure branch protection rules with peer PR reviews.
+Expected output: Active GitHub repository accessible to all five members with protected main branch (MoM #1, #2, #6, #7)."
+"10","Task","Azure Dev Ops set up","8","Closed","Brian Kamuchisa","Event Management System\Project setUp","2",,,,,,"Azure-DevOps; Onboarding; Project-Management; Project-Setup","","Objective: Set up the EMS-CST2550-Group Azure DevOps workspace, configure team access, and remove duplicate project workspaces.
+Expected output: Active Azure DevOps project ('EMS') synced with sprint boards and team accounts (MoM #1, #2, #5, #7)."

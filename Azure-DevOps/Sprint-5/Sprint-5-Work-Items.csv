@@ -1,0 +1,490 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"292","Epic","Sprint 5 — Testing, Quality Assurance and System Refinement","","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,,,,,"EMS; Epic; MSTest; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Plan and run structured testing of the integrated EMS, verify business rules and technical components, fix the defects found and consolidate all testing evidence into the full test report.
+Sprint objectives: - Trace testing to requirements and acceptance criteria.
+- Verify functionality, business rules, the custom hash table and the database.
+- Fix defects and run regression testing.
+- Produce the consolidated test report.
+Expected deliverables: - Testing strategy, scenarios and test cases (EMS_Unit_Testing_Guide.docx).
+- Functional, business-rule and technical test results (EMS.Tests.v0.6, v0.7; acceptance results).
+- Defect fixes (730d35c) and code-comment refinement (f748fc0, 0b5f30e).
+- CST2550 EMS – Full Test Report (v0.1 to v0.8).
+Features: - 5.1 Test Planning and Preparation
+- 5.2 Functional and Integration Testing
+- 5.3 Technical Quality Assurance
+- 5.4 Defect Resolution and Refinement
+- 5.5 Sprint Review and Closure
+Evidence window: Observed testing activity 16–19 Dec 2026 (testing-branch commits 16–18 Dec; defect fix and comment refinement 19 Dec). Test documents in Downloads cover v0.1–v0.8. Sprint start and finish dates are intentionally left blank until the team confirms the official dates.
+Record status: Retrospective planning record created in the New state. The team closes items manually against actual completion evidence."
+"293","Feature","5.1 Test Planning and Preparation","292","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,,,,,"EMS; Feature; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; Test-Planning-and-Preparation","","Decide what to test, how and with which data, so that results are repeatable and traceable to the requirements agreed in Sprint 0 (#126–#135).
+Objectives: - Traceable, repeatable testing.
+Expected outcomes: - Strategy, scenarios, cases and a rebuildable test database.
+Acceptance criteria: - Every functional requirement maps to at least one scenario.
+- Each case has preconditions, steps and expected results.
+- The acceptance-test database can be rebuilt from scripts.
+User stories: - 5.1.1 Establish Testing Strategy
+Parent: Sprint 5 — Testing, Quality Assurance and System Refinement
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"294","User Story","5.1.1 Establish Testing Strategy","293","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1","5.0",,,,,"EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; Test-Planning-and-Preparation; User-Story","- Objectives, scope, test levels (unit, integration, acceptance), tools (MSTest, SSMS) and exit criteria are documented.
+- Scenarios cover sign-in, each entity page, the event lifecycle, capacity and double-booking.
+- 1_schema_EMS_v07_AcceptanceTest.sql and 2_seed_EMS_v07_AcceptanceTest.sql rebuild the test database.","Description: Establish Testing Strategy delivers the part of “5.1 Test Planning and Preparation” in which a written testing strategy with scenarios, cases and a prepared environment, so that testing is consistent and its results can be trusted.
+User story: As the EMS project team, I want a written testing strategy with scenarios, cases and a prepared environment, so that testing is consistent and its results can be trusted.
+Responsible: Yukta Bocho Naiko (Tester / QA)
+Tasks: - 5.1.1.1 Define testing objectives and scope — Yukta Bocho Naiko, 2 h
+- 5.1.1.2 Establish test scenarios — Yukta Bocho Naiko, 3 h
+- 5.1.1.3 Prepare test cases and expected results — Yukta Bocho Naiko, 4 h
+- 5.1.1.4 Prepare testing environment and data — Yukta Bocho Naiko, 2 h
+Story points: 5 (derived from 11 h of proposed task estimates)
+Evidence to check before closing: EMS_Unit_Testing_Guide.docx; acceptance-test SQL scripts (Downloads). Builds on Sprint 0 items #105–#109.
+Parent feature: 5.1 Test Planning and Preparation"
+"295","Task","5.1.1.1 Define testing objectives and scope","294","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; Test-Planning-and-Preparation","","Description: State what testing must prove and what is out of scope. This is required for user story 5.1.1 Establish Testing Strategy, where a written testing strategy with scenarios, cases and a prepared environment; its output (Objectives and scope section of the testing guide) contributes to feature 5.1 Test Planning and Preparation.
+Objective: State what testing must prove and what is out of scope.
+Implementation steps: - Derive quality objectives from the non-functional requirements (#134).
+- Define test levels and tools.
+- Define entry and exit criteria.
+Expected deliverables: Objectives and scope section of the testing guide.
+Completion criteria: Section reviewed by the team leader.
+Dependencies: 0.4.3.2
+Evidence to check before closing: EMS_Unit_Testing_Guide.docx.
+Parent user story: 5.1.1 Establish Testing Strategy
+Possible overlap with existing items: #109 — review before closing to avoid double counting.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"296","Task","5.1.1.2 Establish test scenarios","294","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; Test-Planning-and-Preparation","","Description: Cover every user workflow, including failure paths. This is required for user story 5.1.1 Establish Testing Strategy, where a written testing strategy with scenarios, cases and a prepared environment; its output (Scenario list with requirement mapping) contributes to feature 5.1 Test Planning and Preparation.
+Objective: Cover every user workflow, including failure paths.
+Implementation steps: - Derive scenarios from functional requirements #126–#128.
+- Add negative scenarios (wrong password, lockout, over-capacity, double-booking).
+- Map each scenario to its requirement.
+Expected deliverables: Scenario list with requirement mapping.
+Completion criteria: Every functional requirement has a scenario.
+Dependencies: 5.1.1.1
+Evidence to check before closing: Requirements #126–#128.
+Parent user story: 5.1.1 Establish Testing Strategy
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"297","Task","5.1.1.3 Prepare test cases and expected results","294","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"4.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; Test-Planning-and-Preparation","","Description: Turn scenarios into executable cases. This is required for user story 5.1.1 Establish Testing Strategy, where a written testing strategy with scenarios, cases and a prepared environment; its output (Test case table) contributes to feature 5.1 Test Planning and Preparation.
+Objective: Turn scenarios into executable cases.
+Implementation steps: - Write preconditions, steps and expected results per case.
+- Prioritise by risk.
+- Peer-review with a developer.
+Expected deliverables: Test case table.
+Completion criteria: Each scenario has at least one case with an expected result.
+Dependencies: 5.1.1.2
+Evidence to check before closing: EMS v0.7 acceptance test results.docx.
+Parent user story: 5.1.1 Establish Testing Strategy
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"298","Task","5.1.1.4 Prepare testing environment and data","294","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; Test-Planning-and-Preparation","","Description: Make the test database reproducible. This is required for user story 5.1.1 Establish Testing Strategy, where a written testing strategy with scenarios, cases and a prepared environment; its output (1_schema_EMS_v07_AcceptanceTest.sql, 2_seed_EMS_v07_AcceptanceTest.sql) contributes to feature 5.1 Test Planning and Preparation.
+Objective: Make the test database reproducible.
+Implementation steps: - Write the acceptance-test schema script.
+- Write the acceptance-test seed script (3 staff, 4 clients, 3 venues, 4 vendors, 5 events, 3 event–vendor links).
+- Rebuild once from scratch and record the steps.
+Expected deliverables: 1_schema_EMS_v07_AcceptanceTest.sql, 2_seed_EMS_v07_AcceptanceTest.sql.
+Completion criteria: The environment rebuilds without manual edits.
+Dependencies: 5.1.1.3
+Evidence to check before closing: Downloads/1_schema_EMS_v07_AcceptanceTest.sql, 2_seed_EMS_v07_AcceptanceTest.sql.
+Parent user story: 5.1.1 Establish Testing Strategy
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"299","Feature","5.2 Functional and Integration Testing","292","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,,,,,"EMS; Feature; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Test every user-facing function and the business rules that protect bookings, through automated tests and acceptance test cases on the integrated application.
+Objectives: - Confirm the system does what staff need.
+- Confirm the business rules cannot be bypassed.
+Expected outcomes: - Functional and business-rule test results.
+Acceptance criteria: - Each function in 5.2.1 and rule in 5.2.2 has recorded results.
+- Failures are logged as defects with reproduction steps.
+- Results are included in the full test report.
+User stories: - 5.2.1 Verify Core Application Functionality
+- 5.2.2 Verify Business Rules
+Parent: Sprint 5 — Testing, Quality Assurance and System Refinement
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"300","User Story","5.2.1 Verify Core Application Functionality","299","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1","8.0",,,,,"EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; User-Story","- Authentication, events, clients, venues, vendors, staff, dashboard and navigation each have executed test cases.
+- Automated service tests in EMS.Tests.v0.6 and UI-logic tests in EMS.Tests.v0.7 are run.
+- Actual results are recorded for every case.","Description: Verify Core Application Functionality delivers the part of “5.2 Functional and Integration Testing” in which every core function tested through the interface and services, so that the team knows the application works end to end.
+User story: As the EMS project team, I want every core function tested through the interface and services, so that the team knows the application works end to end.
+Responsible: Yukta Bocho Naiko (Tester / QA)
+Tasks: - 5.2.1.1 Test authentication and access control — Yukta Bocho Naiko, 2 h
+- 5.2.1.2 Test event lifecycle operations — Yukta Bocho Naiko, 3 h
+- 5.2.1.3 Test client management — Yukta Bocho Naiko, 2 h
+- 5.2.1.4 Test venue management — Yukta Bocho Naiko, 2 h
+- 5.2.1.5 Test vendor management — Yukta Bocho Naiko, 2 h
+- 5.2.1.6 Test staff management — Yukta Bocho Naiko, 2 h
+- 5.2.1.7 Test dashboard and navigation — Yukta Bocho Naiko, 2 h
+Story points: 8 (derived from 15 h of proposed task estimates)
+Evidence to check before closing: EMS.Tests.v0.6 (63 test methods; commit 98dac3a), EMS.Tests.v0.7 (46 test methods, Downloads only). CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent feature: 5.2 Functional and Integration Testing"
+"301","Task","5.2.1.1 Test authentication and access control","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify sign-in, lockout, log-out and role restrictions. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Authentication test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify sign-in, lockout, log-out and role restrictions.
+Implementation steps: - Sign in with valid, wrong and locked accounts.
+- Check temporary-password change is forced.
+- Check each role's visible pages and actions.
+- Run AuthenticationServiceTests and ClockAndAuthorisationTests.
+Expected deliverables: Authentication test results.
+Completion criteria: All authentication cases have recorded results.
+Dependencies: 5.1.1.4
+Evidence to check before closing: EMS.Tests.v0.6; CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"302","Task","5.2.1.2 Test event lifecycle operations","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify create, edit, confirm, complete and cancel. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Event lifecycle results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify create, edit, confirm, complete and cancel.
+Implementation steps: - Create an enquiry and edit it.
+- Confirm, complete and cancel events.
+- Check status and dashboard counts after each step.
+Expected deliverables: Event lifecycle results.
+Completion criteria: Every lifecycle action has a recorded result.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"303","Task","5.2.1.3 Test client management","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify client add, edit, delete and search. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Client test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify client add, edit, delete and search.
+Implementation steps: - Add valid and invalid clients.
+- Delete a client with and without events.
+- Search by name and email.
+Expected deliverables: Client test results.
+Completion criteria: All client cases have recorded results.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"304","Task","5.2.1.4 Test venue management","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify venue add, edit, delete/deactivate and availability. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Venue test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify venue add, edit, delete/deactivate and availability.
+Implementation steps: - Add venues with valid and invalid capacity.
+- Try deactivating a venue used by an ongoing event.
+- Check the availability view.
+Expected deliverables: Venue test results.
+Completion criteria: All venue cases have recorded results.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"305","Task","5.2.1.5 Test vendor management","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify vendor add, edit, deactivate and categorisation. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Vendor test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify vendor add, edit, deactivate and categorisation.
+Implementation steps: - Add vendors with each service type, including Other.
+- Try deactivating a vendor in use.
+- Filter by service type.
+Expected deliverables: Vendor test results.
+Completion criteria: All vendor cases have recorded results.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"306","Task","5.2.1.6 Test staff management","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify staff creation, role change, reset, unlock and deactivation. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Staff test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify staff creation, role change, reset, unlock and deactivation.
+Implementation steps: - Create staff with each role.
+- Reset a password and unlock an account.
+- Deactivate staff with and without ongoing events.
+Expected deliverables: Staff test results.
+Completion criteria: All staff cases have recorded results.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"307","Task","5.2.1.7 Test dashboard and navigation","300","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","2",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Verify dashboard figures and navigation. This is required for user story 5.2.1 Verify Core Application Functionality, where every core function tested through the interface and services; its output (Dashboard and navigation results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Verify dashboard figures and navigation.
+Implementation steps: - Compare StatCards with database counts.
+- Check upcoming list and countdown.
+- Visit every page from the sidebar for each role.
+Expected deliverables: Dashboard and navigation results.
+Completion criteria: Dashboard values match the database and every page is reachable.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.2.1 Verify Core Application Functionality
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"308","User Story","5.2.2 Verify Business Rules","299","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1","5.0",,,,,"EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; User-Story","- Double-booking, capacity, status-transition and reassignment rules are tested at service and database level.
+- Invalid and duplicate data is rejected with readable messages.
+- EventRulesTests, StaffRulesTests, CommonRulesTests and RulesConsistencyTests are run.","Description: Verify Business Rules delivers the part of “5.2 Functional and Integration Testing” in which the booking and data rules tested in the services and the database, so that invalid bookings and data are always refused.
+User story: As the EMS project team, I want the booking and data rules tested in the services and the database, so that invalid bookings and data are always refused.
+Responsible: Yukta Bocho Naiko (Tester / QA)
+Tasks: - 5.2.2.1 Test venue booking conflicts — Yukta Bocho Naiko, 2 h
+- 5.2.2.2 Test venue capacity restrictions — Yukta Bocho Naiko, 2 h
+- 5.2.2.3 Test event status transitions — Yukta Bocho Naiko, 2 h
+- 5.2.2.4 Test staff reassignment restrictions — Yukta Bocho Naiko, 2 h
+- 5.2.2.5 Test invalid and duplicate data — Yukta Bocho Naiko, 2 h
+Story points: 5 (derived from 10 h of proposed task estimates)
+Evidence to check before closing: EMS.Tests.v0.6 (*RulesTests), EMS.Tests.v0.7 RulesConsistencyTests; DATABASE/database_tests.sql.
+Parent feature: 5.2 Functional and Integration Testing"
+"309","Task","5.2.2.1 Test venue booking conflicts","308","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Prove a venue cannot be double-booked. This is required for user story 5.2.2 Verify Business Rules, where the booking and data rules tested in the services and the database; its output (Conflict test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Prove a venue cannot be double-booked.
+Implementation steps: - Confirm two events at the same venue and date.
+- Check service and database (UX_Events_Venue_Date_Active) both refuse.
+- Check cancelled events do not block the date.
+Expected deliverables: Conflict test results.
+Completion criteria: The second confirmation is refused; cancelled events do not block.
+Dependencies: 5.1.1.4
+Evidence to check before closing: EventRulesTests; database_tests.sql.
+Parent user story: 5.2.2 Verify Business Rules
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"310","Task","5.2.2.2 Test venue capacity restrictions","308","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Prove guest count cannot exceed capacity. This is required for user story 5.2.2 Verify Business Rules, where the booking and data rules tested in the services and the database; its output (Capacity test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Prove guest count cannot exceed capacity.
+Implementation steps: - Test guests below, equal to and above capacity.
+- Test at form, service and database level.
+- Record messages shown.
+Expected deliverables: Capacity test results.
+Completion criteria: Above-capacity bookings are refused at every level.
+Dependencies: 5.1.1.4
+Evidence to check before closing: EventRulesTests; database_tests.sql.
+Parent user story: 5.2.2 Verify Business Rules
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"311","Task","5.2.2.3 Test event status transitions","308","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Prove only valid lifecycle transitions are allowed. This is required for user story 5.2.2 Verify Business Rules, where the booking and data rules tested in the services and the database; its output (Transition matrix results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Prove only valid lifecycle transitions are allowed.
+Implementation steps: - Test every from→to pair.
+- Compare FormRules.CanTransition with EventRules.
+- Record allowed and refused transitions.
+Expected deliverables: Transition matrix results.
+Completion criteria: Only Enquiry→Confirmed→Completed and →Cancelled transitions succeed.
+Dependencies: 5.1.1.4
+Evidence to check before closing: EventRulesTests; RulesConsistencyTests.
+Parent user story: 5.2.2 Verify Business Rules
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"312","Task","5.2.2.4 Test staff reassignment restrictions","308","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Prove staff with ongoing events cannot be deactivated before reassignment. This is required for user story 5.2.2 Verify Business Rules, where the booking and data rules tested in the services and the database; its output (Reassignment test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Prove staff with ongoing events cannot be deactivated before reassignment.
+Implementation steps: - Deactivate staff with Enquiry/Confirmed events.
+- Reassign and retry.
+- Try reassigning to an inactive staff member.
+Expected deliverables: Reassignment test results.
+Completion criteria: Deactivation is refused until events are reassigned to active staff.
+Dependencies: 5.1.1.4
+Evidence to check before closing: StaffRulesTests; AsyncBookingRepository.ReassignStaffAsync.
+Parent user story: 5.2.2 Verify Business Rules
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"313","Task","5.2.2.5 Test invalid and duplicate data","308","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Functional-and-Integration-Testing; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Prove invalid and duplicate records are rejected. This is required for user story 5.2.2 Verify Business Rules, where the booking and data rules tested in the services and the database; its output (Validation test results) contributes to feature 5.2 Functional and Integration Testing.
+Objective: Prove invalid and duplicate records are rejected.
+Implementation steps: - Submit empty, too-long and malformed values on each form.
+- Try duplicate staff emails and duplicate event–vendor links.
+- Record messages.
+Expected deliverables: Validation test results.
+Completion criteria: All invalid and duplicate inputs are refused with a message.
+Dependencies: 5.1.1.4
+Evidence to check before closing: CommonRulesTests; FormRulesTests.
+Parent user story: 5.2.2 Verify Business Rules
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"314","Feature","5.3 Technical Quality Assurance","292","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,,,,,"EMS; Feature; Quality-Assurance; Retrospective-Record; Sprint-5; Technical-Quality-Assurance; Testing","","Verify the technical foundations the coursework is assessed on: the custom hash table (including dynamic resizing) and the SQL Server integration and integrity.
+Objectives: - Prove the custom data structure and database layer are correct.
+Expected outcomes: - Hash table and database test results.
+Acceptance criteria: - Hash table operations and resizing have automated test results.
+- Repository and integrity tests are run against the database.
+- Database integrity is independently reviewed.
+User stories: - 5.3.1 Validate Technical Components
+Parent: Sprint 5 — Testing, Quality Assurance and System Refinement
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"315","User Story","5.3.1 Validate Technical Components","314","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1","5.0",,,,,"EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Technical-Quality-Assurance; Testing; User-Story","- Insert, Search, Remove and GetAll are tested across resizes.
+- v0.4/v0.5 repository tests and database_tests.sql are run.
+- Database integrity findings are recorded.","Description: Validate Technical Components delivers the part of “5.3 Technical Quality Assurance” in which the hash table and database layer independently validated, so that the report's technical claims are backed by evidence.
+User story: As the EMS project team, I want the hash table and database layer independently validated, so that the report's technical claims are backed by evidence.
+Responsible: Yukta Bocho Naiko (Tester / QA)
+Tasks: - 5.3.1.1 Test custom hash table operations — Yukta Bocho Naiko, 3 h
+- 5.3.1.2 Test dynamic resizing — Yukta Bocho Naiko, 2 h
+- 5.3.1.3 Test database integration — Yukta Bocho Naiko, 3 h
+- 5.3.1.4 Review database integrity — Tawonga T Kagura, 2 h
+Story points: 5 (derived from 10 h of proposed task estimates)
+Evidence to check before closing: Testing-branch commits fdb5f47 (v0.2), 8109d01 (v0.3.1), 7b5cc00 (v0.4), d5036d2 (v0.5), 98dac3a (v0.6) by yukta, 16–18 Dec 2026.
+Parent feature: 5.3 Technical Quality Assurance"
+"316","Task","5.3.1.1 Test custom hash table operations","315","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Technical-Quality-Assurance; Testing","","Description: Verify core hash table operations. This is required for user story 5.3.1 Validate Technical Components, where the hash table and database layer independently validated; its output (Hash table operation results) contributes to feature 5.3 Technical Quality Assurance.
+Objective: Verify core hash table operations.
+Implementation steps: - Run Insert, Search, Remove and GetAll tests.
+- Include collisions and missing keys.
+- Record results.
+Expected deliverables: Hash table operation results.
+Completion criteria: All operation tests have recorded results.
+Dependencies: 5.1.1.4
+Evidence to check before closing: Commit fdb5f47.
+Parent user story: 5.3.1 Validate Technical Components
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"317","Task","5.3.1.2 Test dynamic resizing","315","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Technical-Quality-Assurance; Testing","","Description: Verify resizing at load factor 0.75. This is required for user story 5.3.1 Validate Technical Components, where the hash table and database layer independently validated; its output (Resizing results) contributes to feature 5.3 Technical Quality Assurance.
+Objective: Verify resizing at load factor 0.75.
+Implementation steps: - Insert until LoadFactor > 0.75.
+- Check capacity doubled and Count unchanged.
+- Search for every pre-resize key.
+Expected deliverables: Resizing results.
+Completion criteria: Resizing tests pass or failures are logged.
+Dependencies: 5.3.1.1
+Evidence to check before closing: Commit fdb5f47; HashTable.cs.
+Parent user story: 5.3.1 Validate Technical Components
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"318","Task","5.3.1.3 Test database integration","315","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Technical-Quality-Assurance; Testing","","Description: Verify repositories against SQL Server. This is required for user story 5.3.1 Validate Technical Components, where the hash table and database layer independently validated; its output (Database integration results) contributes to feature 5.3 Technical Quality Assurance.
+Objective: Verify repositories against SQL Server.
+Implementation steps: - Run EMS.Tests.v0.4 and EMS.Tests.v0.5.
+- Run AsyncConcurrencyTests.
+- Record results.
+Expected deliverables: Database integration results.
+Completion criteria: Results recorded for every repository.
+Dependencies: 5.1.1.4
+Evidence to check before closing: Commits 7b5cc00, d5036d2.
+Parent user story: 5.3.1 Validate Technical Components
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"319","Task","5.3.1.4 Review database integrity","315","Closed","Tawonga T Kagura","Event Management System\Sprint 5","1",,"2.0",,,"Testing","EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Technical-Quality-Assurance; Testing","","Description: Independently review the database rules and test results. This is required for user story 5.3.1 Validate Technical Components, where the hash table and database layer independently validated; its output (Database integrity review notes) contributes to feature 5.3 Technical Quality Assurance.
+Objective: Independently review the database rules and test results.
+Implementation steps: - Run database_tests.sql on the acceptance database.
+- Inspect constraints, indexes and triggers in SSMS.
+- Report any gaps to the tester.
+Expected deliverables: Database integrity review notes.
+Completion criteria: Review completed and findings shared.
+Dependencies: 5.3.1.3
+Evidence to check before closing: DATABASE/database_tests.sql.
+Parent user story: 5.3.1 Validate Technical Components
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"320","Feature","5.4 Defect Resolution and Refinement","292","Closed","Gajnavi Luchmun","Event Management System\Sprint 5","1",,,,,,"Defect-Resolution-and-Refinement; EMS; Feature; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Record and fix the defects found in testing, improve usability and code quality, and confirm nothing regressed.
+Objectives: - A stable, maintainable final build.
+Expected outcomes: - Defect log, fixes, refined comments and regression results.
+Acceptance criteria: - Every logged defect is fixed, retested or explicitly accepted.
+- Asynchronous loading and session consistency defects no longer reproduce.
+- Regression tests run after the fixes.
+User stories: - 5.4.1 Resolve Identified Defects
+Parent: Sprint 5 — Testing, Quality Assurance and System Refinement
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"321","User Story","5.4.1 Resolve Identified Defects","320","Closed","Gajnavi Luchmun","Event Management System\Sprint 5","1","8.0",,,,,"Defect-Resolution-and-Refinement; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing; User-Story","- Each defect has steps to reproduce, severity, owner and final status.
+- Fixes are merged through a reviewed pull request (PR #18).
+- Regression results are recorded after the fixes.","Description: Resolve Identified Defects delivers the part of “5.4 Defect Resolution and Refinement” in which defects found in testing fixed and the interface refined, so that the submitted build is reliable and easy to use.
+User story: As the EMS project team, I want defects found in testing fixed and the interface refined, so that the submitted build is reliable and easy to use.
+Responsible: Gajnavi Luchmun (Developer 2 / WinForms)
+Tasks: - 5.4.1.1 Document identified defects — Yukta Bocho Naiko, 2 h
+- 5.4.1.2 Resolve interface defects — Gajnavi Luchmun, 4 h
+- 5.4.1.3 Improve asynchronous data loading — Yukta Bocho Naiko, 3 h
+- 5.4.1.4 Resolve session consistency issues — Yukta Bocho Naiko, 3 h
+- 5.4.1.5 Refine interface usability — Gajnavi Luchmun, 3 h
+- 5.4.1.6 Conduct regression testing — Yukta Bocho Naiko, 3 h
+- 5.4.1.7 Refine source code comments — Yukta Bocho Naiko, 2 h
+Story points: 8 (derived from 20 h of proposed task estimates)
+Evidence to check before closing: Commit 730d35c “Fix asynchronous data loading and session consistency” (yukta, 19 Dec 2026), merged via PR #18. Commits f748fc0 and 0b5f30e (comment refinement, yukta, 19 Dec 2026).
+Parent feature: 5.4 Defect Resolution and Refinement"
+"322","Task","5.4.1.1 Document identified defects","321","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"2.0",,,"Testing","Defect-Resolution-and-Refinement; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Give developers actionable defect reports. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Defect log) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Give developers actionable defect reports.
+Implementation steps: - Record steps, expected and actual results.
+- Assign severity and owner.
+- Track status to closure.
+Expected deliverables: Defect log.
+Completion criteria: Every failed test has a defect entry.
+Dependencies: 5.2.1.7, 5.2.2.5
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.4.1 Resolve Identified Defects
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"323","Task","5.4.1.2 Resolve interface defects","321","Closed","Gajnavi Luchmun","Event Management System\Sprint 5","1",,"4.0",,,"Development","Defect-Resolution-and-Refinement; Development; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Fix interface defects from the log. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Interface fixes) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Fix interface defects from the log.
+Implementation steps: - Reproduce each interface defect.
+- Fix and retest.
+- Link the fix to the defect entry.
+Expected deliverables: Interface fixes.
+Completion criteria: Assigned interface defects are fixed or carried over with a reason.
+Dependencies: 5.4.1.1
+Evidence to check before closing: No interface-fix commit by Gajnavi Luchmun found on main – attach evidence before closing.
+Parent user story: 5.4.1 Resolve Identified Defects
+Reconciliation note: Weak evidence: no matching commit found. Kept as in the baseline.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"324","Task","5.4.1.3 Improve asynchronous data loading","321","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Development","Defect-Resolution-and-Refinement; Development; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Stop pages showing stale or partially loaded data. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Async loading fix) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Stop pages showing stale or partially loaded data.
+Implementation steps: - Reproduce the loading race.
+- Await data loads in the correct order in appdata.cs and pages.
+- Retest affected pages.
+Expected deliverables: Async loading fix.
+Completion criteria: Pages show complete, current data after navigation.
+Dependencies: 5.4.1.1
+Evidence to check before closing: Commit 730d35c “Fix asynchronous data loading and session consistency” (yukta, 19 Dec 2026), merged via PR #18.
+Parent user story: 5.4.1 Resolve Identified Defects
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"325","Task","5.4.1.4 Resolve session consistency issues","321","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Development","Defect-Resolution-and-Refinement; Development; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Keep session state consistent across pages. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Session consistency fix) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Keep session state consistent across pages.
+Implementation steps: - Reproduce the session inconsistency.
+- Update session.cs consistently after sign-in, password change and log-out.
+- Retest role-dependent pages.
+Expected deliverables: Session consistency fix.
+Completion criteria: Session state is correct after every sign-in, change and log-out.
+Dependencies: 5.4.1.1
+Evidence to check before closing: Commit 730d35c “Fix asynchronous data loading and session consistency” (yukta, 19 Dec 2026), merged via PR #18.
+Parent user story: 5.4.1 Resolve Identified Defects
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"326","Task","5.4.1.5 Refine interface usability","321","Closed","Gajnavi Luchmun","Event Management System\Sprint 5","2",,"3.0",,,"Development","Defect-Resolution-and-Refinement; Development; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Improve layout, wording and feedback based on testing. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Usability improvements) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Improve layout, wording and feedback based on testing.
+Implementation steps: - Collect usability findings from testing.
+- Adjust labels, spacing and messages.
+- Re-check with a second team member.
+Expected deliverables: Usability improvements.
+Completion criteria: Agreed usability findings are addressed.
+Dependencies: 5.4.1.2
+Evidence to check before closing: No matching commit found on main – attach evidence before closing.
+Parent user story: 5.4.1 Resolve Identified Defects
+Reconciliation note: Weak evidence: no matching commit found. Kept as in the baseline.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"327","Task","5.4.1.6 Conduct regression testing","321","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Testing","Defect-Resolution-and-Refinement; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Confirm the fixes broke nothing. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Regression results) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Confirm the fixes broke nothing.
+Implementation steps: - Re-run all automated test projects.
+- Re-run high-risk acceptance cases.
+- Record results.
+Expected deliverables: Regression results.
+Completion criteria: Regression results are recorded after the last fix.
+Dependencies: 5.4.1.3, 5.4.1.4, 5.4.1.2
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 5.4.1 Resolve Identified Defects
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"328","Task","5.4.1.7 Refine source code comments","321","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","2",,"2.0",,,"Documentation","Defect-Resolution-and-Refinement; Documentation; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Testing","","Description: Make the code easier for markers and teammates to read. This is required for user story 5.4.1 Resolve Identified Defects, where defects found in testing fixed and the interface refined; its output (Refined comments) contributes to feature 5.4 Defect Resolution and Refinement.
+Objective: Make the code easier for markers and teammates to read.
+Implementation steps: - Review comments across backend and WinForms folders.
+- Rewrite unclear or outdated comments.
+- Remove obsolete notes.
+Expected deliverables: Refined comments.
+Completion criteria: All source folders reviewed.
+Dependencies: 5.4.1.6
+Evidence to check before closing: Commits f748fc0 “Refine code comments and documentation” and 0b5f30e “Refine comments across application source files” (yukta, 19 Dec 2026).
+Parent user story: 5.4.1 Resolve Identified Defects
+Reconciliation note: Added during reconciliation: comment-refinement commits exist but were not in the baseline.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"329","Feature","5.5 Sprint Review and Closure","292","Closed","Brian Kamuchisa","Event Management System\Sprint 5","2",,,,,,"EMS; Feature; Quality-Assurance; Retrospective-Record; Sprint-5; Sprint-Review-and-Closure; Testing","","Consolidate all testing evidence, review outstanding defects and close Sprint 5.
+Objectives: - One report covering all testing.
+- An agreed position on remaining defects.
+Expected outcomes: - Full test report; Sprint 5 minutes.
+Acceptance criteria: - The report covers v0.1–v0.8 with tests, results and defects.
+- Outstanding defects are reviewed and accepted or scheduled.
+- Minutes record decisions.
+User stories: - 5.5.1 Consolidate Testing Evidence
+Parent: Sprint 5 — Testing, Quality Assurance and System Refinement
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"330","User Story","5.5.1 Consolidate Testing Evidence","329","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1","3.0",,,,,"EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Sprint-Review-and-Closure; Testing; User-Story","- The full test report has a section per version with tests run and results.
+- Residual risks and untested areas are stated.
+- Sprint 5 review outcome is recorded.","Description: Consolidate Testing Evidence delivers the part of “5.5 Sprint Review and Closure” in which all testing evidence consolidated and reviewed, so that the report has reliable testing evidence.
+User story: As the EMS project team, I want all testing evidence consolidated and reviewed, so that the report has reliable testing evidence.
+Responsible: Yukta Bocho Naiko (Tester / QA)
+Tasks: - 5.5.1.1 Consolidate test results — Yukta Bocho Naiko, 3 h
+- 5.5.1.2 Review outstanding defects — Brian Kamuchisa, 2 h
+- 5.5.1.3 Conduct sprint review — Brian Kamuchisa, 1 h
+- 5.5.1.4 Document sprint meeting — Tawonga T Kagura, 1 h
+Story points: 3 (derived from 7 h of proposed task estimates)
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx; EMS Report – Testing (final).docx (Downloads).
+Parent feature: 5.5 Sprint Review and Closure"
+"331","Task","5.5.1.1 Consolidate test results","330","Closed","Yukta Bocho Naiko","Event Management System\Sprint 5","1",,"3.0",,,"Documentation","Documentation; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Sprint-Review-and-Closure; Testing","","Description: Bring all test results into one report. This is required for user story 5.5.1 Consolidate Testing Evidence, where all testing evidence consolidated and reviewed; its output (Full test report) contributes to feature 5.5 Sprint Review and Closure.
+Objective: Bring all test results into one report.
+Implementation steps: - Collect results from each test project and the acceptance log.
+- Write one section per version.
+- Summarise defects and residual risks.
+Expected deliverables: Full test report.
+Completion criteria: Every version has a results section.
+Dependencies: 5.4.1.6
+Evidence to check before closing: CST2550 EMS – Full Test Report (v0.1 to v0.8).docx.
+Parent user story: 5.5.1 Consolidate Testing Evidence
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"332","Task","5.5.1.2 Review outstanding defects","330","Closed","Brian Kamuchisa","Event Management System\Sprint 5","1",,"2.0",,,"Requirements","EMS; Quality-Assurance; Requirements; Retrospective-Record; Sprint-5; Sprint-Review-and-Closure; Testing","","Description: Decide what happens to each open defect. This is required for user story 5.5.1 Consolidate Testing Evidence, where all testing evidence consolidated and reviewed; its output (Defect decisions) contributes to feature 5.5 Sprint Review and Closure.
+Objective: Decide what happens to each open defect.
+Implementation steps: - Review the defect log with Yukta.
+- Accept, fix or defer each open defect.
+- Record the decision.
+Expected deliverables: Defect decisions.
+Completion criteria: Every open defect has a decision.
+Dependencies: 5.5.1.1
+Evidence to check before closing: Defect log.
+Parent user story: 5.5.1 Consolidate Testing Evidence
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"333","Task","5.5.1.3 Conduct sprint review","330","Closed","Brian Kamuchisa","Event Management System\Sprint 5","2",,"1.0",,,"Requirements","EMS; Quality-Assurance; Requirements; Retrospective-Record; Sprint-5; Sprint-Review-and-Closure; Testing","","Description: Review Sprint 5. This is required for user story 5.5.1 Consolidate Testing Evidence, where all testing evidence consolidated and reviewed; its output (Sprint 5 review outcome) contributes to feature 5.5 Sprint Review and Closure.
+Objective: Review Sprint 5.
+Implementation steps: - Review testing deliverables.
+- Mark stories done or carried over.
+- Agree actions for final integration.
+Expected deliverables: Sprint 5 review outcome.
+Completion criteria: Every Sprint 5 story has a recorded outcome.
+Dependencies: 5.5.1.2
+Evidence to check before closing: Full test report.
+Parent user story: 5.5.1 Consolidate Testing Evidence
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"334","Task","5.5.1.4 Document sprint meeting","330","Closed","Tawonga T Kagura","Event Management System\Sprint 5","2",,"1.0",,,"Documentation","Documentation; EMS; Quality-Assurance; Retrospective-Record; Sprint-5; Sprint-Review-and-Closure; Testing","","Description: Record the Sprint 5 review. This is required for user story 5.5.1 Consolidate Testing Evidence, where all testing evidence consolidated and reviewed; its output (Sprint 5 review minutes) contributes to feature 5.5 Sprint Review and Closure.
+Objective: Record the Sprint 5 review.
+Implementation steps: - Record attendees and decisions.
+- List accepted defects.
+- Store the minutes.
+Expected deliverables: Sprint 5 review minutes.
+Completion criteria: Minutes stored and shared.
+Dependencies: 5.5.1.3
+Evidence to check before closing: Minutes record (origin/minutes-of-meeting and MoM documents) – confirm the meeting number before closing; no meeting is assumed.
+Parent user story: 5.5.1 Consolidate Testing Evidence
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."

@@ -1,0 +1,374 @@
+﻿"ID","Work Item Type","Title","Parent","State","Assigned To","Iteration Path","Priority","Story Points","Original Estimate","Remaining Work","Completed Work","Activity","Tags","Acceptance Criteria","Description"
+"37","User Story","Entitry Relationship","","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","2",,,,,,"3NF; Database; ERD; Schema-Design","","Objective: Design entity relationships and cardinality across Staff, Clients, Venues, Vendors, Events, and EventVendors.
+Expected output: Initial ERD and Schema v0.3.pdf baseline, subsequently normalized to 6-table 3NF (MoM #3, #8, #9)."
+"38","Task","Draft an Entity Relationship Diagram","37","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","2",,,,,,"Database; Diagram; ERD; Schema-v0.3","","Objective: Draft the Entity Relationship Diagram defining primary keys, foreign keys, and constraints.
+Expected output: ERD artefact and Schema v0.3 specification supporting SQL implementation and report documentation (MoM #3, #8, #10)."
+"39","User Story","Implement the data base design","","Closed","Tawonga T Kagura","Event Management System\Sprint 3","2",,,,,,"3NF; 6-Table-Schema; Database; SQL-Server","","Objective: Implement the finalized 6-table 3NF Microsoft SQL Server database (Staff, Clients, Venues, Vendors, Events, EventVendors — 45 fields).
+Expected output: Finalized schema.sql and seed.sql scripts passing all 16/16 SQL integrity tests (MoM #8–#10)."
+"40","Task","Convert the ERD into SQL","39","Closed","Tawonga T Kagura","Event Management System\Sprint 3","2",,,,,,"Database; DDL; schema.sql; seed.sql; SQL-Server","","Objective: Translate the normalized 6-table ERD into executable Microsoft SQL Server DDL and seed scripts.
+Expected output: Verified schema.sql and TRY...CATCH-wrapped seed.sql running cleanly on localhost\SQLEXPRESS (MoM #5, #9, #10)."
+"41","User Story","SQL Sever Integration","","Closed","Tawonga T Kagura","Event Management System\Sprint 3","2",,,,,,"Database; Integration; SQLEXPRESS; SQL-Server; Testing","","Objective: Configure SQL Server Express integration with Windows Authentication and validate all database tables, keys, and queries.
+Expected output: Verified 6-table SQL Server database passing 16/16 SQL verification tests (MoM #5, #10)."
+"42","Task","Implement necessacy security measures","41","Closed","Tawonga T Kagura","Event Management System\Sprint 3","2",,,,,,"Constraints; Database; Integrity; Security; Triggers","","Objective: Enforce database integrity and security safeguards across bookings and records.
+Expected output: Capacity check (0 < GuestCount <= Venue.Capacity), UX_Events_Venue_Date_Active double-booking prevention, delete-blocking triggers on Events/Staff/Vendors, soft-cancellation audit fields, TRY...CATCH rollback in seed.sql, and parameterized ADO.NET support (MoM #6, #10)."
+"202","Epic","Sprint 3 — Database Implementation and Integration","","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,,,,,"Database; EMS; Epic; Retrospective-Record; Sprint-3; SQL-Server; v0.4; v0.5","","Design and implement the six-table SQL Server database (Staff, Clients, Venues, Vendors, Events, EventVendors), connect the backend to it through parameterised ADO.NET repositories that load results into the custom HashTable, and secure staff sign-in with hashed passwords, lockout and role-based rules.
+Sprint objectives: - Deliver a normalised schema with keys, constraints and event–vendor relationships.
+- Persist all entities through parameterised ADO.NET (no Entity Framework is used).
+- Load records into HashTable<TKey,TValue> for lookups by ID.
+- Secure staff authentication and verify database integrity.
+Expected deliverables: - DATABASE/schema.sql, seed_data.sql, database_tests.sql.
+- v0.4 repositories (PR #7) and v0.5 async repositories (PR #8).
+- PasswordHasher, AuthenticationService lockout and AuthorisationService.
+- v0.4/v0.5 database tests and Sprint 3 review minutes.
+Features: - 3.1 Database Design
+- 3.2 SQL Server Implementation
+- 3.3 Database and Backend Integration
+- 3.4 Authentication and Security
+- 3.5 Sprint Review and Closure
+Evidence window: Observed repository activity 7–18 Dec 2026 (schema uploads 7–9 Dec, schema fix 15 Dec, v0.4 and v0.5 merged 16 Dec, database tests 18 Dec). Security code dates from v0.6 (18 Dec). Sprint start and finish dates are intentionally left blank until the team confirms the official dates.
+Record status: Retrospective planning record created in the New state. The team closes items manually against actual completion evidence."
+"203","Feature","3.1 Database Design","202","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,,,,,"Database-Design; EMS; Feature; Retrospective-Record; Sprint-3; v0.4; v0.5","","Define the EMS entities, attributes and relationships and normalise them so that SQL Server enforces data integrity. The design was revised from the October plan (which had Tasks, Meetings and InteractionLogs tables) to the final six-table model.
+Objectives: - A normalised (3NF) design covering every entity.
+- An ERD the team agrees before building tables.
+Expected outcomes: - Entity/attribute list, relationship list and ERD for six tables.
+Acceptance criteria: - Every table has a primary key and documented foreign keys.
+- Many-to-many Events–Vendors is resolved by EventVendors.
+- Normalisation review finds no repeating groups or transitive dependencies.
+User stories: - 3.1.1 Establish Database Schema
+Parent: Sprint 3 — Database Implementation and Integration
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"204","User Story","3.1.1 Establish Database Schema","203","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1","3.0",,,,,"Database-Design; EMS; Retrospective-Record; Sprint-3; User-Story; v0.4; v0.5","- Entities and attributes are listed with types and nullability for all six tables.
+- Relationships and cardinalities are documented (client 1–* events, venue 1–* events, events *–* vendors).
+- The ERD is reviewed for 3NF by a second team member.","Description: Establish Database Schema delivers the part of “3.1 Database Design” in which an agreed, normalised database design, so that tables can be created once without later restructuring.
+User story: As the EMS project team, I want an agreed, normalised database design, so that tables can be created once without later restructuring.
+Responsible: Tawonga T Kagura (Secretary / Database)
+Tasks: - 3.1.1.1 Define database entities and attributes — Tawonga T Kagura, 2 h
+- 3.1.1.2 Establish entity relationships — Tawonga T Kagura, 2 h
+- 3.1.1.3 Produce ERD — already recorded by existing closed item #38 (not duplicated)
+- 3.1.1.4 Review database normalisation — Bhavish Seesurn, 2 h
+Story points: 3 (derived from 8 h of proposed task estimates)
+Evidence to check before closing: Existing closed items #37 (Entity relationships) and #38 (Draft ERD). DATABASE/schema.sql uploaded by GitHub user gleg101 (ef935e5 7 Dec, d77ad60 9 Dec); fixed in 4b54349 (Gajnavi, 15 Dec, PR #4).
+Parent feature: 3.1 Database Design"
+"205","Task","3.1.1.1 Define database entities and attributes","204","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,"2.0",,,"Design","Database-Design; Design; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: List every table and column the EMS needs. This is required for user story 3.1.1 Establish Database Schema, where an agreed, normalised database design; its output (Entity and attribute list) contributes to feature 3.1 Database Design.
+Objective: List every table and column the EMS needs.
+Implementation steps: - Start from the entity requirements (#130).
+- Define columns, SQL types and nullability for Staff, Clients, Venues, Vendors, Events and EventVendors.
+- Include login lockout columns (FailedLoginAttempts, LockoutUntil) and soft-cancellation fields.
+- Agree names that match the C# models.
+Expected deliverables: Entity and attribute list.
+Completion criteria: All six tables have a reviewed column list.
+Dependencies: 0.4.2.1
+Evidence to check before closing: DATABASE/schema.sql; Sprint 0 item #130.
+Parent user story: 3.1.1 Establish Database Schema
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"206","Task","3.1.1.2 Establish entity relationships","204","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,"2.0",,,"Design","Database-Design; Design; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Define how the tables connect. This is required for user story 3.1.1 Establish Database Schema, where an agreed, normalised database design; its output (Relationship and cardinality list) contributes to feature 3.1 Database Design.
+Objective: Define how the tables connect.
+Implementation steps: - Define client → events and venue → events one-to-many links.
+- Resolve events ↔ vendors many-to-many through EventVendors with a composite key.
+- Decide delete behaviour (blocked deletes, soft cancellation).
+Expected deliverables: Relationship and cardinality list.
+Completion criteria: Every foreign key and its delete behaviour is documented.
+Dependencies: 3.1.1.1
+Evidence to check before closing: Existing item #37.
+Parent user story: 3.1.1 Establish Database Schema
+Possible overlap with existing items: #37 — review before closing to avoid double counting.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"207","Task","3.1.1.4 Review database normalisation","204","Closed","Bhavish Seesurn","Event Management System\Sprint 3","2",,"2.0",,,"Design","Database-Design; Design; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Independently check the design is in third normal form. This is required for user story 3.1.1 Establish Database Schema, where an agreed, normalised database design; its output (Normalisation review notes) contributes to feature 3.1 Database Design.
+Objective: Independently check the design is in third normal form.
+Implementation steps: - Check each table for repeating groups (1NF).
+- Check partial dependencies on composite keys (2NF), especially EventVendors.
+- Check transitive dependencies (3NF).
+- Return findings to Tawonga.
+Expected deliverables: Normalisation review notes.
+Completion criteria: No unresolved normalisation issue remains.
+Dependencies: 3.1.1.3
+Evidence to check before closing: DATABASE/schema.sql; legacy item #39 (6-table 3NF).
+Parent user story: 3.1.1 Establish Database Schema
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"208","Feature","3.2 SQL Server Implementation","202","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,,,,,"EMS; Feature; Retrospective-Record; Sprint-3; SQL-Server-Implementation; v0.4; v0.5","","Implement the agreed design as an executable SQL Server script with keys, constraints and relationships that enforce the EMS business rules in the database itself.
+Objectives: - Create the database and all six tables.
+- Enforce integrity with keys and constraints.
+Expected outcomes: - DATABASE/schema.sql and seed_data.sql that run cleanly on a new instance.
+Acceptance criteria: - schema.sql runs end to end on an empty EventManagementSystemDB (after the 15 Dec batch fix).
+- CHECK constraints reject over-capacity guest counts and negative failed-login counts.
+- UX_Events_Venue_Date_Active prevents two active events at the same venue on the same date.
+User stories: - 3.2.1 Implement Database Structure
+Parent: Sprint 3 — Database Implementation and Integration
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"209","User Story","3.2.1 Implement Database Structure","208","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1","5.0",,,,,"EMS; Retrospective-Record; Sprint-3; SQL-Server-Implementation; User-Story; v0.4; v0.5","- All six tables exist with primary and foreign keys.
+- Unique and check constraints enforce emails, capacity and valid values.
+- EventVendors links events and vendors with a composite key.","Description: Implement Database Structure delivers the part of “3.2 SQL Server Implementation” in which the database tables, keys and constraints created in SQL Server, so that data stays valid even if the application has a bug.
+User story: As the EMS project team, I want the database tables, keys and constraints created in SQL Server, so that data stays valid even if the application has a bug.
+Responsible: Tawonga T Kagura (Secretary / Database)
+Tasks: - 3.2.1.1 Create SQL Server database — Tawonga T Kagura, 1 h
+- 3.2.1.2 Implement entity tables — already recorded by existing closed item #40 (not duplicated)
+- 3.2.1.3 Implement primary and foreign keys — Tawonga T Kagura, 2 h
+- 3.2.1.4 Implement unique and check constraints — already recorded by existing closed item #42 (not duplicated)
+- 3.2.1.5 Implement event-vendor relationships — Tawonga T Kagura, 2 h
+Story points: 5 (derived from 11 h of proposed task estimates)
+Evidence to check before closing: DATABASE/schema.sql uploaded by GitHub user gleg101 (ef935e5 7 Dec, d77ad60 9 Dec); fixed in 4b54349 (Gajnavi, 15 Dec, PR #4). Existing closed items #39, #40, #42.
+Parent feature: 3.2 SQL Server Implementation"
+"210","Task","3.2.1.1 Create SQL Server database","209","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,"1.0",,,"Deployment","Deployment; EMS; Retrospective-Record; Sprint-3; SQL-Server-Implementation; v0.4; v0.5","","Description: Create the EventManagementSystemDB database on the team's SQL Server instance. This is required for user story 3.2.1 Implement Database Structure, where the database tables, keys and constraints created in SQL Server; its output (EventManagementSystemDB on the local instance) contributes to feature 3.2 SQL Server Implementation.
+Objective: Create the EventManagementSystemDB database on the team's SQL Server instance.
+Implementation steps: - Connect to (local)\EMS2022 (or SQLEXPRESS) with Windows authentication.
+- Create EventManagementSystemDB.
+- Record the instance name used in the README connection string.
+Expected deliverables: EventManagementSystemDB on the local instance.
+Completion criteria: Database exists and is reachable with Integrated Security.
+Dependencies: 3.1.1.4
+Evidence to check before closing: README.md “Database setup”; legacy item #41.
+Parent user story: 3.2.1 Implement Database Structure
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"211","Task","3.2.1.3 Implement primary and foreign keys","209","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,"2.0",,,"Development","Development; EMS; Retrospective-Record; Sprint-3; SQL-Server-Implementation; v0.4; v0.5","","Description: Enforce identity and relationships in the database. This is required for user story 3.2.1 Implement Database Structure, where the database tables, keys and constraints created in SQL Server; its output (Key definitions in DATABASE/schema.sql) contributes to feature 3.2 SQL Server Implementation.
+Objective: Enforce identity and relationships in the database.
+Implementation steps: - Add identity primary keys to each table.
+- Add foreign keys from Events to Clients, Venues and Staff.
+- Add foreign keys from EventVendors to Events and Vendors.
+- Run the script and inspect keys in SSMS.
+Expected deliverables: Key definitions in DATABASE/schema.sql.
+Completion criteria: Inserting a row with a non-existent foreign key fails.
+Dependencies: 3.2.1.2
+Evidence to check before closing: DATABASE/schema.sql uploaded by GitHub user gleg101 (ef935e5 7 Dec, d77ad60 9 Dec); fixed in 4b54349 (Gajnavi, 15 Dec, PR #4).
+Parent user story: 3.2.1 Implement Database Structure
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"212","Task","3.2.1.5 Implement event-vendor relationships","209","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,"2.0",,,"Development","Development; EMS; Retrospective-Record; Sprint-3; SQL-Server-Implementation; v0.4; v0.5","","Description: Allow many vendors per event and many events per vendor. This is required for user story 3.2.1 Implement Database Structure, where the database tables, keys and constraints created in SQL Server; its output (EventVendors table and seed rows) contributes to feature 3.2 SQL Server Implementation.
+Objective: Allow many vendors per event and many events per vendor.
+Implementation steps: - Create EventVendors with composite key (EventID, VendorID).
+- Add service status and agreed price columns.
+- Seed example links in seed_data.sql.
+- Test adding and removing a vendor from an event.
+Expected deliverables: EventVendors table and seed rows.
+Completion criteria: Duplicate event–vendor pairs are rejected and links can be added and removed.
+Dependencies: 3.2.1.3
+Evidence to check before closing: DATABASE/schema.sql uploaded by GitHub user gleg101 (ef935e5 7 Dec, d77ad60 9 Dec); fixed in 4b54349 (Gajnavi, 15 Dec, PR #4). seed_data.sql has 3 EventVendors rows.
+Parent user story: 3.2.1 Implement Database Structure
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"213","Feature","3.3 Database and Backend Integration","202","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,,,,,"Database-and-Backend-Integration; EMS; Feature; Retrospective-Record; Sprint-3; v0.4; v0.5","","Connect the backend to SQL Server with parameterised ADO.NET repositories (synchronous in v0.4, asynchronous in v0.5) that return results in the custom HashTable. The baseline’s “Entity Framework” wording is not reflected in the code: no Entity Framework or DbContext is used.
+Objectives: - Persist and load every entity safely.
+- Use the custom data structure as the in-memory store.
+Expected outcomes: - Repositories and async repositories for every table, returning HashTable results.
+Acceptance criteria: - DatabaseConnection reads the EMSConnection string from App.config; no credentials are stored in source.
+- Every query uses SqlParameter values.
+- Get-all methods return HashTable<int, Model> keyed by primary key.
+User stories: - 3.3.1 Integrate Persistent Data Storage
+Parent: Sprint 3 — Database Implementation and Integration
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"214","User Story","3.3.1 Integrate Persistent Data Storage","213","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1","8.0",,,,,"Database-and-Backend-Integration; EMS; Retrospective-Record; Sprint-3; User-Story; v0.4; v0.5","- Repositories implement insert, update, get-by-id and get-all for each table.
+- Async repositories accept a CancellationToken and use OpenAsync / ExecuteReaderAsync.
+- Database rule violations come back as readable errors, not crashes.","Description: Integrate Persistent Data Storage delivers the part of “3.3 Database and Backend Integration” in which the backend to save and load every entity from SQL Server, so that data survives closing the application.
+User story: As the EMS project team, I want the backend to save and load every entity from SQL Server, so that data survives closing the application.
+Responsible: Tawonga T Kagura (Secretary / Database)
+Tasks: - 3.3.1.1 Configure database connectivity — already recorded by existing closed item #41 (not duplicated)
+- 3.3.1.2 Integrate entity operations — Gajnavi Luchmun, 4 h
+- 3.3.1.3 Integrate custom data structures — Gajnavi Luchmun, 3 h
+- 3.3.1.4 Implement database-level validation — Tawonga T Kagura, 3 h
+- 3.3.1.5 Implement asynchronous repositories — Gajnavi Luchmun, 4 h
+Story points: 8 (derived from 16 h of proposed task estimates)
+Evidence to check before closing: Commit b13f784 “Release v0.4 - SQL Server Database Integration” (Gajnavi Luchmun, 16 Dec 2026), merged via PR #7. Commit 2eadcbb “Complete v0.5 asynchronous database operations” (Gajnavi Luchmun, 16 Dec 2026), merged via PR #8.
+Parent feature: 3.3 Database and Backend Integration"
+"215","Task","3.3.1.2 Integrate entity operations","214","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","1",,"4.0",,,"Development","Database-and-Backend-Integration; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Implement parameterised CRUD for every entity. This is required for user story 3.3.1 Integrate Persistent Data Storage, where the backend to save and load every entity from SQL Server; its output (Database/DatabaseConnection.cs and Repositories/*.cs) contributes to feature 3.3 Database and Backend Integration.
+Objective: Implement parameterised CRUD for every entity.
+Implementation steps: - Implement DatabaseConnection using the EMSConnection string.
+- Implement Client, Staff, Venue, Vendor, Event and EventVendor repositories with SqlParameter values.
+- Map SqlDataReader rows to models and handle DBNull.
+- Mark events as cancelled instead of deleting them.
+Expected deliverables: Database/DatabaseConnection.cs and Repositories/*.cs.
+Completion criteria: Each repository round-trips a record against the local database.
+Dependencies: 3.2.1.5, 2.2.1.4
+Evidence to check before closing: Commit b13f784 “Release v0.4 - SQL Server Database Integration” (Gajnavi Luchmun, 16 Dec 2026), merged via PR #7.
+Parent user story: 3.3.1 Integrate Persistent Data Storage
+Reconciliation note: v0.4 repository code was committed by Gajnavi Luchmun. Reassigned to match commit evidence. Baseline assignee: Tawonga T Kagura.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"216","Task","3.3.1.3 Integrate custom data structures","214","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","1",,"3.0",,,"Development","Database-and-Backend-Integration; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Load repository results into the custom HashTable. This is required for user story 3.3.1 Integrate Persistent Data Storage, where the backend to save and load every entity from SQL Server; its output (HashTable usage in Repositories/*.cs and AsyncRepositories/*.cs) contributes to feature 3.3 Database and Backend Integration.
+Objective: Load repository results into the custom HashTable.
+Implementation steps: - Change get-all methods to fill HashTable<int, Model> keyed by primary key.
+- Update callers to search by ID through the table.
+- Load all seed data and confirm counts match SQL.
+- Avoid the built-in Dictionary for entity lookups.
+Expected deliverables: HashTable usage in Repositories/*.cs and AsyncRepositories/*.cs.
+Completion criteria: In-memory counts equal table row counts and lookups by ID use HashTable.
+Dependencies: 3.3.1.2, 2.1.1.3
+Evidence to check before closing: Commit b13f784 “Release v0.4 - SQL Server Database Integration” (Gajnavi Luchmun, 16 Dec 2026), merged via PR #7. HashTable< appears in all repositories and services.
+Parent user story: 3.3.1 Integrate Persistent Data Storage
+Reconciliation note: The repository code that fills HashTable was committed by Gajnavi Luchmun in v0.4; no Bhavish commit touches it. Reassigned; Bhavish can still review. Baseline assignee: Bhavish Seesurn.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"217","Task","3.3.1.4 Implement database-level validation","214","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,"3.0",,,"Development","Database-and-Backend-Integration; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Make sure database rule violations reach the user as meaningful messages. This is required for user story 3.3.1 Integrate Persistent Data Storage, where the backend to save and load every entity from SQL Server; its output (DATABASE/database_tests.sql and SQL error mapping) contributes to feature 3.3 Database and Backend Integration.
+Objective: Make sure database rule violations reach the user as meaningful messages.
+Implementation steps: - List constraint and trigger names (capacity check, UX_Events_Venue_Date_Active, delete-blocking triggers).
+- Map each to a ServiceErrorCodes value in SqlErrorTranslator.
+- Write database_tests.sql checks that trigger each rule.
+- Confirm the message shown for each violation.
+Expected deliverables: DATABASE/database_tests.sql and SQL error mapping.
+Completion criteria: Each database rule has a test and a readable error.
+Dependencies: 3.2.1.4
+Evidence to check before closing: DATABASE/database_tests.sql; Services/SqlErrorTranslator.cs; legacy item #42.
+Parent user story: 3.3.1 Integrate Persistent Data Storage
+Possible overlap with existing items: #42 — review before closing to avoid double counting.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"218","Task","3.3.1.5 Implement asynchronous repositories","214","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","1",,"4.0",,,"Development","Database-and-Backend-Integration; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Keep the interface responsive while database calls run. This is required for user story 3.3.1 Integrate Persistent Data Storage, where the backend to save and load every entity from SQL Server; its output (AsyncRepositories/*.cs) contributes to feature 3.3 Database and Backend Integration.
+Objective: Keep the interface responsive while database calls run.
+Implementation steps: - Create Async*Repository classes for every table plus AsyncBookingRepository and AsyncStaffSecurityRepository.
+- Use OpenAsync, ExecuteReaderAsync and ConfigureAwait(false).
+- Accept and forward a CancellationToken.
+- Return HashTable results as in v0.4.
+Expected deliverables: AsyncRepositories/*.cs.
+Completion criteria: Every async method returns Task/Task<T> and accepts a CancellationToken.
+Dependencies: 3.3.1.3
+Evidence to check before closing: Commit 2eadcbb “Complete v0.5 asynchronous database operations” (Gajnavi Luchmun, 16 Dec 2026), merged via PR #8.
+Parent user story: 3.3.1 Integrate Persistent Data Storage
+Reconciliation note: Added during reconciliation: v0.5 asynchronous database operations exist in the repository but were not in the baseline.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"219","Feature","3.4 Authentication and Security","202","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1",,,,,,"Authentication-and-Security; EMS; Feature; Retrospective-Record; Sprint-3; v0.4; v0.5","","Protect access to the EMS: passwords stored only as salted PBKDF2 hashes, accounts locked after repeated failed sign-ins, and actions restricted by role (Administrator, Manager, Coordinator). The database stores lockout state; the logic is in the v0.6 security and service classes.
+Objectives: - Secure password storage.
+- Brute-force protection through lockout.
+- Role-based access control.
+Expected outcomes: - PasswordHasher, lockout handling in AuthenticationService, AuthorisationService, and their tests.
+Acceptance criteria: - Passwords are hashed with Rfc2898DeriveBytes (PBKDF2) and a unique salt; plain text is never stored or logged.
+- Repeated failures increment FailedLoginAttempts and set LockoutUntil; locked, unknown and inactive accounts fail the same way.
+- AuthorisationService denies Administrator-only actions to other roles.
+User stories: - 3.4.1 Secure Staff Authentication
+Parent: Sprint 3 — Database Implementation and Integration
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"220","User Story","3.4.1 Secure Staff Authentication","219","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1","5.0",,,,,"Authentication-and-Security; EMS; Retrospective-Record; Sprint-3; User-Story; v0.4; v0.5","- PasswordHasher hash/verify round-trips and rejects wrong passwords.
+- An account is locked after the configured number of failures and an Administrator can unlock it.
+- Role checks run in services before every protected action.","Description: Secure Staff Authentication delivers the part of “3.4 Authentication and Security” in which secure sign-in with hashed passwords, lockout and role checks, so that client and event data is protected from unauthorised access.
+User story: As the EMS project team, I want secure sign-in with hashed passwords, lockout and role checks, so that client and event data is protected from unauthorised access.
+Responsible: Tawonga T Kagura (Secretary / Database)
+Tasks: - 3.4.1.1 Implement secure password storage — Gajnavi Luchmun, 3 h
+- 3.4.1.2 Implement account lockout rules — Gajnavi Luchmun, 2 h
+- 3.4.1.3 Implement role-based access rules — Gajnavi Luchmun, 3 h
+- 3.4.1.4 Validate authentication security — Yukta Bocho Naiko, 2 h
+Story points: 5 (derived from 10 h of proposed task estimates)
+Evidence to check before closing: Commit da874e4 “Complete V0.6 business logic and authentication” (Gajnavi Luchmun, 18 Dec 2026), merged via PR #16. DATABASE/schema.sql Staff.FailedLoginAttempts, LockoutUntil.
+Parent feature: 3.4 Authentication and Security"
+"221","Task","3.4.1.1 Implement secure password storage","220","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","1",,"3.0",,,"Development","Authentication-and-Security; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Store passwords only as salted PBKDF2 hashes. This is required for user story 3.4.1 Secure Staff Authentication, where secure sign-in with hashed passwords, lockout and role checks; its output (Security/PasswordHasher.cs) contributes to feature 3.4 Authentication and Security.
+Objective: Store passwords only as salted PBKDF2 hashes.
+Implementation steps: - Implement PasswordHasher with Rfc2898DeriveBytes and a random per-user salt.
+- Use a high iteration count and constant-time comparison.
+- Hash before any database write so no lock is held during hashing.
+- Keep the REPLACE_WITH_PBKDF2_HASH placeholder in seed data.
+Expected deliverables: Security/PasswordHasher.cs.
+Completion criteria: Hashes verify correctly, salts differ per user and no plain text is stored.
+Dependencies: 3.3.1.2
+Evidence to check before closing: Commit da874e4 “Complete V0.6 business logic and authentication” (Gajnavi Luchmun, 18 Dec 2026), merged via PR #16.
+Parent user story: 3.4.1 Secure Staff Authentication
+Reconciliation note: PasswordHasher was committed by Gajnavi Luchmun in v0.6. Reassigned to match commit evidence. Baseline assignee: Tawonga T Kagura.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"222","Task","3.4.1.2 Implement account lockout rules","220","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","1",,"2.0",,,"Development","Authentication-and-Security; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Slow down password guessing. This is required for user story 3.4.1 Secure Staff Authentication, where secure sign-in with hashed passwords, lockout and role checks; its output (Lockout logic in Services/AuthenticationService.cs and AsyncStaffSecurityRepository.cs) contributes to feature 3.4 Authentication and Security.
+Objective: Slow down password guessing.
+Implementation steps: - Record failures with RecordFailedLoginAsync and increment FailedLoginAttempts.
+- Set LockoutUntil after the failure limit.
+- Treat unknown, inactive and locked accounts identically (same slow work, same message).
+- Provide Administrator unlock.
+Expected deliverables: Lockout logic in Services/AuthenticationService.cs and AsyncStaffSecurityRepository.cs.
+Completion criteria: Lockout triggers at the limit and clears on unlock or expiry.
+Dependencies: 3.4.1.1
+Evidence to check before closing: Commit da874e4 “Complete V0.6 business logic and authentication” (Gajnavi Luchmun, 18 Dec 2026), merged via PR #16. Lockout columns in DATABASE/schema.sql.
+Parent user story: 3.4.1 Secure Staff Authentication
+Reconciliation note: Lockout columns are in the database script; the lockout logic was committed by Gajnavi Luchmun in v0.6. Reassigned. Baseline assignee: Tawonga T Kagura.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"223","Task","3.4.1.3 Implement role-based access rules","220","Closed","Gajnavi Luchmun","Event Management System\Sprint 3","1",,"3.0",,,"Development","Authentication-and-Security; Development; EMS; Retrospective-Record; Sprint-3; v0.4; v0.5","","Description: Restrict actions by role. This is required for user story 3.4.1 Secure Staff Authentication, where secure sign-in with hashed passwords, lockout and role checks; its output (Security/AuthorisationService.cs, Security/UserSession.cs) contributes to feature 3.4 Authentication and Security.
+Objective: Restrict actions by role.
+Implementation steps: - Define permissions for Administrator, Manager and Coordinator in AuthorisationService.
+- Call the check at the start of every protected service method.
+- Return an authorisation error code instead of throwing.
+- Keep UserSession as the source of the signed-in role.
+Expected deliverables: Security/AuthorisationService.cs, Security/UserSession.cs.
+Completion criteria: Each role can perform only its permitted actions.
+Dependencies: 3.4.1.1
+Evidence to check before closing: Commit da874e4 “Complete V0.6 business logic and authentication” (Gajnavi Luchmun, 18 Dec 2026), merged via PR #16.
+Parent user story: 3.4.1 Secure Staff Authentication
+Reconciliation note: AuthorisationService was committed by Gajnavi Luchmun in v0.6. Reassigned. Baseline assignee: Tawonga T Kagura.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"224","Task","3.4.1.4 Validate authentication security","220","Closed","Yukta Bocho Naiko","Event Management System\Sprint 3","1",,"2.0",,,"Testing","Authentication-and-Security; EMS; Retrospective-Record; Sprint-3; Testing; v0.4; v0.5","","Description: Prove sign-in, lockout and role rules work. This is required for user story 3.4.1 Secure Staff Authentication, where secure sign-in with hashed passwords, lockout and role checks; its output (Security tests in EMS.Tests.v0.6) contributes to feature 3.4 Authentication and Security.
+Objective: Prove sign-in, lockout and role rules work.
+Implementation steps: - Test hash/verify and salt uniqueness (PasswordHasherTests).
+- Test successful, failed and locked sign-in (AuthenticationServiceTests).
+- Test role restrictions and the Clock abstraction (ClockAndAuthorisationTests).
+- Record results.
+Expected deliverables: Security tests in EMS.Tests.v0.6.
+Completion criteria: Tests run and results are recorded in the test report.
+Dependencies: 3.4.1.2, 3.4.1.3
+Evidence to check before closing: Commit 98dac3a “Add v0.6 business logic and authentication tests” (yukta, 18 Dec 2026).
+Parent user story: 3.4.1 Secure Staff Authentication
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"225","Feature","3.5 Sprint Review and Closure","202","Closed","Brian Kamuchisa","Event Management System\Sprint 3","2",,,,,,"EMS; Feature; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; v0.4; v0.5","","Verify database integrity and the v0.4 integration, review Sprint 3 and record the outcome before application development builds on the data layer.
+Objectives: - Prove the database and data access work.
+- Record the review.
+Expected outcomes: - Database test evidence; Sprint 3 review minutes.
+Acceptance criteria: - Database integrity and repository tests are run and recorded.
+- Each Sprint 3 story has a recorded outcome.
+- Minutes record decisions and action owners.
+User stories: - 3.5.1 Verify Database Integration
+Parent: Sprint 3 — Database Implementation and Integration
+Record status: Retrospective planning record in the New state. Close manually only against evidence."
+"226","User Story","3.5.1 Verify Database Integration","225","Closed","Tawonga T Kagura","Event Management System\Sprint 3","1","5.0",,,,,"EMS; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; User-Story; v0.4; v0.5","- database_tests.sql reports a result for every integrity rule.
+- v0.4 and v0.5 repository tests run against the local database.
+- Sprint 3 review outcome is recorded.","Description: Verify Database Integration delivers the part of “3.5 Sprint Review and Closure” in which the database and repositories verified and the sprint reviewed, so that the WinForms work starts on a reliable data layer.
+User story: As the EMS project team, I want the database and repositories verified and the sprint reviewed, so that the WinForms work starts on a reliable data layer.
+Responsible: Tawonga T Kagura (Secretary / Database)
+Tasks: - 3.5.1.1 Test database integrity — Yukta Bocho Naiko, 3 h
+- 3.5.1.2 Verify v0.4 integration — Yukta Bocho Naiko, 2 h
+- 3.5.1.3 Conduct sprint review — Brian Kamuchisa, 1 h
+- 3.5.1.4 Document sprint meeting — Tawonga T Kagura, 1 h
+- 3.5.1.5 Verify v0.5 asynchronous repositories — Yukta Bocho Naiko, 2 h
+Story points: 5 (derived from 9 h of proposed task estimates)
+Evidence to check before closing: Commits 7b5cc00 (v0.4 tests) and d5036d2 (v0.5 tests), yukta, 18 Dec 2026. EMS.Tests.v0.4, EMS.Tests.v0.5.
+Parent feature: 3.5 Sprint Review and Closure"
+"227","Task","3.5.1.1 Test database integrity","226","Closed","Yukta Bocho Naiko","Event Management System\Sprint 3","1",,"3.0",,,"Testing","EMS; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; Testing; v0.4; v0.5","","Description: Confirm the database enforces its rules. This is required for user story 3.5.1 Verify Database Integration, where the database and repositories verified and the sprint reviewed; its output (Database integrity results) contributes to feature 3.5 Sprint Review and Closure.
+Objective: Confirm the database enforces its rules.
+Implementation steps: - Run database_tests.sql on a freshly built database.
+- Try over-capacity, double-booking and blocked-delete cases.
+- Record PASS/FAIL per rule.
+Expected deliverables: Database integrity results.
+Completion criteria: Every rule has a recorded result.
+Dependencies: 3.3.1.4
+Evidence to check before closing: DATABASE/database_tests.sql; CST2550 EMS – Full Test Report (v0.1 to v0.8).docx and EMS v0.7 acceptance test results.docx (Downloads).
+Parent user story: 3.5.1 Verify Database Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"228","Task","3.5.1.2 Verify v0.4 integration","226","Closed","Yukta Bocho Naiko","Event Management System\Sprint 3","1",,"2.0",,,"Testing","EMS; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; Testing; v0.4; v0.5","","Description: Test the synchronous repositories against SQL Server. This is required for user story 3.5.1 Verify Database Integration, where the database and repositories verified and the sprint reviewed; its output (EMS.Tests.v0.4 results) contributes to feature 3.5 Sprint Review and Closure.
+Objective: Test the synchronous repositories against SQL Server.
+Implementation steps: - Create DbTestHelpers for setup and clean-up.
+- Run one test class per repository.
+- Use InternalsVisibleTo for test access.
+- Record results.
+Expected deliverables: EMS.Tests.v0.4 results.
+Completion criteria: Tests run and results recorded.
+Dependencies: 3.3.1.3
+Evidence to check before closing: Commit 7b5cc00 (yukta, 18 Dec 2026).
+Parent user story: 3.5.1 Verify Database Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"229","Task","3.5.1.3 Conduct sprint review","226","Closed","Brian Kamuchisa","Event Management System\Sprint 3","2",,"1.0",,,"Requirements","EMS; Requirements; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; v0.4; v0.5","","Description: Review Sprint 3 against its objectives. This is required for user story 3.5.1 Verify Database Integration, where the database and repositories verified and the sprint reviewed; its output (Sprint 3 review outcome) contributes to feature 3.5 Sprint Review and Closure.
+Objective: Review Sprint 3 against its objectives.
+Implementation steps: - Walk through PRs #4, #7, #8 and the DATABASE scripts.
+- Mark stories done or carried over.
+- Agree actions for Sprint 4.
+Expected deliverables: Sprint 3 review outcome.
+Completion criteria: Every Sprint 3 story has a recorded outcome.
+Dependencies: 3.5.1.1, 3.5.1.2
+Evidence to check before closing: PRs #4, #7, #8.
+Parent user story: 3.5.1 Verify Database Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"230","Task","3.5.1.4 Document sprint meeting","226","Closed","Tawonga T Kagura","Event Management System\Sprint 3","2",,"1.0",,,"Documentation","Documentation; EMS; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; v0.4; v0.5","","Description: Record the Sprint 3 review. This is required for user story 3.5.1 Verify Database Integration, where the database and repositories verified and the sprint reviewed; its output (Sprint 3 review minutes) contributes to feature 3.5 Sprint Review and Closure.
+Objective: Record the Sprint 3 review.
+Implementation steps: - Record attendees and decisions on the database layer.
+- List open database defects and owners.
+- Store the minutes.
+Expected deliverables: Sprint 3 review minutes.
+Completion criteria: Minutes are stored and shared.
+Dependencies: 3.5.1.3
+Evidence to check before closing: Minutes record (origin/minutes-of-meeting and MoM documents) – confirm the meeting number before closing; no meeting is assumed.
+Parent user story: 3.5.1 Verify Database Integration
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
+"231","Task","3.5.1.5 Verify v0.5 asynchronous repositories","226","Closed","Yukta Bocho Naiko","Event Management System\Sprint 3","1",,"2.0",,,"Testing","EMS; Retrospective-Record; Sprint-3; Sprint-Review-and-Closure; Testing; v0.4; v0.5","","Description: Test the async repositories, including concurrent access. This is required for user story 3.5.1 Verify Database Integration, where the database and repositories verified and the sprint reviewed; its output (EMS.Tests.v0.5 results) contributes to feature 3.5 Sprint Review and Closure.
+Objective: Test the async repositories, including concurrent access.
+Implementation steps: - Run async tests per repository.
+- Run AsyncConcurrencyTests with parallel operations.
+- Check data is consistent afterwards and record results.
+Expected deliverables: EMS.Tests.v0.5 results.
+Completion criteria: Tests run and results recorded.
+Dependencies: 3.3.1.5
+Evidence to check before closing: Commit d5036d2 (yukta, 18 Dec 2026).
+Parent user story: 3.5.1 Verify Database Integration
+Reconciliation note: Added during reconciliation to cover the v0.5 tests found in the repository.
+Estimate note: Original Estimate is a retrospective planning estimate prepared in December 2026 from repository evidence. It is not a record of actual working hours. Completed Work is left blank until the assignee confirms actual hours."
