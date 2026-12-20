@@ -25,14 +25,14 @@ The system also incorporates an Intelligent Booking Studio, venue recommendation
 | v0.7 | WinForms application, booking documents and secure Administrator setup tool |
 | v0.8 | Intelligent staff allocation, venue recommendation, AI Venue Advisor and AI Assistant |
 | v0.9 | Formal system testing and performance evaluation (reported on testing branch) |
-| v1.0 | Final application verification and release (release status to be confirmed) |
+| v1.0 | Final application release, demonstration database, technical documentation and demonstration video |
 
 ## Prerequisites
 
 - Windows operating system
 - .NET Framework 4.7.2
-- Visual Studio with C# 7.3 support
-- SQL Server with Windows Authentication
+- Visual Studio with C# 7.3 support, `.slnx` solution support and the .NET Framework 4.7.2 targeting pack
+- SQL Server 2022 or a compatible newer version with Windows Authentication
 - SQL Server Management Studio (SSMS)
 
 ### Optional Requirements for AI Features
@@ -74,6 +74,8 @@ Two database installation methods are available.
 The demonstration database backup, `EventManagementSystemDB.bak`, contains populated records for demonstration and assessment purposes.
 
 This option is recommended for assessors and users who wish to explore the application with existing demonstration data.
+
+The demonstration database backup is available as a downloadable asset in the [v1.0 Final Release](https://github.com/Gajnavi/Event-Management-System/releases/tag/v1.0) once published.
 
 #### Restoration Instructions
 
@@ -148,7 +150,7 @@ WARNING: `schema.sql` drops existing tables. Do not execute it against an existi
 
 ## Connection String Configuration
 
-Each executable reads its own `App.config` file.
+Each executable uses its project's `App.config` during development. When the project is built, this configuration is copied to the corresponding `.exe.config` file. Users running the compiled application should update the `.exe.config` file if their SQL Server instance differs from the default configuration.
 
 The connection string name must remain:
 
