@@ -1,144 +1,268 @@
-# Event Management System (EMS)
+# Event-Management-System
 
-CST2550 group coursework, Middlesex University. A desktop Event Management System for an events company in Mauritius, written in C# with Windows Forms and SQL Server.
+CST2550 Group Coursework – Event Management System in C#
 
-Staff sign in with role-based access to manage **clients, venues, vendors, staff and events**. Each event moves through a fixed lifecycle (Enquiry → Confirmed → Completed, or Cancelled). The system prevents double-booking a venue on the same date and refuses to confirm more guests than a venue holds. Version 0.8 added intelligent staff allocation, venue recommendation and an AI assistant.
+## Project Overview
 
-All data is held and searched in the team's own data structures, a **generic hash table** with separate chaining and dynamic resizing, and a **generic singly linked list**. No built-in collection classes or third-party libraries are used for storing the data.
+A desktop Event Management System (EMS) designed for an events company. Staff sign in with role-based access (Administrator, Manager, Coordinator) to manage clients, venues, vendors, staff and events.
 
----
+Events follow the lifecycle Enquiry → Confirmed → Completed, or → Cancelled. The system prevents double-booking a venue on the same date and confirming events where the guest count exceeds the venue capacity.
 
-## Contents
-1. [Features](#features)
-2. [Technology](#technology)
-3. [Prerequisites](#prerequisites)
-4. [Solution structure](#solution-structure)
-5. [Setting up the database](#setting-up-the-database)
-6. [Connection string](#connection-string)
-7. [Setting up the first Administrator](#setting-up-the-first-administrator-run-once)
-8. [Running the application](#running-the-application)
-9. [Using the application](#using-the-application)
-10. [AI features (optional)](#ai-features-optional)
-11. [Data structures](#data-structures)
-12. [Running the tests](#running-the-tests)
-13. [Version history](#version-history)
-14. [Troubleshooting](#troubleshooting)
-15. [Team](#team)
+The system is built with C# 7.3, .NET Framework 4.7.2, Windows Forms, SQL Server and ADO.NET, with asynchronous database operations and custom generic data structures, including a hash table and linked list.
 
----
+The system also incorporates an Intelligent Booking Studio, venue recommendation algorithms, staff workload analysis and an AI Assistant powered by the Anthropic Claude API. These functionalities support event planning, venue selection, staff allocation and AI-assisted event enquiry preparation.
 
-## Features
+## Version History
 
-- **Secure sign-in:** passwords hashed with PBKDF2-SHA256 (600,000 rounds, random salt). Accounts lock for 15 minutes after 3 wrong passwords, and sessions end after 30 minutes without activity. A new or reset account must change its password at first sign-in.
-- **Roles:**
-  | Role | Events, clients, venues, vendors | View staff | Manage staff (create, edit, deactivate, unlock, reset password) |
-  |---|---|---|---|
-  | Administrator | ✔ | ✔ | ✔ |
-  | Manager | ✔ | ✔ | – |
-  | Coordinator | ✔ | ✔ | – |
-- **Events:** create enquiries, confirm, complete or cancel (a reason is required), assign vendors, and reschedule. The rules block past dates, double bookings and over-capacity confirmations.
-- **Calendar, board and list views** of events, with venue availability colours: reserved, enquiry, too small, available.
-- **Booking documents:** a proposal (for an enquiry) or a booking confirmation (for a confirmed event), opened in the browser with the company branding.
-- **Quick Search (Ctrl + K)** across events, clients, venues and vendors.
-- **Booking Studio (v0.8):** recommends the least busy staff member and the smallest free venue that fits the guests, with a manual override.
-- **AI Venue Advisor and AI Assistant (v0.8):** the AI ranks suitable venues with reasons, and answers questions about events, venues and staff. The assistant can *prepare* an enquiry, but nothing is saved until the user presses **Confirm**.
-- **Settings:** dark mode per user, and company name, colour and contact line (Administrator only).
-
-## Technology
-
-| Item | Used |
+| Version | Content |
 |---|---|
-| Language | C# 7.3 |
-| Framework | .NET Framework 4.7.2 |
-| User interface | Windows Forms |
-| Database | SQL Server 2022 Express (Windows Authentication), ADO.NET with async calls |
-| Data structures | Custom `HashTable<TKey,TValue>` and `LinkedList<T>` |
-| Tests | MSTest 2.2.10 |
-| AI (optional) | Anthropic Claude Messages API over HTTPS |
+| v0.1 | Initial custom hash table and linked list |
+| v0.2 | Hash table with dynamic resizing, count, ForEach and GetAllValues |
+| v0.3 / v0.3.1 | Domain models (client, venue, event, event–vendor link, staff, vendor) matching the database |
+| v0.4 | SQL Server database integration (repositories) |
+| v0.5 | Asynchronous database repositories |
+| v0.6 | Business rules, services, authentication, authorisation and password security |
+| v0.7 | WinForms application, booking documents and secure Administrator setup tool |
+| v0.8 | Intelligent staff allocation, venue recommendation, AI Venue Advisor and AI Assistant |
+| v0.9 | Formal system testing and performance evaluation (reported on testing branch) |
+| v1.0 | Final application verification and release (release status to be confirmed) |
 
 ## Prerequisites
 
-- Windows 10 or 11 with .NET Framework 4.7.2 or later
-- Visual Studio 2022 with the **.NET desktop development** workload
-- SQL Server 2022 Express (or any SQL Server edition), with an instance such as `EMS2022`
+- Windows operating system
+- .NET Framework 4.7.2
+- Visual Studio with C# 7.3 support
+- SQL Server with Windows Authentication
 - SQL Server Management Studio (SSMS)
-- *Optional:* an Anthropic API key for the AI features
 
-## Solution structure
+### Optional Requirements for AI Features
 
-Open **`Event Management System.slnx`** in Visual Studio.
+- Valid Anthropic API key
+- Active internet connection
+- Sufficient Anthropic API credits
+
+An Anthropic API key is not required to operate the core Event Management System.
+
+## Solution Structure
+
+`Event Management System.slnx` contains three projects:
 
 | Project | Purpose |
 |---|---|
-| `Event Management System` | Backend: data structures, models, repositories (sync and async), business rules, services, security, recommendation service and AI agent |
-| `Winform CST2550` | The Windows Forms application (startup project) |
-| `EventManagementSystem.AdminSetup` | One-off console tool that sets the first Administrator's password |
-| `EventManagementSystem.Tests` | MSTest test project (on the testing branch): unit, integration, database, concurrency, security, AI and performance tests |
+| Event Management System | Backend containing models, custom data structures, repositories, business rules, services and security |
+| Winform CST2550 | Windows Forms application and normal startup project |
+| EventManagementSystem.AdminSetup | One-off console tool for initial Administrator password provisioning |
 
-```
-DATABASE/
-  schema.sql            creates the database, tables, constraints and triggers
-  seed_data.sql         sample staff, clients, venues, vendors and events
-  database_tests.sql    checks of the database rules
-Event Management System/
-  DataStructures/       HashTable, HashEntry, LinkedList, Node
-  Models/               Client, Venue, Event, EventVendor, Staff, Vendor
-  Repositories/         SQL access (one per table)
-  AsyncRepositories/    async SQL access and booking transactions
-  Rules/                validation and business rules
-  Security/             password hashing, sessions, permissions
-  Services/             application services and RecommendationService
-  Agent/                AI client, Venue Advisor, AI Assistant and its tools
-Winform CST2550/        screens, forms and the booking document builder
-EventManagementSystem.AdminSetup/
-EventManagementSystem.Tests/   (testing branch only)
+Both front-end projects reference the backend through relative project references.
+
+Backend classes remain `internal`. The backend's `Properties/AssemblyInfo.cs` grants access to the front-end projects. The testing branch also contains the test project.
+
+## Database Setup
+
+Open SQL Server Management Studio (SSMS) and connect to the SQL Server instance using Windows Authentication.
+
+The default development instance is:
+
+```text
+(local)\EMS2022
 ```
 
-Backend classes are `internal`. `Properties/AssemblyInfo.cs` in the backend grants access to the WinForms app, the AdminSetup tool and the test project only.
+Two database installation methods are available.
 
-## Setting up the database
+### Option A – Restore the Demonstration Database (Recommended)
 
-1. Open **SSMS** and connect to your instance with **Windows Authentication** (default `(local)\EMS2022`). Tick **Trust server certificate** if asked.
-2. **File → Open → File…** → `DATABASE/schema.sql` → **Execute (F5)**.
-3. Open `DATABASE/seed_data.sql` → **Execute (F5)**. The messages should end with *"EMS seed data inserted successfully."*
+The demonstration database backup, `EventManagementSystemDB.bak`, contains populated records for demonstration and assessment purposes.
 
-> ⚠️ `schema.sql` deletes and recreates every table. Run it only on a new database, or when you want to reset all data. Always run `schema.sql` **before** `seed_data.sql`. Running the seed twice fails with a duplicate key error.
+This option is recommended for assessors and users who wish to explore the application with existing demonstration data.
 
-The seed data includes 3 staff accounts (`admin`, `priyar`, `kevinl`), 4 clients, 3 venues, 4 vendors and 5 events.
+#### Restoration Instructions
 
-## Connection string
+1. Open SQL Server Management Studio (SSMS).
+2. Connect to your SQL Server instance using Windows Authentication.
+3. In Object Explorer, right-click **Databases**.
+4. Select **Restore Database**.
+5. Under Source, select **Device**.
+6. Click the browse button (`...`).
+7. Click **Add**.
+8. Locate and select `EventManagementSystemDB.bak`.
+9. Click **OK**.
+10. Select the latest full backup set.
+11. Ensure the destination database is named `EventManagementSystemDB`.
+12. Click **OK** to restore the database.
+13. Refresh the Databases folder in Object Explorer.
 
-Each program reads the connection string named **`EMSConnection`** from its own `App.config`. Nothing is hard-coded:
+If the original database file paths are unavailable on your computer, use the **Files** tab in the Restore Database window to relocate the database files to valid SQL Server directories.
 
+The SQL Server service must have permission to access the backup file.
+
+#### Restoring Over an Existing Database
+
+If `EventManagementSystemDB` already exists:
+
+1. Back up the existing database before proceeding.
+2. Open the Restore Database window.
+3. Navigate to the **Options** tab.
+4. Select **Overwrite the existing database (WITH REPLACE)**.
+5. Select **Close existing connections to destination database**.
+6. Complete the restoration.
+
+WARNING: Restoring over an existing database replaces its records, including existing staff accounts and password hashes.
+
+#### Demonstration Database Contents
+
+| Entity | Number of Records |
+|---|---:|
+| Clients | 20 |
+| Venues | 10 |
+| Vendors | 12 |
+| Staff | 3 |
+| Events | 30 |
+| Event-vendor relationships | 40 |
+
+The demonstration events include:
+
+| Event Status | Number of Events |
+|---|---:|
+| Enquiry | 9 |
+| Confirmed | 10 |
+| Completed | 7 |
+| Cancelled | 4 |
+| Total | 30 |
+
+The populated database allows users and assessors to explore the dashboard, calendar, event management, venue availability, staff workload and recommendation functionalities.
+
+Do not execute `schema.sql` after restoring the demonstration database, as this will drop the existing tables and remove the restored records.
+
+### Option B – Fresh Database Installation
+
+This option is intended for users who wish to initialise a new database instead of restoring the demonstration backup.
+
+1. Open SQL Server Management Studio.
+2. Connect to the SQL Server instance using Windows Authentication.
+3. Check whether `EventManagementSystemDB` already exists.
+4. On a new installation, execute `DATABASE/schema.sql`.
+5. Execute `DATABASE/seed_data.sql`.
+6. Complete the Administrator provisioning process described below.
+
+WARNING: `schema.sql` drops existing tables. Do not execute it against an existing database containing records that must be preserved.
+
+## Connection String Configuration
+
+Each executable reads its own `App.config` file.
+
+The connection string name must remain:
+
+```text
+EMSConnection
 ```
+
+The default connection string is:
+
+```text
 Data Source=(local)\EMS2022;Initial Catalog=EventManagementSystemDB;Integrated Security=True;
 ```
 
-If your SQL Server instance has a different name, change only `Data Source=` in all of these:
+If your SQL Server instance has a different name, change the `Data Source` value in the applicable configuration files:
+
 - `Winform CST2550/App.config`
 - `EventManagementSystem.AdminSetup/App.config`
-- `EventManagementSystem.Tests/App.config`
+- `EventManagementSystem.Tests/App.config` (testing branch only)
 
-Never put a SQL user name or password in these files. Windows Authentication is used.
+Ensure that the database name matches the restored or newly created database. Windows Authentication is used; do not hardcode or commit SQL Server credentials.
 
-## Setting up the first Administrator (run once)
+## Administrator Provisioning
 
-The seed accounts store the placeholder `REPLACE_WITH_PBKDF2_HASH`, so **nobody can sign in until an Administrator is set up**. The database lives on each person's own PC, so everyone (including markers) runs this once on their own machine.
+### Option A – Restored Demonstration Database
 
-1. In Visual Studio, right-click **EventManagementSystem.AdminSetup → Debug → Start New Instance**.
-2. Check the server and database shown, then enter the username **`admin`**.
-3. Type **`PROVISION`** to confirm.
-4. Enter a temporary password twice. It needs 8–128 characters, with an uppercase letter, a lowercase letter, a digit and a special character, e.g. `Temp#Pass1`.
+If the supplied demonstration database backup has been restored, Administrator provisioning is not required because the staff accounts have already been configured.
 
-The tool only changes an active Administrator whose password is still the placeholder. Running it again is refused, and it never overwrites a real password. For later password problems, sign in as an Administrator and use **Staff → Reset password**.
+Use the authorised demonstration login credentials provided separately to the assessor.
 
-> If you also want to run the tests, run them **before** this step (see [Running the tests](#running-the-tests)).
+Existing credentials from a previous local database may no longer work after restoration because the backup contains its own staff accounts and password hashes.
 
-## Running the application
+### Option B – Fresh Database Installation
 
-1. Right-click **Winform CST2550 → Set as Startup Project**.
-2. Press **F5**.
-3. Sign in as `admin` with the temporary password. You'll be asked to choose a new password before the dashboard opens.
+Administrator provisioning is required only when using a newly seeded database containing the password placeholder:
+
+```text
+REPLACE_WITH_PBKDF2_HASH
+```
+
+The placeholder prevents users from signing in until an Administrator account has been securely provisioned.
+
+#### Provisioning Instructions
+
+1. Open the solution in Visual Studio.
+2. Right-click **EventManagementSystem.AdminSetup**.
+3. Select **Debug** → **Start New Instance**.
+4. Verify the SQL Server instance and database displayed.
+5. Enter the Administrator username. The default seeded username is `admin`.
+6. Type `PROVISION` to confirm.
+7. Enter a temporary password.
+8. Re-enter the temporary password for confirmation.
+
+The temporary password must contain:
+
+- Between 8 and 128 characters
+- At least one uppercase letter
+- At least one lowercase letter
+- At least one digit
+- At least one special character
+
+The provisioning tool only modifies an active Administrator account whose password hash is still the placeholder.
+
+It does not overwrite an existing valid password hash.
+
+For subsequent password problems, use the **Reset Password** functionality on the Staff page while signed in as another authorised Administrator.
+
+## Launching the Application
+
+### Launching Through Visual Studio
+
+1. Open `Event Management System.slnx` in Visual Studio.
+2. Right-click **Winform CST2550**.
+3. Select **Set as Startup Project**.
+4. Build the solution.
+5. Press **F5** to launch the application.
+6. Sign in using valid staff credentials.
+
+The startup project setting is machine-specific and is not committed to the repository.
+
+For newly provisioned Administrator accounts, the application requires the temporary password to be changed before accessing the dashboard.
+
+### Launching the Compiled Application
+
+1. Build the solution in Visual Studio.
+2. Locate the compiled WinForms executable in the corresponding build output directory.
+3. Ensure that the executable and its required dependencies remain together.
+4. Ensure that the executable configuration file contains the correct database connection string.
+5. Launch the executable.
+6. Sign in using valid staff credentials.
+
+To enable external AI-powered features, follow the Anthropic API configuration instructions before launching the executable.
+
+## Core System Functionalities
+
+The Event Management System provides the following functionalities:
+
+- Secure staff authentication
+- Role-based access control
+- Dashboard and event statistics
+- Client management
+- Venue management
+- Vendor management
+- Staff management
+- Event creation and modification
+- Event confirmation, completion and cancellation
+- Venue availability checking
+- Venue capacity validation
+- Prevention of conflicting venue bookings
+- Calendar and event scheduling
+- Staff allocation
+- Vendor allocation
+- Staff workload analysis
+- Intelligent venue and staff recommendations
+- AI-assisted event planning
 
 ## Using the application
 
@@ -154,18 +278,36 @@ The tool only changes an active Administrator whose password is still the placeh
 
 - **Quick Search:** press **Ctrl + K** anywhere, or click the search bar, to find events, clients, venues and vendors.
 - **Calendar colours:** red = venue reserved (Confirmed or Completed event), orange = enquiry only, grey = venue too small, green = available.
-- **Event rules:** new and rescheduled events can't be in the past. A venue holds one Confirmed event per day. Confirmed events need at least 1 guest and no more than the venue's capacity. An event can only be completed on or after its date. Completed and Cancelled events are final.
+- **Event rules:** new and rescheduled events can't be in the past. A venue cannot have conflicting Confirmed or Completed bookings on the same date. Confirmed events need at least 1 guest and no more than the venue's capacity. An event can only be completed on or after its date. Completed and Cancelled events are final.
 
-## AI features (optional)
+## Intelligent Booking and AI Integration
 
-The app works fully without AI. The AI pages show *"not configured"* until a key is set.
+The Event Management System includes intelligent recommendation and AI-powered functionalities to support event planning and decision-making.
 
-1. Get an API key from the Anthropic Console.
-2. Set it as a Windows user environment variable, then **restart Visual Studio**:
-   ```
-   setx ANTHROPIC_API_KEY "your-key-here"
-   ```
-3. *(Optional)* choose a model: `setx EMS_AI_MODEL "model-name"`. The default is `claude-sonnet-5-5`.
+### Intelligent Booking Studio
+
+The Intelligent Booking Studio assists users with:
+
+- Venue availability checking
+- Venue capacity evaluation
+- Venue recommendations
+- Staff workload analysis
+- Staff recommendations
+
+Local recommendation functionalities operate independently of the external Anthropic API.
+
+### AI Assistant and AI Advisor
+
+The application integrates the Anthropic Claude API to support:
+
+- Natural-language assistance
+- AI-assisted event enquiry preparation
+- AI-powered venue advice
+- Event planning assistance
+
+AI-assisted operations remain subject to applicable business rules, validation and user authorisation.
+
+AI-generated recommendations are intended to assist users in making decisions and do not replace the application's business rules or validation mechanisms.
 
 Safety measures:
 - The AI only sees what its tools return. Staff data sent to it contains no emails, usernames or password details.
@@ -173,30 +315,154 @@ Safety measures:
 - Venue suggestions are checked against the real list, so a venue the AI invents is ignored.
 - If the AI refuses, gives an unreadable reply, or the internet is down, a clear message is shown and the normal (non-AI) lists still work.
 
-## Data structures
+## Anthropic API Configuration
+
+A valid Anthropic API key is required to enable external AI-powered functionalities.
+
+Users and assessors may configure their own authorised Anthropic API key.
+
+API keys can be obtained from the Anthropic Console:
+
+https://console.anthropic.com/
+
+An active internet connection and sufficient API credits are required.
+
+### Step 1 – Open Command Prompt
+
+Press `Windows + R`, enter `cmd`, and press Enter.
+
+### Step 2 – Configure the API Key
+
+Run the following command:
+
+```cmd
+set "ANTHROPIC_API_KEY=YOUR_ACTUAL_API_KEY"
+```
+
+Replace `YOUR_ACTUAL_API_KEY` with a valid Anthropic API key.
+
+No confirmation message is displayed after executing this command. This is normal.
+
+### Step 3 – Verify the Configuration
+
+Run the following command:
+
+```cmd
+if defined ANTHROPIC_API_KEY echo CONFIGURED
+```
+
+Expected output:
+
+```text
+CONFIGURED
+```
+
+This confirms that the environment variable has been set without displaying the API key.
+
+It does not independently verify whether the API key is valid or whether sufficient API credits are available.
+
+### Step 4 – Launch the Application
+
+1. Locate the compiled WinForms executable in File Explorer.
+2. Right-click the executable.
+3. Select **Copy as path**.
+4. Return to the same Command Prompt window.
+5. Paste the executable path.
+6. Press Enter to launch the application.
+7. Sign in using valid staff credentials.
+
+The application must be launched from the same Command Prompt session in which the API key was configured.
+
+This allows the application to inherit the configured environment variable.
+
+### Step 5 – Access the AI Features
+
+Navigate to the AI Assistant or Intelligent Booking Studio and select the relevant AI-powered functionality.
+
+### Configuration Persistence
+
+The `set` command configures the API key temporarily for the current Command Prompt session.
+
+Repeat the configuration when launching the application from a new Command Prompt session.
+
+Administrator privileges are not required for this configuration method.
+
+For persistent configuration, if permitted by Windows, use `setx ANTHROPIC_API_KEY "YOUR_ACTUAL_API_KEY"` and restart Visual Studio or open a new Command Prompt. If access is denied, use the temporary method above. Optionally set `EMS_AI_MODEL` to a supported model using the same environment-variable method. Leave it unset to use the application's configured default.
+
+## Security and Credential Management
+
+The application incorporates security measures for staff authentication, database access and external API integration.
+
+### Application Security
+
+- Password hashing using PBKDF2
+- Role-based access control
+- Password validation
+- Secure Administrator provisioning
+- Mandatory password change for temporary passwords
+- Account lockout mechanisms
+- Business rule validation
+- Windows Authentication for SQL Server connectivity
+
+### API Credential Security
+
+- API keys are retrieved through environment variables.
+- API keys must not be hardcoded into the application.
+- API keys must not be stored in source code or configuration files.
+- API keys must not be committed to GitHub or Azure DevOps.
+- Personal API keys are not included in the coursework submission.
+- Users and assessors may configure their own authorised API keys.
+- API usage and associated costs depend on the configured Anthropic account.
+
+Demonstration staff credentials, where required, should be provided separately through an authorised private channel.
+
+## Operation Without an API Key
+
+The core Event Management System remains operational without an Anthropic API key.
+
+Available functionalities include:
+
+- Authentication and role-based access control
+- Dashboard
+- Event management
+- Client management
+- Venue management
+- Vendor management
+- Staff management
+- Calendar and event scheduling
+- Venue availability checking
+- Venue capacity validation
+- Local venue recommendations
+- Local staff recommendations
+- Staff workload analysis
+- SQL Server database operations
+
+Only external AI-powered functionalities require access to the Anthropic API.
+
+## Data Structures
 
 | Structure | Used for | Key operations | Time complexity |
 |---|---|---|---|
 | `HashTable<TKey,TValue>`: separate chaining with linked-list buckets; doubles in size when the load factor passes 0.75 | Storing and searching clients, venues, vendors, staff and events by ID | Insert, Search, TryGetValue, Update, Delete | O(1) average, O(n) worst case |
-| | | Resize | O(n), amortised O(1) per insert |
+| | | Resize | Expected O(n + m); worst-case O(n² + m) if rehashing uses linked-list append without a tail pointer (m = bucket count) |
 | | | ForEach, GetAllValues | O(n) |
 | `LinkedList<T>`: singly linked | Hash table buckets; lists of events and vendor links returned by queries | Insert (at end) | O(n) |
 | | | Search, Delete, TryFind | O(n) |
 | | | ForEach, Clear | O(n), O(1) |
 
-Measured performance on the team's test machine:
+Reported performance on the team's test machine (hardware- and workload-dependent):
 - **Hash table:** 1,000 searches took about **0.1 ms** whether it held 1,000 or 100,000 items.
 - **Linked list:** searching for the last item took about 10× longer for every 10× more items.
 - **At 30,000 items**, the same 1,000 searches took 0.16 ms in the hash table and 135 ms in the linked list.
 
-## Running the tests
+## Running the Tests
 
 The test project `EventManagementSystem.Tests` contains **425 automated tests**. They're on the **testing** branch, with a tag for each tested version (`test-v0.2` … `test-v0.9`). To run them, check out the testing branch first.
 
-1. **Reset the database:** in SSMS, run `schema.sql`, then `seed_data.sql`. The database tests expect the seed data exactly as the script leaves it.
+1. **Use an isolated test database or SQL Server instance.** Back up any existing data and verify that the scripts and all applicable connection strings target only the disposable test environment. Run `schema.sql`, then `seed_data.sql`. The database tests expect the original seed data. Never run these reset scripts against the restored demonstration database.
 2. **Run the tests before AdminSetup.** Test LG06 checks that the seed admin account still has its placeholder password.
 3. In Visual Studio: **Build → Rebuild Solution**, then **Test → Test Explorer → Run All Tests** (the double green arrow).
-4. All tests should pass, with 0 failed and 0 not run.
+4. Review the actual test results. The expected outcome is 0 failed and 0 not run.
 
 Notes:
 - No internet or AI key is needed. The AI tests use a fake AI client with fixed replies.
@@ -214,42 +480,99 @@ Notes:
 | Regression | The whole suite is rerun on every version |
 | Performance | Hash table vs linked list timings at 1,000 / 10,000 / 100,000 items |
 
-## Version history
-
-| Version | Content |
-|---|---|
-| v0.1 | Initial custom hash table and linked list |
-| v0.2 | Hash table with dynamic resizing, count, ForEach and GetAllValues |
-| v0.3 / v0.3.1 | Domain models (client, venue, event, event–vendor link, staff, vendor) matching the database |
-| v0.4 | SQL Server database integration (repositories) |
-| v0.5 | Asynchronous database repositories |
-| v0.6 | Business rules, services, authentication, authorisation and password security |
-| v0.7 | WinForms application, booking documents and secure Administrator setup tool |
-| v0.8 | Intelligent staff allocation, venue recommendation, AI Venue Advisor and AI Assistant |
-| v0.9 | Formal system testing and performance evaluation |
-| v1.0 | Final application verification and release |
-
 ## Troubleshooting
+
+### Database Connection Failure
+
+If the application cannot connect to the database:
+
+- Ensure that the SQL Server service is running.
+- Verify the SQL Server instance name.
+- Verify that `EventManagementSystemDB` exists.
+- Confirm that the connection string contains the correct server name.
+- Ensure that Windows Authentication is available.
+- Confirm that the current Windows account has the required database permissions.
+- Rebuild the application after modifying `App.config`.
+
+### Database Backup Restoration Failure
+
+If the demonstration database cannot be restored:
+
+- Verify that the backup file is accessible to the SQL Server service.
+- Ensure that the backup is compatible with the installed SQL Server version.
+- Verify that sufficient disk space is available.
+- Relocate the database files if the original file paths are unavailable.
+- Close existing database connections when restoring over an existing database.
+- Verify that the correct backup set has been selected.
+
+### Unable to Sign In
+
+If the application rejects the login credentials:
+
+- Verify the username and password.
+- Ensure that the application is connected to the intended database.
+- Confirm that the staff account is active.
+- Check whether the account is temporarily locked.
+- For a fresh database installation, ensure Administrator provisioning has been completed.
+- For a restored demonstration database, use the authorised demonstration credentials.
+
+### AI Not Configured
+
+If the application displays an "AI Not Configured" message:
+
+- Verify that `ANTHROPIC_API_KEY` has been configured.
+- Ensure that the application was launched from the same Command Prompt session.
+- Confirm that the API key is valid.
+- Check that sufficient API credits are available.
+- Verify that an active internet connection is available.
+
+### Demonstration Records Not Displayed
+
+If the expected demonstration records are not displayed:
+
+- Confirm that the demonstration database backup was successfully restored.
+- Verify that the application is connected to the restored database.
+- Check the SQL Server instance name in the connection string.
+- Ensure that `schema.sql` was not executed after restoration.
+- Restart the application.
+
+Database records are stored locally within the configured SQL Server instance. Pulling or cloning the GitHub repository does not automatically synchronise database records between computers.
+
+### Additional Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| *"The database could not be reached"* | Start the **SQL Server (EMS2022)** service (Windows Services), and check `Data Source` in `App.config` |
-| Can't sign in as `admin` | Run the AdminSetup tool (see above). It's needed once on every PC |
-| *"Violation of UNIQUE KEY constraint … admin@ems.mu"* when seeding | Run `schema.sql` first, then `seed_data.sql` |
-| Account locked | Wait 15 minutes, or ask an Administrator to unlock it on the Staff page |
-| AI pages say *"not configured"* | Set `ANTHROPIC_API_KEY` and restart Visual Studio |
-| Solution Explorer is empty or shows `Name cannot begin with '<'` | The `.slnx` file has a Git merge conflict. Restore it from the last commit |
-| Tests show "Not run" | Use **Run All Tests** (double arrow), not "Repeat Last Run". If they still don't run, check **Build → Rebuild** shows 0 errors |
-| Database tests fail | Reset the database (`schema.sql`, then `seed_data.sql`) and run the tests before AdminSetup |
+| Duplicate key error when seeding | Check whether the database is already seeded. Do not rerun the seed script on the restored demonstration database. Reset only an isolated, disposable database if necessary. |
+| Account locked | Wait 15 minutes or ask an authorised Administrator to unlock the account. |
+| Solution Explorer is empty or reports invalid XML | Check the `.slnx` file for unresolved Git conflict markers and recover a known-good version. |
+| Tests show Not run | Rebuild the solution and select Run All Tests in Test Explorer. |
+| Database tests fail | Verify the isolated test database, original seed data and connection strings; run tests before AdminSetup. |
 
-## Team
+## Technologies Used
 
-| Role | Name |
+| Technology | Purpose |
 |---|---|
-| Scrum Master | Brian Kamuchisa |
-| Secretary | Tawonga T Kagura |
-| Developer | Bhavish Seesurn |
-| Developer | Gajnavi Luchmun |
-| Tester | Yukta Bocho Naiko |
+| C# 7.3 | Application development |
+| .NET Framework 4.7.2 | Application framework |
+| Windows Forms | Desktop graphical user interface |
+| HTML and CSS | User interface presentation |
+| SQL Server | Relational database management |
+| ADO.NET | Database connectivity and operations |
+| Custom Generic Hash Table | Efficient data indexing and retrieval |
+| Custom Linked List | Hash table collision handling |
+| PBKDF2 | Password hashing |
+| Anthropic Claude API | External AI-powered functionalities |
+| GitHub | Source code version control |
+| Azure DevOps | Project planning and work item management |
+
+## Development Team
+
+| Team Member | Responsibilities |
+|---|---|
+| Brian Kamuchisa | Team Leader, Scrum Master, project documentation and AI integration |
+| Tawonga T. Kagura | Secretary, meeting documentation, database development and integration |
+| Bhavish Seesurn | Custom data structures, algorithms and backend development |
+| Gajnavi Luchmun | Windows Forms development, user interface design and application integration |
+| Yukta Bocho Naiko | Software testing, quality assurance and application development support |
 
 Meeting minutes are on the `minutes-of-meeting` branch.
